@@ -6,6 +6,10 @@ lastUpdated: false
 
 The documentation covers CHO through **[45bb787 · fix(cli): release config (#32)](https://github.com/cho-js/cho/commit/45bb7873ab669f452a80e94f11a4c5fc7b561043)** on `main`.
 
+## November 22, 2026 · Press kit
+
+The [press kit](/press-kit) includes butterfly logos for light and dark backgrounds and matching cross-runtime banners.
+
 ## November 22, 2026 · New CHO butterfly
 
 The site theme, sharing cards, article artwork and app icons use the blue butterfly from [CHO commit 24b2430](https://github.com/cho-js/cho/commit/24b24309bd3c89ef35fc095024e91dfe762beee1).

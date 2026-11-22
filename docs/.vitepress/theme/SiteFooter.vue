@@ -18,6 +18,7 @@ import { withBase } from "vitepress";
       <div>
         <strong>Project</strong>
         <a :href="withBase('/about')">About CHO</a>
+        <a :href="withBase('/press-kit')">Press kit</a>
         <a :href="withBase('/blog/')">Blog</a>
         <a :href="withBase('/support')">Support</a>
         <a :href="withBase('/contact')">Contact</a>
