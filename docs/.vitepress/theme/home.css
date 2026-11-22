@@ -1,33 +1,33 @@
-/* The custom homepage keeps the Monarch palette, without changing docs pages. */
+/* The custom homepage keeps the blue butterfly palette, without changing docs pages. */
 .cho-home {
-  --cho-a: #b83c0a;
-  --cho-b: #a46608;
-  --cho-ink: #29251f;
-  --cho-muted: #716a60;
-  --cho-line: #e7e2d9;
-  --cho-bg: #fdfcf9;
-  --cho-card: #f5f2ec;
-  --cho-surface: #fffefa;
-  --cho-glow: rgba(218, 107, 27, 0.14);
-  --cho-glow-2: rgba(227, 182, 95, 0.12);
-  --cho-term: #211e1b;
-  --cho-term-ink: #f3e9df;
+  --cho-a: #153ca6;
+  --cho-b: #0065ac;
+  --cho-ink: #142139;
+  --cho-muted: #51637a;
+  --cho-line: #d9e3ef;
+  --cho-bg: #f8fbff;
+  --cho-card: #eef4fc;
+  --cho-surface: #ffffff;
+  --cho-glow: rgba(47, 97, 223, 0.14);
+  --cho-glow-2: rgba(0, 141, 255, 0.12);
+  --cho-term: #122037;
+  --cho-term-ink: #e7f2ff;
   --cho-grad: linear-gradient(110deg, var(--cho-a), var(--cho-b));
   background: var(--cho-bg);
 }
 
 .dark .cho-home {
-  --cho-a: #ffa15c;
-  --cho-b: #f5cd83;
-  --cho-ink: #f3eee7;
-  --cho-muted: #b1aaa1;
-  --cho-line: #36312b;
-  --cho-bg: #1c1a17;
-  --cho-card: #24211d;
-  --cho-surface: #28241f;
-  --cho-glow: rgba(249, 115, 22, 0.12);
-  --cho-glow-2: rgba(255, 209, 102, 0.06);
-  --cho-term: #161411;
+  --cho-a: #a7b5ff;
+  --cho-b: #83caff;
+  --cho-ink: #ecf3ff;
+  --cho-muted: #aebed4;
+  --cho-line: #303e56;
+  --cho-bg: #111a2a;
+  --cho-card: #182338;
+  --cho-surface: #1c2a40;
+  --cho-glow: rgba(66, 113, 240, 0.12);
+  --cho-glow-2: rgba(79, 172, 255, 0.06);
+  --cho-term: #0b1322;
 }
 
 .cho-home .VPHome {
@@ -198,15 +198,15 @@
 }
 
 .cho-btn.primary {
-  border-color: #b83c0a;
-  background: #b83c0a;
+  border-color: #153ca6;
+  background: #153ca6;
   color: #fff;
-  box-shadow: inset 0 1px 0 #ffffff26, 0 4px 10px #9030071a;
+  box-shadow: inset 0 1px 0 #ffffff26, 0 4px 10px #174a901a;
 }
 
 .cho-btn.primary:hover {
-  border-color: #a8370a;
-  background: #a8370a;
+  border-color: #133786;
+  background: #133786;
 }
 
 .cho-btn span,
@@ -340,7 +340,7 @@
   border: 1px solid var(--cho-line);
   border-radius: 14px;
   background: var(--vp-code-block-bg);
-  box-shadow: 0 24px 64px -30px #502b1733, 0 4px 10px -4px #502b170a;
+  box-shadow: 0 24px 64px -30px #17345033, 0 4px 10px -4px #1734500a;
 }
 
 .cho-editor-bar {
@@ -713,7 +713,7 @@
 .cho-code.vp-doc div[class*="language-"] {
   border: 1px solid var(--cho-line);
   border-radius: 12px;
-  box-shadow: 0 16px 40px -28px #502b1740;
+  box-shadow: 0 16px 40px -28px #17345040;
 }
 
 .cho-code.vp-doc .vp-code-group div[class*="language-"] {
@@ -837,7 +837,7 @@
   border-radius: 12px;
   background: var(--cho-term);
   color: var(--cho-term-ink);
-  box-shadow: 0 16px 40px -28px #502b1740;
+  box-shadow: 0 16px 40px -28px #17345040;
 }
 
 .cho-term header {
@@ -857,7 +857,7 @@
 
 .cho-term header span {
   margin-left: 8px;
-  color: #bfb4a8;
+  color: #b0c1d9;
   font-family: var(--vp-font-family-mono);
   font-size: 11px;
 }
@@ -873,9 +873,9 @@
   overflow-wrap: anywhere;
 }
 
-.cho-term .p { color: #ffd166; }
+.cho-term .p { color: #91caff; }
 .cho-term .e { color: #ff9d8a; }
-.cho-term .d { color: #bfb4a8; }
+.cho-term .d { color: #b0c1d9; }
 .cho-term .ok { color: #9bd4a0; }
 
 .cho-term .gap {

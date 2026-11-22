@@ -27,7 +27,8 @@ export default defineConfig({
   head: [
     ["link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "anonymous" }],
     ["link", { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" }],
-    ["link", { rel: "icon", href: `${base}favicon.ico` }],
+    ["link", { rel: "icon", href: `${base}favicon.ico?v=24b2430` }],
+    ["link", { rel: "apple-touch-icon", href: `${base}apple-touch-icon.png` }],
     // Google Tag Manager (analytics): the snippet Google gives, on every page.
     [
       "script",
@@ -58,8 +59,12 @@ gtag('js', new Date());`,
     const banner = sectionBanners[route.split("/")[0]] ?? "framework";
     const url = new URL(route, origin).href;
     const cover = pageData.frontmatter.cover;
-    const image = new URL(cover?.src ?? `/social/${banner}.png`, origin).href;
-    const alt = cover?.alt ?? `CHO — ${bannerLabels[banner]}, with the orange butterfly logo`;
+    const imageUrl = new URL(cover?.src ?? `/social/${banner}.png`, origin);
+    if (imageUrl.origin === origin && imageUrl.pathname.startsWith("/social/")) {
+      imageUrl.searchParams.set("v", "24b2430");
+    }
+    const image = imageUrl.href;
+    const alt = cover?.alt ?? `CHO — ${bannerLabels[banner]}, with the blue butterfly logo`;
     return [
       ["meta", { property: "og:type", content: route ? "article" : "website" }],
       ["meta", { property: "og:site_name", content: "CHO" }],

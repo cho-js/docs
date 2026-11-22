@@ -6,6 +6,10 @@ lastUpdated: false
 
 The documentation covers CHO through **[45bb787 · fix(cli): release config (#32)](https://github.com/cho-js/cho/commit/45bb7873ab669f452a80e94f11a4c5fc7b561043)** on `main`.
 
+## November 22, 2026 · New CHO butterfly
+
+The site theme, sharing cards, article artwork and app icons use the blue butterfly from [CHO commit 24b2430](https://github.com/cho-js/cho/commit/24b24309bd3c89ef35fc095024e91dfe762beee1).
+
 ## November 21, 2026 · Portability and decorators
 
 The [new blog article](/blog/portable-applications-explicit-dependencies) explains how deployment-specific providers and explicit, type-checked tokens keep application code portable.
