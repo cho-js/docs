@@ -2,6 +2,8 @@
 
 Use [`HonoLinker`](/api/vendor-hono#symbol-HonoLinker) to mount compiled routes on Hono. This gives controllers access to Hono middleware and native context while preserving the request and response interface used by the [HTTP tutorial](/web/quick-start).
 
+Hono decodes path parameters and preserves malformed encodings as sent. For example, a request to `/books/%` passes `"%"` to the handler. See [path parameter behavior by adapter](/web/routing#percent-encoded-path-parameters).
+
 ## Install and run
 
 Add `@chojs/vendor-hono` using the JSR installer for your runtime. For example, run `deno add jsr:@chojs/vendor-hono` in the HTTP tutorial project. Replace its `main.ts` with:
@@ -36,7 +38,7 @@ To run a Hono middleware on just one CHO controller or method, wrap it with [`fr
 
 ## Use native bindings
 
-`ctx.native` contains Hono's `Context`, including [`env`](/api/core-utils#symbol-env) when supplied by the host. On a worker that needs bindings, forward the worker's `request`, `env` and execution context to the native Hono application's `fetch`. In controllers that need only the standard request, use `ctx.req`. Configure unmatched requests on Hono and route failures through [CHO error handlers](/web/error-handling).
+`ctx.native` contains Hono's `Context`, including its native `env` property when supplied by the host. On a worker that needs bindings, forward the worker's `request`, `env` and execution context to the native Hono application's `fetch`. In controllers that need only the standard request, use `ctx.req`. Configure unmatched requests on Hono and route failures through [CHO error handlers](/web/error-handling).
 
 ### Forward worker bindings
 

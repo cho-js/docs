@@ -444,3 +444,36 @@ to_issues([{ path: [{ key: "title" }], message: "Required" }]);
 ```ts
 error_issues(new Error("Missing ISBN")); // [{ message: "Missing ISBN" }]
 ```
+
+## setEnv {#symbol-setEnv}
+
+`setEnv(source: EnvSource | undefined): void` sets a program-wide source before the fallback to `process.env`. Set it before constructing the application. This function and `set_env` configure the same source.
+
+```ts
+import { env, setEnv } from "@chojs/core/utils";
+
+setEnv({ BRANCH: "central" });
+const branch = env("BRANCH"); // "central"
+setEnv(undefined); // restore process-level lookup
+```
+
+## envBool {#symbol-envBool}
+
+`envBool(key: string): boolean` accepts the strings `1`, `true`, `yes` and `on`, ignoring case. A missing variable or any other value returns false.
+
+```ts
+import { envBool } from "@chojs/core/utils";
+
+const tracing = envBool("TRACE"); // true when TRACE=YES
+```
+
+## envNum {#symbol-envNum}
+
+`envNum(key: string): number` uses JavaScript numeric conversion. Validate the result before using it as a limit or port.
+
+```ts
+import { envNum } from "@chojs/core/utils";
+
+const limit = envNum("MAX_ITEMS");
+const maxItems = Number.isInteger(limit) && limit > 0 ? limit : 100;
+```

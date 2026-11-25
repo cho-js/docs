@@ -119,3 +119,17 @@ Catch the error at the boundary that can act on it. Match a stable code with `is
 | `CHO_WEB_INVALID_SOCKET` | Check that each controller with socket events has one upgrade route and at most one handler per event |
 | `CHO_WEB_INVALID_SOCKET_RESULT` | Check that the value sent to the client can be encoded as text, bytes or JSON |
 | `CHO_FASTIFY_NO_SOCKET` | Select the built-in or Hono linker for an application with `@Ws` routes |
+
+## Workspace CLI errors
+
+| Error | What to check |
+| --- | --- |
+| `CHO_CLI_NO_WORKSPACE` | Run `cho add` or `cho serve` under the directory containing `cho.json`. |
+| `CHO_CLI_INVALID_CONFIG`, `CHO_CLI_INVALID_MANIFEST` | Read the field named in the diagnostic. Use strict JSON and a named root package with a workspace array for `cho add`. |
+| `CHO_CLI_INVALID_NAME`, `CHO_CLI_INVALID_OPTION` | Check project naming rules and the command's help. Pass application flags after `--` when serving. |
+| `CHO_CLI_TARGET_EXISTS`, `CHO_CLI_PROJECT_EXISTS` | Choose an unused workspace folder or project name and directory. |
+| `CHO_CLI_UNKNOWN_PROJECT`, `CHO_CLI_NOT_AN_APPLICATION` | Name a runnable application from `cho.json`. Libraries expose modules for other projects to import. |
+| `CHO_CLI_NOT_INSTALLED`, `CHO_CLI_NOT_STARTED` | Install dependencies at the root or check that the selected runtime executable is available. |
+| `CHO_CLI_WRITE_FAILED` | Inspect the reported file operation and correct the directory or permissions before retrying. |
+
+If the installer fails after the files were written, the generated project remains in place. Retry the printed installation command at the workspace root. [Add and run workspace projects](/guide/workspace-projects)

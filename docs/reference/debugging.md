@@ -32,7 +32,7 @@ CHO_DEBUGLOG=cho:web,cho:di bun run main.ts
 
 :::
 
-Use `CHO_DEBUGLOG='cho:*'` for matching context names or `CHO_DEBUG=1` for all contexts. On a host that supplies environment bindings directly, call `set_env(bindings)` from `@chojs/core/utils` before creating the application. The environment source is process-wide and a logger reads the setting when constructed.
+Use `CHO_DEBUGLOG='cho:*'` for matching context names or `CHO_DEBUG=1` for all contexts. On a host that supplies environment bindings directly, call [`setEnv(bindings)`](/guide/environment) from your application package before creating the application. The environment source is process-wide and a logger reads the setting when constructed.
 
 ## Use the trace to isolate a failure
 

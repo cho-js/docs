@@ -4,7 +4,11 @@ lastUpdated: false
 
 # Documentation status
 
-The documentation covers CHO through **[45bb787 · fix(cli): release config (#32)](https://github.com/cho-js/cho/commit/45bb7873ab669f452a80e94f11a4c5fc7b561043)** on `main`.
+The documentation covers CHO through **[71ae544 · feat: extend the cli commands (#44)](https://github.com/cho-js/cho/commit/71ae544b12ab848ab462878702cf89f897188e64)** on `main`.
+
+## November 25, 2026 · Multi-project workspaces, environment and routing
+
+The [workspace guide](/guide/create-workspace) covers the common layout for Deno, Node.js and Bun. Learn to [add libraries and run applications](/guide/workspace-projects), [read environment settings](/guide/environment) and [handle encoded path parameters](/web/routing#percent-encoded-path-parameters). The published workspace schema follows the CLI source. [Compare CHO revisions](https://github.com/cho-js/cho/compare/45bb7873ab669f452a80e94f11a4c5fc7b561043...71ae544b12ab848ab462878702cf89f897188e64)
 
 ## November 22, 2026 · Press kit
 

@@ -1,4 +1,4 @@
-<!-- Table, legend and notes from CHO's compatibility.html at 45bb787. -->
+<!-- Table, legend and notes from CHO's compatibility.html at 71ae544. -->
 <template>
   <section class="compatibility" aria-label="CHO runtime support">
       <p class="lead">
@@ -39,7 +39,7 @@
             </tr>
             <tr>
               <th scope="row">
-                <a href="https://github.com/cho-js/cho/blob/45bb7873ab669f452a80e94f11a4c5fc7b561043/core/README.md"><code>@chojs/core</code></a>
+                <a href="https://github.com/cho-js/cho/blob/71ae544b12ab848ab462878702cf89f897188e64/core/README.md"><code>@chojs/core</code></a>
                 <small>Dependency injection, modules, errors</small>
               </th>
               <td><span class="mark yes" role="img" aria-label="Yes">✓</span></td>
@@ -78,7 +78,7 @@
             </tr>
             <tr>
               <th scope="row">
-                <a href="https://github.com/cho-js/cho/blob/45bb7873ab669f452a80e94f11a4c5fc7b561043/web/README.md"><code>@chojs/web</code></a>
+                <a href="https://github.com/cho-js/cho/blob/71ae544b12ab848ab462878702cf89f897188e64/web/README.md"><code>@chojs/web</code></a>
                 <small>Controllers, routes, middlewares, validation</small>
               </th>
               <td><span class="mark yes" role="img" aria-label="Yes">✓</span></td>
@@ -165,7 +165,7 @@
             </tr>
             <tr>
               <th scope="row">
-                <a href="https://github.com/cho-js/cho/blob/45bb7873ab669f452a80e94f11a4c5fc7b561043/vendor/cho/README.md"><code
+                <a href="https://github.com/cho-js/cho/blob/71ae544b12ab848ab462878702cf89f897188e64/vendor/cho/README.md"><code
                   >@chojs/vendor-cho</code></a>
                 <small>Middlewares: CORS, auth, compression, …</small>
               </th>
@@ -176,7 +176,7 @@
             </tr>
             <tr>
               <th scope="row">
-                <a href="https://github.com/cho-js/cho/blob/45bb7873ab669f452a80e94f11a4c5fc7b561043/extras/openapi/README.md"><code
+                <a href="https://github.com/cho-js/cho/blob/71ae544b12ab848ab462878702cf89f897188e64/extras/openapi/README.md"><code
                   >@chojs/openapi</code></a>
                 <small>The OpenAPI document, and its page</small>
               </th>
@@ -192,7 +192,7 @@
             </tr>
             <tr>
               <th scope="row">
-                <a href="https://github.com/cho-js/cho/blob/45bb7873ab669f452a80e94f11a4c5fc7b561043/extras/dev/README.md"><code
+                <a href="https://github.com/cho-js/cho/blob/71ae544b12ab848ab462878702cf89f897188e64/extras/dev/README.md"><code
                   >@chojs/dev</code></a>
                 <small>The endpoints of an application, and its graph</small>
               </th>
@@ -212,7 +212,7 @@
             </tr>
             <tr>
               <th scope="row">
-                <a href="https://github.com/cho-js/cho/blob/45bb7873ab669f452a80e94f11a4c5fc7b561043/vendor/hono/README.md"><code
+                <a href="https://github.com/cho-js/cho/blob/71ae544b12ab848ab462878702cf89f897188e64/vendor/hono/README.md"><code
                   >@chojs/vendor-hono</code></a>
                 <small>Routes on Hono</small>
               </th>
@@ -223,7 +223,7 @@
             </tr>
             <tr>
               <th scope="row">
-                <a href="https://github.com/cho-js/cho/blob/45bb7873ab669f452a80e94f11a4c5fc7b561043/vendor/fastify/README.md"><code
+                <a href="https://github.com/cho-js/cho/blob/71ae544b12ab848ab462878702cf89f897188e64/vendor/fastify/README.md"><code
                   >@chojs/vendor-fastify</code></a>
                 <small>Routes on Fastify</small>
               </th>
@@ -258,7 +258,7 @@
             </tr>
             <tr>
               <th scope="row">
-                <a href="https://github.com/cho-js/cho/blob/45bb7873ab669f452a80e94f11a4c5fc7b561043/command/README.md"><code>@chojs/command</code></a>
+                <a href="https://github.com/cho-js/cho/blob/71ae544b12ab848ab462878702cf89f897188e64/command/README.md"><code>@chojs/command</code></a>
                 <small>Command-line applications</small>
               </th>
               <td><span class="mark yes" role="img" aria-label="Yes">✓</span></td>
@@ -273,7 +273,7 @@
             </tr>
             <tr>
               <th scope="row">
-                <a href="https://github.com/cho-js/cho/blob/45bb7873ab669f452a80e94f11a4c5fc7b561043/cli/README.md"><code>@chojs/cli</code></a>
+                <a href="https://github.com/cho-js/cho/blob/71ae544b12ab848ab462878702cf89f897188e64/cli/README.md"><code>@chojs/cli</code></a>
                 <small><code>cho</code>, the tool of the framework</small>
               </th>
               <td><span class="mark yes" role="img" aria-label="Yes">✓</span></td>
@@ -288,7 +288,7 @@
             </tr>
             <tr>
               <th scope="row">
-                <a href="https://github.com/cho-js/cho/blob/45bb7873ab669f452a80e94f11a4c5fc7b561043/extras/prompt/README.md"><code
+                <a href="https://github.com/cho-js/cho/blob/71ae544b12ab848ab462878702cf89f897188e64/extras/prompt/README.md"><code
                   >@chojs/prompt</code></a>
                 <small>Questions in a terminal</small>
               </th>
@@ -308,7 +308,7 @@
             </tr>
             <tr>
               <th scope="row">
-                <a href="https://github.com/cho-js/cho/blob/45bb7873ab669f452a80e94f11a4c5fc7b561043/message/README.md"><code>@chojs/message</code></a>
+                <a href="https://github.com/cho-js/cho/blob/71ae544b12ab848ab462878702cf89f897188e64/message/README.md"><code>@chojs/message</code></a>
                 <small>Handlers of messages, contracts, the client</small>
               </th>
               <td><span class="mark yes" role="img" aria-label="Yes">✓</span></td>
@@ -323,7 +323,7 @@
             </tr>
             <tr>
               <th scope="row">
-                <a href="https://github.com/cho-js/cho/blob/45bb7873ab669f452a80e94f11a4c5fc7b561043/vendor/nats/README.md"><code
+                <a href="https://github.com/cho-js/cho/blob/71ae544b12ab848ab462878702cf89f897188e64/vendor/nats/README.md"><code
                   >@chojs/vendor-nats</code></a>
                 <small>NATS, with JetStream</small>
               </th>
@@ -354,7 +354,7 @@
             </tr>
             <tr>
               <th scope="row">
-                <a href="https://github.com/cho-js/cho/blob/45bb7873ab669f452a80e94f11a4c5fc7b561043/vendor/kafka/README.md"><code
+                <a href="https://github.com/cho-js/cho/blob/71ae544b12ab848ab462878702cf89f897188e64/vendor/kafka/README.md"><code
                   >@chojs/vendor-kafka</code></a>
                 <small>Kafka</small>
               </th>
@@ -394,8 +394,8 @@
         <li id="note-1">
           <strong>The environment on a Worker.</strong> A Worker has no
           <code>process</code>: give the environment to CHO with
-          <code>set_env()</code> of <code>@chojs/core/utils</code>, as debug
-          logging reads it.
+          <code>setEnv()</code> of <code>@chojs/web</code> or of
+          <code>@chojs/message</code>, as debug logging reads it.
         </li>
         <li id="note-2">
           <strong>Decorators on Node.js.</strong> Node.js does not run
@@ -515,7 +515,7 @@
         </li>
         <li>
           <strong>The Autobahn test suite</strong> is run by hand:
-          <a href="https://github.com/cho-js/cho/blob/45bb7873ab669f452a80e94f11a4c5fc7b561043/tools/autobahn/README.md"><code>tools/autobahn</code></a>.
+          <a href="https://github.com/cho-js/cho/blob/71ae544b12ab848ab462878702cf89f897188e64/tools/autobahn/README.md"><code>tools/autobahn</code></a>.
         </li>
         <li>
           Each package says more in the "Runtime support" section of its

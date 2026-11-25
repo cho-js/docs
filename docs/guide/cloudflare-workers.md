@@ -40,7 +40,7 @@ BRANCH = "central"
 
 The provider reads a binding at module initialization. If creating a provider opens a connection or performs other I/O, [create the application on the first request](/guide/runtimes#cloudflare-workers) and reuse its promise for that isolate. For work that should continue after returning a response, import `waitUntil` from `cloudflare:workers` and pass it the promise while handling the request. With Hono, the [native context](/adapters/hono#forward-worker-bindings) can also expose the bindings and execution context.
 
-Keeping class and function names during bundling preserves controller names in logs, diagnostics and generated OpenAPI tags. For CHO debug configuration, pass the relevant environment values to [`set_env`](/api/core-utils#symbol-set_env) from `@chojs/core/utils`. [Debug logging](/reference/debugging)
+Keeping class and function names during bundling preserves controller names in logs, diagnostics and generated OpenAPI tags. For CHO debug configuration, pass the relevant environment values to [`setEnv`](/guide/environment#supply-worker-bindings-before-startup) from `@chojs/web` before creating the application. [Debug logging](/reference/debugging)
 
 ## What runs in workerd
 

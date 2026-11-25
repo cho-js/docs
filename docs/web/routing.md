@@ -46,3 +46,9 @@ console.table(app.routes.map(({ method, path, name }) => ({ method, path, name }
 ## Find a route that never runs
 
 Print `app.routes.map(({ method, path }) => [method, path])` immediately after creation. If the expected method and path are present, send the same request through `app.handler` and inspect the response. With an overlapping literal and parameter route, try the literal first. The selected linker determines matching precedence.
+
+## Percent-encoded path parameters
+
+For the `byId` handler above, `GET /books/First%20Edition` supplies `"First Edition"` to `Param("id")`. The built-in router decodes the captured segment once, so `/books/a%2Fb` supplies one ID, `"a/b"`. Pass that value directly to the lookup.
+
+Malformed encoding is adapter-specific. With the built-in router, `GET /books/%` produces HTTP 400 before the route handler runs. Router-level middleware can still wrap the response. Calling `ChoRouter.match` directly throws an `HttpError` with status 400. Fastify also responds with 400. Hono passes the malformed parameter through as received.

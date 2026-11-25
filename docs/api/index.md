@@ -6,9 +6,9 @@ Choose a guide to build a feature, or open the import path from your source file
 
 | Import path | Start with a guide | Exports |
 | --- | --- | ---: |
-| [`@chojs/web`](/api/web) | [Build and dispatch HTTP routes](/web/quick-start) | 102 |
-| [`@chojs/command`](/api/command) | [Launch a CLI or embed a command](/command/application) | 34 |
-| [`@chojs/message`](/api/message) | [Publish, subscribe and request a reply](/message/contracts) | 83 |
+| [`@chojs/web`](/api/web) | [Build and dispatch HTTP routes](/web/quick-start) | 109 |
+| [`@chojs/command`](/api/command) | [Launch a CLI or embed a command](/command/application) | 41 |
+| [`@chojs/message`](/api/message) | [Publish, subscribe and request a reply](/message/contracts) | 90 |
 | [`@chojs/core`](/api/core) | [Construct and share services](/di/overview) | 51 |
 
 ## Adapters and OpenAPI
@@ -26,7 +26,7 @@ Choose a guide to build a feature, or open the import path from your source file
 
 | Package or entry point | Guide and API examples |
 | --- | --- |
-| `@chojs/cli` executable | [Generate a workspace and configure cho.json](/guide/create-workspace) |
+| `@chojs/cli` executable | [Create a workspace](/guide/create-workspace) and [add or run projects](/guide/workspace-projects) |
 | `@chojs/dev` | [List endpoints, inspect dependencies and mount the graph viewer](/advanced/inspect-application) |
 | `@chojs/prompt` | [Ask and validate terminal questions](/command/prompts) |
 | `@chojs/prompt/testing` | [Script key presses and inspect the screen](/command/prompts#script-a-terminal) |
@@ -37,7 +37,7 @@ Choose a guide to build a feature, or open the import path from your source file
 | Import path | Start with a guide | Exports |
 | --- | --- | ---: |
 | [`@chojs/core/di`](/api/core-di) | [Implement decorators and resolve handlers](/advanced/cho-module) | 69 |
-| [`@chojs/core/utils`](/api/core-utils) | [Compose middleware and inspect the runtime](/advanced/core) | 22 |
+| [`@chojs/core/utils`](/api/core-utils) | [Compose middleware and inspect the runtime](/advanced/core) | 25 |
 | [`@chojs/core/utils/test_utils`](/api/core-utils-test_utils) | [Exercise a framework extension](/advanced/cho-module) | 11 |
 | [`@chojs/web/serve`](/api/web-serve) | [Start and drain a network listener](/recipes/shutdown) | 13 |
 | [`@chojs/web/linker`](/api/web-linker) | [Connect an HTTP router](/adapters/custom) | 3 |

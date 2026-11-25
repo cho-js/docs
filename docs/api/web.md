@@ -6,6 +6,20 @@ outline: 2
 
 Start by calling the Fetch handler with a Request, then add a listener or Worker entry point. [Build and dispatch HTTP routes](/web/quick-start) · [Browse all packages](/api/)
 
+## Environment and runtime
+
+Import these shared helpers directly from `@chojs/web`. See [environment configuration](/guide/environment) for a startup example and Worker bindings.
+
+| Export | Use |
+| --- | --- |
+| <span id="symbol-engine"></span>[`engine`](/api/core-utils#symbol-engine) | Detect the current JavaScript runtime. |
+| <span id="symbol-EngineType"></span>[`EngineType`](/api/core-utils#symbol-EngineType) | Type of the runtime identifier returned by `engine()`. |
+| <span id="symbol-env"></span>[`env`](/api/core-utils#symbol-env) | Read a string setting by name. |
+| <span id="symbol-EnvSource"></span>[`EnvSource`](/api/core-utils#symbol-EnvSource) | Type of a record or lookup function accepted by `setEnv`. |
+| <span id="symbol-envBool"></span>[`envBool`](/api/core-utils#symbol-envBool) | Read a boolean setting. |
+| <span id="symbol-envNum"></span>[`envNum`](/api/core-utils#symbol-envNum) | Convert an environment setting to a number. |
+| <span id="symbol-setEnv"></span>[`setEnv`](/api/core-utils#symbol-setEnv) | Install or clear the shared environment source. |
+
 ## AppRef {#symbol-AppRef}
 
 The root of the HTTP graph: the application.
