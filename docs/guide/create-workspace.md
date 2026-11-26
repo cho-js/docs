@@ -1,8 +1,8 @@
 # Create a workspace with the CHO CLI
 
-Use `cho new` to create a workspace and its first application. Choose **web** for an HTTP service or **cli** for a command-line application. For a message consumer or a Cloudflare Worker, start with the [consumer guide](/message/quick-start) or the [Worker entry point](/guide/cloudflare-workers).
+Use `cho new` to create a workspace and its first application. Choose `web` for an HTTP service, `cli` for a command-line tool or `message` for a [Kafka consumer](/message/kafka#start-with-the-cli-template). For deployment to Cloudflare Workers, follow the [Worker entry point guide](/guide/cloudflare-workers).
 
-This guide follows the CLI source at [71ae544](https://github.com/cho-js/cho/commit/71ae544b12ab848ab462878702cf89f897188e64). Run `cho help` to see which commands your installed version supports. The multi-project layout and `cho add` and `cho serve` commands were added after 3.7.1.
+CHO CLI 3.8.0 includes `cho new`, `cho add`, `cho serve` and [`cho generate`](/guide/generate). Use `cho --version` to check your installed CLI.
 
 ## Create and start a web project
 
@@ -39,9 +39,9 @@ cho new library-tools --kind cli --runtime bun --apps-dir tools --project catalo
 | Argument or flag | Meaning | Default |
 | --- | --- | --- |
 | `[name]` | New workspace folder | Asked interactively |
-| `--kind` | First project template, `web` or `cli` | `web` |
+| `--kind` | First project template, `web`, `cli` or `message` | `web` |
 | `--runtime` | Workspace runtime, `deno`, `node` or `bun` | Runtime hosting the CLI |
-| `--project` | First project name | `api` for web, `cli` for commands |
+| `--project` | First project name | `api` for web, `cli` for commands, `worker` for messages |
 | `--apps-dir` | Directory containing the projects | `apps` |
 | `--no-git` | Skip Git initialization | Initialize when outside an existing repository |
 | `--no-install` | Skip dependency installation | Install dependencies |

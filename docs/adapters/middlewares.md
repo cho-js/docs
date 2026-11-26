@@ -53,13 +53,8 @@ What it does:
   The handler does not run.
 - **Any other request** runs as usual, and the CORS headers are added to its
   response.
-- A request without an `Origin` header is left as it is. A request from an
-  origin that is not allowed runs, and gets no CORS header: the browser is what
-  refuses to give the response to the page.
-- With `credentials`, a response never allows `*`: it names the origin of the
-  request.
-- `Vary: Origin` is added whenever the answer depends on the origin of the
-  request, so that caches keep the answers apart.
+- Missing and disallowed origins receive no `Access-Control-Allow-Origin` header. With credentials, an allowed response names the requesting origin.
+- If `origin` is restricted or credentials are enabled, even a request without `Origin` receives `Vary: Origin`. This lets a cache distinguish that response from one served to an allowed browser origin.
 
 **Put it on the router.** A browser sends a preflight request to the path of the
 real request, with the method `OPTIONS`. A middleware declared with
@@ -237,6 +232,7 @@ compress(); // or compress({ threshold: 4096 })
   JavaScript, SVG), is not compressed already, does not say
   `Cache-Control: no-transform`, and is not smaller than `threshold` (1024 bytes
   by default).
+- Media-type parameters are ignored when choosing whether to compress. For example, `application/ld+json; charset=utf-8` and `application/atom+xml; charset=utf-8` qualify when the other compression conditions are met.
 - The body is compressed as a stream, so a streamed response stays streamed.
 - A stream of server-sent events (an `@Sse` handler) is never compressed: its
   events go out as they come.
@@ -247,3 +243,5 @@ compress(); // or compress({ threshold: 4096 })
 ## Check coverage
 
 Send `OPTIONS` with `Origin` and `Access-Control-Request-Method` to a URL that has no explicit options handler. With the router setup above and the configured origin, expect `204` and CORS headers. Send a normal request and check for `x-request-id`. If preflight works only on registered paths, inspect where the middleware was installed.
+
+The [built-in middleware specification](https://github.com/cho-js/cho/blob/07590614be7df86d83cac92169f5c56eb97071b1/vendor/cho/specs.md) details the options, response headers and failure modes for each middleware.

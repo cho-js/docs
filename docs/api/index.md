@@ -26,7 +26,7 @@ Choose a guide to build a feature, or open the import path from your source file
 
 | Package or entry point | Guide and API examples |
 | --- | --- |
-| `@chojs/cli` executable | [Create a workspace](/guide/create-workspace) and [add or run projects](/guide/workspace-projects) |
+| `@chojs/cli` executable | [Create a workspace](/guide/create-workspace), [add or run projects](/guide/workspace-projects), or [generate application code](/guide/generate) |
 | `@chojs/dev` | [List endpoints, inspect dependencies and mount the graph viewer](/advanced/inspect-application) |
 | `@chojs/prompt` | [Ask and validate terminal questions](/command/prompts) |
 | `@chojs/prompt/testing` | [Script key presses and inspect the screen](/command/prompts#script-a-terminal) |

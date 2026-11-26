@@ -451,6 +451,8 @@ body is compressed as a stream: a streamed response stays streamed. A stream
 of server-sent events (`text/event-stream`, an `@Sse` handler) is never
 compressed: its events must go out as they come.
 
+Media-type matching ignores parameters. For example, `application/problem+json; charset=utf-8` qualifies for compression under the same rules as other JSON responses.
+
 It uses the standard `CompressionStream`. On a runtime that does not have
 it, the middleware changes nothing.
 
@@ -479,11 +481,7 @@ other origins call the application from a browser.
   itself, with what is allowed. The rest of the chain does not run.
 - **Any other request** runs the rest of the chain, and the middleware adds
   the CORS headers to its response.
-- A request without an `Origin` header is not a cross-origin request: it is
-  left as it is. A request from an origin that is not allowed gets no CORS
-  header, so the browser refuses to give its response to the page.
-- `Vary: Origin` is added whenever the answer depends on the origin of the
-  request, so that caches keep the answers apart.
+- A missing or disallowed origin receives no `Access-Control-Allow-Origin` header. When `origin` is restricted or `credentials` is enabled, every response includes `Vary: Origin`, including requests without `Origin`.
 
 **Where to put it.** A browser sends a preflight request to the path of
 the real request, with the method `OPTIONS`. A middleware of

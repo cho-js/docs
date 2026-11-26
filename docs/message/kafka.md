@@ -151,3 +151,16 @@ A handler that uses `ctx.native` runs on this adapter only, and not with
 `app.handle`, which has no native message.
 
 The [compatibility report](/reference/compatibility#note-16) distinguishes official Node.js support from broker-tested operation on Deno and Bun. CI runs the real-broker Kafka job on Node.js to save time.
+
+## Start with the CLI template
+
+To create a workspace whose first application consumes Kafka messages, run:
+
+```sh
+cho new inventory --kind message --yes
+cd inventory
+```
+
+The default project is `apps/worker`. Start a Kafka broker at `localhost:9092` (the generated README includes a Docker command), or set `KAFKA_BROKERS` to a comma-separated list of broker addresses. Then run `cho serve worker`. Publish `{"name":"Ada"}` to `worker.hello` and the starter logs `Hello, Ada!`.
+
+For an existing workspace, use `cho add events --kind message --yes` and `cho serve events`. The project name determines both the consumer group (`events`) and the sample topic (`events.hello`). The subscription lives in `app.ts`. The entry point in `main.ts` creates the Kafka linker, starts the consumer and closes it on SIGINT or SIGTERM. This separation lets the generated test deliver messages locally without a broker. To add another subscription, [generate a controller](/guide/generate) in the message project.

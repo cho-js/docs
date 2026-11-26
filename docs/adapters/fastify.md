@@ -84,3 +84,7 @@ ip(ctx: ChoWebContext) {
   return (ctx.native as FastifyNative).request.ip;
 }
 ```
+
+## Identify when a linker error occurs
+
+During registration, a reused linker, a late mount or a WebSocket route can fail with `CHO_FASTIFY_ALREADY_LINKED`, `CHO_FASTIFY_MOUNT_TOO_LATE` or `CHO_FASTIFY_NO_SOCKET`. Address these when creating the application or mounting routes. During a request, `CHO_FASTIFY_WRONG_ADAPTER` and `CHO_FASTIFY_HOOK_FAILED` go through the route's error handlers. If a hook supplies its own error, the adapter passes it through. [Fastify adapter specification](https://github.com/cho-js/cho/blob/07590614be7df86d83cac92169f5c56eb97071b1/vendor/fastify/specs.md)

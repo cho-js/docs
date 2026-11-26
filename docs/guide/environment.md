@@ -19,7 +19,7 @@ if (verbose) console.log(engine(), broker, batchSize);
 | `envNum(key)` | Applies JavaScript's `Number` conversion. A missing or nonnumeric value yields `NaN`. An empty string yields zero. |
 | `engine(): EngineType` | Identifies the current host as `node`, `deno`, `bun`, `workerd`, `edge` or `unknown`. See [runtime support](/reference/compatibility) when choosing an adapter. |
 
-The application-package exports were added after 3.7.1. In projects pinned to 3.7.1, import `engine`, `env`, `env_bool`, `env_num` and `set_env` from `@chojs/core/utils`.
+The application-package exports are available in 3.8.0. In projects pinned to 3.7.1, import `engine`, `env`, `env_bool`, `env_num` and `set_env` from `@chojs/core/utils`.
 
 ## Supply Worker bindings before startup
 

@@ -109,3 +109,5 @@ trace(ctx: ChoWebContext) {
 ```
 
 Two requests receive distinct IDs because the middleware assigns the variable for each Hono context. For values shared by CHO middleware across router implementations, use [request state](/web/context).
+
+The [Hono adapter specification](https://github.com/cho-js/cho/blob/07590614be7df86d83cac92169f5c56eb97071b1/vendor/hono/specs.md) describes matching, middleware and how native Hono context reaches CHO handlers.

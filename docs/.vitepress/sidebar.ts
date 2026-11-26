@@ -10,6 +10,7 @@ const setup = {
     { text: "Set up a project", link: "/guide/getting-started" },
     { text: "Create a workspace with the CLI", link: "/guide/create-workspace" },
     { text: "Add and run workspace projects", link: "/guide/workspace-projects" },
+    { text: "Generate application code", link: "/guide/generate" },
     { text: "Runtime setup", link: "/guide/runtimes" },
     { text: "Environment and runtime detection", link: "/guide/environment" },
     { text: "Runtime compatibility", link: "/reference/compatibility" },

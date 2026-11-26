@@ -4,7 +4,11 @@ lastUpdated: false
 
 # Documentation status
 
-The documentation covers CHO through **[71ae544 · feat: extend the cli commands (#44)](https://github.com/cho-js/cho/commit/71ae544b12ab848ab462878702cf89f897188e64)** on `main`.
+The documentation covers CHO through **[0759061 · chore: utils](https://github.com/cho-js/cho/commit/07590614be7df86d83cac92169f5c56eb97071b1)** on `main`.
+
+## November 25, 2026 · CLI generation and Kafka starter
+
+CHO 3.8.0 can [generate controllers, services and modules](/guide/generate) and [scaffold a Kafka consumer](/message/kafka#start-with-the-cli-template). The documentation also covers CORS cache headers, compression of structured media types and the [macOS and Windows CI matrix](/reference/compatibility#operating-system-coverage). [Compare CHO revisions](https://github.com/cho-js/cho/compare/71ae544b12ab848ab462878702cf89f897188e64...07590614be7df86d83cac92169f5c56eb97071b1)
 
 ## November 25, 2026 · Multi-project workspaces, environment and routing
 

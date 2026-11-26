@@ -1,6 +1,6 @@
 # Set up a CHO project
 
-To generate a web or command-line application, follow [Create a workspace with the CHO CLI](/guide/create-workspace). For an existing project or a different entry point, use the setup below.
+To generate a web application, command-line tool or Kafka consumer, follow [Create a workspace with the CHO CLI](/guide/create-workspace). For an existing project or a different entry point, use the setup below.
 
 
 Choose the package that owns your entry point. You can add another package later when the application gains a second interface.

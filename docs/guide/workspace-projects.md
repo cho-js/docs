@@ -31,7 +31,7 @@ The package scope comes from the root package name. Substitute your workspace na
 | `cho add [name]` option | Effect |
 | --- | --- |
 | `--type application\|library` | Choose a runnable project or shared package. The default is application. |
-| `--kind web\|cli` | Choose the application template. The default is web. Libraries have no kind. |
+| `--kind web\|cli\|message` | Choose the application template. The default is web. Libraries have no kind. |
 | `--no-install` | Write the files and manifests and defer package installation. |
 | `--yes`, `-y` | Accept remaining defaults. Supply the name for unattended use. |
 | `--dry-run` | Show the proposed file and manifest changes without writing files or running the installer. |
@@ -47,6 +47,6 @@ cho serve api --runtime bun         # use Bun for this invocation
 cho serve labels -- hello --name Ada
 ```
 
-The CLI runs the configured entry file in the project's own directory. Web applications watch by default. CLI applications run once and receive the arguments after `--`, including flags such as `--name`. The launcher prints its command to standard error, leaves standard output to the application and propagates its exit code.
+The CLI runs the configured entry file in the project's own directory. Web and message applications watch by default. The [generated message app](/message/kafka#start-with-the-cli-template) needs a reachable Kafka broker. CLI applications run once and receive the arguments after `--`, including flags such as `--name`. The launcher prints its command to standard error, leaves standard output to the application and propagates its exit code.
 
-Without a project name, `cho serve` selects the project containing the current directory. From the root it selects the sole application, or asks you to name one when there are several. A library cannot be served. If the workspace dependencies are missing, run the indicated installation command at the workspace root. `cho help add` and `cho help serve` show the available options.
+Without a project name, `cho serve` selects the project containing the current directory. From the root it selects the sole application, or asks you to name one when there are several. A library cannot be served. If the workspace dependencies are missing, run the indicated installation command at the workspace root. `cho help add` and `cho help serve` show the available options. To scaffold a class inside an application, see [Generate a controller, service or module](/guide/generate).
