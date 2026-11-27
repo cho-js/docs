@@ -4,7 +4,11 @@ lastUpdated: false
 
 # Documentation status
 
-The documentation covers CHO through **[0759061 · chore: utils](https://github.com/cho-js/cho/commit/07590614be7df86d83cac92169f5c56eb97071b1)** on `main`.
+The documentation covers CHO through **[b360b42 · docs: assets (#50)](https://github.com/cho-js/cho/commit/b360b42623e7831cb6ee7eb62276bb9d60c342d8)** on `main`.
+
+## November 27, 2026 · AsyncAPI and refreshed butterfly artwork
+
+CHO 3.9.0 adds an [AsyncAPI guide](/message/asyncapi) and [package reference](/api/asyncapi) for documenting received messages, outbound contracts and replies. The [press kit](/press-kit), social cards and site icons use the updated butterfly artwork. [Compare CHO revisions](https://github.com/cho-js/cho/compare/07590614be7df86d83cac92169f5c56eb97071b1...b360b42623e7831cb6ee7eb62276bb9d60c342d8)
 
 ## November 25, 2026 · CLI generation and Kafka starter
 

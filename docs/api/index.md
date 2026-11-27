@@ -8,10 +8,10 @@ Choose a guide to build a feature, or open the import path from your source file
 | --- | --- | ---: |
 | [`@chojs/web`](/api/web) | [Build and dispatch HTTP routes](/web/quick-start) | 109 |
 | [`@chojs/command`](/api/command) | [Launch a CLI or embed a command](/command/application) | 41 |
-| [`@chojs/message`](/api/message) | [Publish, subscribe and request a reply](/message/contracts) | 90 |
+| [`@chojs/message`](/api/message) | [Publish, subscribe and request a reply](/message/contracts) | 93 |
 | [`@chojs/core`](/api/core) | [Construct and share services](/di/overview) | 51 |
 
-## Adapters and OpenAPI
+## Adapters and API documentation
 
 | Import path | Start with a guide | Exports |
 | --- | --- | ---: |
@@ -21,6 +21,7 @@ Choose a guide to build a feature, or open the import path from your source file
 | [`@chojs/vendor-nats`](/api/vendor-nats) | [Request a reply or consume durable events](/message/nats) | 33 |
 | [`@chojs/vendor-kafka`](/api/vendor-kafka) | [Consume partitioned events](/message/kafka) | 17 |
 | [`@chojs/openapi`](/api/openapi) | [Give clients an API description](/web/openapi) | 26 |
+| [`@chojs/asyncapi`](/api/asyncapi) | [Publish a message catalog](/message/asyncapi) | 22 |
 
 ## Developer tools
 
@@ -37,11 +38,11 @@ Choose a guide to build a feature, or open the import path from your source file
 | Import path | Start with a guide | Exports |
 | --- | --- | ---: |
 | [`@chojs/core/di`](/api/core-di) | [Implement decorators and resolve handlers](/advanced/cho-module) | 69 |
-| [`@chojs/core/utils`](/api/core-utils) | [Compose middleware and inspect the runtime](/advanced/core) | 25 |
-| [`@chojs/core/utils/test_utils`](/api/core-utils-test_utils) | [Exercise a framework extension](/advanced/cho-module) | 11 |
+| [`@chojs/core/utils`](/api/core-utils) | [Compose middleware and inspect the runtime](/advanced/core) | 30 |
+| [`@chojs/core/utils/test_utils`](/api/core-utils-test_utils) | [Exercise a framework extension](/advanced/cho-module) | 14 |
 | [`@chojs/web/serve`](/api/web-serve) | [Start and drain a network listener](/recipes/shutdown) | 13 |
 | [`@chojs/web/linker`](/api/web-linker) | [Connect an HTTP router](/adapters/custom) | 3 |
 | [`@chojs/web/graph`](/api/web-graph) | [Inspect compiled HTTP operations](/web/api-docs) | 21 |
 | [`@chojs/message/linker`](/api/message-linker) | [Connect a broker](/message/adapters) | 12 |
-| [`@chojs/message/graph`](/api/message-graph) | [Inspect compiled subscriptions](/message/application) | 17 |
+| [`@chojs/message/graph`](/api/message-graph) | [Inspect compiled subscriptions](/message/application) | 20 |
 

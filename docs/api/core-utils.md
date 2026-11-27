@@ -477,3 +477,17 @@ import { envNum } from "@chojs/core/utils";
 const limit = envNum("MAX_ITEMS");
 const maxItems = Number.isInteger(limit) && limit > 0 ? limit : 100;
 ```
+
+## Shared JSON Schema conversion
+
+OpenAPI and AsyncAPI share `Schemas`, `JsonSchema`, `SchemaIo`, `SchemaTarget` and `ToJsonSchema` from this entry point. `Schemas` caches conversions by validator and direction. It moves referenced definitions into `components` and returns a separate copy for each use.
+
+```ts
+import { debuglog, Schemas } from "@chojs/core/utils";
+
+const schemas = new Schemas("draft-07", undefined, debuglog("catalog"));
+const payload = schemas.of(validator, "input", "books.returned");
+if (payload) console.log(schemas.resolve(payload), schemas.components);
+```
+
+Use `"draft-07"` for AsyncAPI 3 and `"draft-2020-12"` for OpenAPI 3.1. The optional converter receives the validator and the requested direction (`"input"` or `"output"`) and returns a schema object or `undefined`.

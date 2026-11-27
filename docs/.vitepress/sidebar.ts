@@ -117,6 +117,7 @@ const messages = {
     { text: "Delivery context", link: "/message/handlers" },
     { text: "Read and validate arguments", link: "/message/arguments" },
     { text: "Share a message contract", link: "/message/contracts" },
+    { text: "Publish AsyncAPI documentation", link: "/message/asyncapi" },
     { text: "Return a reply", link: "/message/replies" },
     { text: "Message middleware", link: "/message/middlewares" },
     { text: "Failed deliveries", link: "/message/error-handling" },
@@ -165,13 +166,14 @@ const packages = [
     { text: "@chojs/command", link: "/api/command" },
     { text: "@chojs/message", link: "/api/message" },
   ] },
-  { text: "Adapters and OpenAPI", items: [
+  { text: "Adapters and API documentation", items: [
     { text: "@chojs/vendor-cho", link: "/api/vendor-cho" },
     { text: "@chojs/vendor-hono", link: "/api/vendor-hono" },
     { text: "@chojs/vendor-fastify", link: "/api/vendor-fastify" },
     { text: "@chojs/vendor-nats", link: "/api/vendor-nats" },
     { text: "@chojs/vendor-kafka", link: "/api/vendor-kafka" },
     { text: "@chojs/openapi", link: "/api/openapi" },
+    { text: "@chojs/asyncapi", link: "/api/asyncapi" },
   ] },
   { text: "Framework and extension APIs", items: [
     { text: "@chojs/core", link: "/api/core" },

@@ -597,7 +597,7 @@ A mistake the core finds for the package has a code of the core
 `CHO_CORE_UNKNOWN_OPTION`.
 
 ```ts
-export type ChoMessageErrorCode = "CHO_MESSAGE_CLOSED" | "CHO_MESSAGE_CREATE_FAILED" | "CHO_MESSAGE_DUPLICATE_DECORATOR" | "CHO_MESSAGE_DUPLICATE_TOPIC" | "CHO_MESSAGE_INVALID_ARGUMENT" | "CHO_MESSAGE_INVALID_CLIENT" | "CHO_MESSAGE_INVALID_CONTRACT" | "CHO_MESSAGE_INVALID_INJECTOR" | "CHO_MESSAGE_INVALID_MESSAGE" | "CHO_MESSAGE_INVALID_REPLY" | "CHO_MESSAGE_INVALID_REPLY_ERROR" | "CHO_MESSAGE_INVALID_TARGET" | "CHO_MESSAGE_INVALID_TOPIC" | "CHO_MESSAGE_INVALID_VALUE" | "CHO_MESSAGE_NO_LINKER" | "CHO_MESSAGE_NO_REPLIES" | "CHO_MESSAGE_NO_RESPONDERS" | "CHO_MESSAGE_REQUEST_TIMEOUT" | "CHO_MESSAGE_UNEXPECTED_REPLY" | "CHO_MESSAGE_UNKNOWN_TOPIC";
+export type ChoMessageErrorCode = "CHO_MESSAGE_CLOSED" | "CHO_MESSAGE_CREATE_FAILED" | "CHO_MESSAGE_DUPLICATE_DECORATOR" | "CHO_MESSAGE_DUPLICATE_TOPIC" | "CHO_MESSAGE_INVALID_ARGUMENT" | "CHO_MESSAGE_INVALID_CLIENT" | "CHO_MESSAGE_INVALID_CONTRACT" | "CHO_MESSAGE_INVALID_INJECTOR" | "CHO_MESSAGE_INVALID_MESSAGE" | "CHO_MESSAGE_INVALID_OPTION" | "CHO_MESSAGE_INVALID_REPLY" | "CHO_MESSAGE_INVALID_REPLY_ERROR" | "CHO_MESSAGE_INVALID_TARGET" | "CHO_MESSAGE_INVALID_TOPIC" | "CHO_MESSAGE_INVALID_VALUE" | "CHO_MESSAGE_NO_LINKER" | "CHO_MESSAGE_NO_REPLIES" | "CHO_MESSAGE_NO_RESPONDERS" | "CHO_MESSAGE_REQUEST_TIMEOUT" | "CHO_MESSAGE_UNEXPECTED_REPLY" | "CHO_MESSAGE_UNKNOWN_TOPIC";
 ```
 
 ### Usage {#ChoMessageErrorCode-usage}
@@ -613,6 +613,7 @@ const CODES: Record<ChoMessageErrorCode, true> = {
   CHO_MESSAGE_INVALID_CONTRACT: true,
   CHO_MESSAGE_INVALID_INJECTOR: true,
   CHO_MESSAGE_INVALID_MESSAGE: true,
+  CHO_MESSAGE_INVALID_OPTION: true,
   CHO_MESSAGE_INVALID_REPLY: true,
   CHO_MESSAGE_INVALID_REPLY_ERROR: true,
   CHO_MESSAGE_INVALID_TARGET: true,
@@ -1090,7 +1091,7 @@ A controller, with its instance and its message handlers.
 export class ControllerRef extends NodeRef {
     readonly instance: object;
     readonly methods: MethodRef[];
-    constructor(topic: string, middlewares: ChoMessageMiddlewareFn[], errorHandler: ErrorHandlerRef, instance: object);
+    constructor(topic: string, middlewares: ChoMessageMiddlewareFn[], errorHandler: ErrorHandlerRef, instance: object, doc?: ChoMessageDoc);
 }
 ```
 
@@ -1167,7 +1168,7 @@ A feature: a module that declares controllers.
 ```ts
 export class FeatureRef extends NodeRef {
     readonly controllers: ControllerRef[];
-    constructor(topic: string, middlewares: ChoMessageMiddlewareFn[], errorHandler: ErrorHandlerRef);
+    constructor(topic: string, middlewares: ChoMessageMiddlewareFn[], errorHandler: ErrorHandlerRef, doc?: ChoMessageDoc);
 }
 ```
 
@@ -1417,7 +1418,7 @@ export class MethodRef extends NodeRef {
     readonly args: readonly ChoMessageArg[];
     readonly validated: boolean;
     readonly contract: Contract<unknown, unknown> | undefined;
-    constructor(name: string, topic: string, middlewares: ChoMessageMiddlewareFn[], errorHandler: ErrorHandlerRef, handler: ChoMessageHandler, args?: readonly ChoMessageArg[], validated?: boolean, contract?: Contract<unknown, unknown>);
+    constructor(name: string, topic: string, middlewares: ChoMessageMiddlewareFn[], errorHandler: ErrorHandlerRef, handler: ChoMessageHandler, args?: readonly ChoMessageArg[], validated?: boolean, contract?: Contract<unknown, unknown>, doc?: ChoMessageDoc);
 }
 ```
 
@@ -1501,10 +1502,11 @@ A node of the message graph that has a topic, middlewares and an error handler.
 
 ```ts
 export abstract class NodeRef {
+    readonly doc: ChoMessageDoc;
     readonly topic: string;
     readonly middlewares: ChoMessageMiddlewareFn[];
     readonly errorHandler: ErrorHandlerRef;
-    constructor(topic: string, middlewares: ChoMessageMiddlewareFn[], errorHandler: ErrorHandlerRef);
+    constructor(topic: string, middlewares: ChoMessageMiddlewareFn[], errorHandler: ErrorHandlerRef, doc?: ChoMessageDoc);
 }
 ```
 
@@ -1969,3 +1971,15 @@ const Next = contract(options);
 ```
 
 [Sending and handling a transformed message](/message/contracts#use-different-types-on-the-wire-and-in-the-handler)
+
+## Doc {#symbol-Doc}
+
+Use `@Doc(options: ChoMessageDoc)` once on a handler, controller or feature module. Set `tags` and `hidden` at any of these levels. On a handler, add `summary`, `description`, a unique `operationId`, or a `reply` object (`ChoMessageDocReply`) with an optional description and validator. Contracts supply their own reply schema. A handler-only option on a class raises `CHO_MESSAGE_INVALID_OPTION`.
+
+```ts
+@Doc({ operationId: "recordReturn", summary: "Return a borrowed copy" })
+@Subscribe("returned")
+record(ctx: ChoMessageContext) { /* handle the delivery */ }
+```
+
+[Publish a message catalog with AsyncAPI](/message/asyncapi)

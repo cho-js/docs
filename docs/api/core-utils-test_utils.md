@@ -227,3 +227,16 @@ const nonEmpty = standard_schema<string, string>((value) =>
     : { issues: [{ message: "Expected a nonempty string" }] }
 );
 ```
+
+## Create validators for schema conversion examples
+
+```ts
+import { json_schema_only, json_schema_validator, parse_validator } from "@chojs/core/utils/test_utils";
+
+const withoutSchema = parse_validator();
+const calls: string[] = [];
+const transforming = json_schema_validator({ type: "string" }, { type: "number" }, calls);
+const standardOnly = json_schema_only({ type: "string" }, value => typeof value === "string");
+```
+
+`parse_validator` returns a pass-through parser with no JSON Schema. `json_schema_validator` supplies separate input and output schemas and records the requested direction and dialect in `calls`. `json_schema_only` supplies Standard Schema validation and JSON Schema conversion without a parse method.

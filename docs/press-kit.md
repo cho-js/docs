@@ -28,6 +28,8 @@ Both SVGs have transparent backgrounds. Choose the version that matches the surf
   </figure>
 </div>
 
+[Download the original light-background logo as a PNG](/press/cho-on-light.png).
+
 ## Cross-runtime banners
 
 Each banner pairs the butterfly with **“One framework. Four runtimes.”** and names the four supported runtimes. Both are 1200 × 630 PNGs, ready for a social post or an article cover.

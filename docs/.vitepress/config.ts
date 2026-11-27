@@ -27,7 +27,7 @@ export default defineConfig({
   head: [
     ["link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "anonymous" }],
     ["link", { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" }],
-    ["link", { rel: "icon", href: `${base}favicon.ico?v=24b2430` }],
+    ["link", { rel: "icon", href: `${base}favicon.ico?v=b360b42` }],
     ["link", { rel: "apple-touch-icon", href: `${base}apple-touch-icon.png` }],
     // Google Tag Manager (analytics): the snippet Google gives, on every page.
     [
@@ -60,8 +60,8 @@ gtag('js', new Date());`,
     const url = new URL(route, origin).href;
     const cover = pageData.frontmatter.cover;
     const imageUrl = new URL(cover?.src ?? `/social/${banner}.png`, origin);
-    if (imageUrl.origin === origin && imageUrl.pathname.startsWith("/social/")) {
-      imageUrl.searchParams.set("v", "24b2430");
+    if (imageUrl.origin === origin && ["/social/", "/press/"].some(prefix => imageUrl.pathname.startsWith(prefix))) {
+      imageUrl.searchParams.set("v", "b360b42");
     }
     const image = imageUrl.href;
     const alt = cover?.alt ?? `CHO — ${bannerLabels[banner]}, with the blue butterfly logo`;
@@ -89,7 +89,7 @@ gtag('js', new Date());`,
   },
   themeConfig: {
     siteTitle: false,
-    logo: '/cho.svg',
+    logo: { light: "/cho.svg", dark: "/press/cho-on-dark.svg" },
     outline: [2, 3],
     search: { provider: "local" },
     nav: [
