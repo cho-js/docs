@@ -61,7 +61,7 @@ for (const feature of app.graph.features) {
 }
 ```
 
-A custom argument reader may have no `info`. `method.validated` indicates whether CHO's validation middleware covers the method. Use `app.routes` for a complete runtime inventory, including endpoints added with [`app.mount`](/web/mounted-routes).
+A custom argument reader may have no `info`. `method.validated` indicates whether chō's validation middleware covers the method. Use `app.routes` for a complete runtime inventory, including endpoints added with [`app.mount`](/web/mounted-routes).
 
 ## Inspect the operation a client will see
 

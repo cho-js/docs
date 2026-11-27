@@ -16,7 +16,7 @@ Choose a guide to build a feature, or open the import path from your source file
 | Import path | Start with a guide | Exports |
 | --- | --- | ---: |
 | [`@chojs/vendor-cho`](/api/vendor-cho) | [Apply an HTTP request policy](/adapters/middlewares) | 26 |
-| [`@chojs/vendor-hono`](/api/vendor-hono) | [Use Hono middleware in CHO](/adapters/hono) | 10 |
+| [`@chojs/vendor-hono`](/api/vendor-hono) | [Use Hono middleware in chō](/adapters/hono) | 10 |
 | [`@chojs/vendor-fastify`](/api/vendor-fastify) | [Use native Fastify plugins and hooks](/adapters/fastify) | 12 |
 | [`@chojs/vendor-nats`](/api/vendor-nats) | [Request a reply or consume durable events](/message/nats) | 33 |
 | [`@chojs/vendor-kafka`](/api/vendor-kafka) | [Consume partitioned events](/message/kafka) | 17 |

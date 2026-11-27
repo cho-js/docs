@@ -1,8 +1,8 @@
 # Consume inventory events from Kafka
 
-`@chojs/vendor-kafka` runs on **Node.js, Deno and Bun**. The upstream client, `@platformatic/kafka`, targets Node.js (22.22 or 24.6 and later). CHO has also tested the adapter against a real broker on Deno 2.9 and Bun 1.4 through their Node compatibility layers. Recheck the broker tests when upgrading the client on those runtimes.
+`@chojs/vendor-kafka` runs on **Node.js, Deno and Bun**. The upstream client, `@platformatic/kafka`, targets Node.js (22.22 or 24.6 and later). chō has also tested the adapter against a real broker on Deno 2.9 and Bun 1.4 through their Node compatibility layers. Recheck the broker tests when upgrading the client on those runtimes.
 
-The broker tests use a plaintext connection. TLS, SASL and compression are outside that coverage. [Cloudflare Workers](/guide/cloudflare-workers) supports local CHO message handling. Run the Kafka consumer in a server process.
+The broker tests use a plaintext connection. TLS, SASL and compression are outside that coverage. [Cloudflare Workers](/guide/cloudflare-workers) supports local chō message handling. Run the Kafka consumer in a server process.
 
 To save CI time, the dedicated Kafka integration job uses Node.js. To run the same real-broker suite on Deno or Bun, see [Verify Kafka delivery and retries](/message/kafka-check#check-the-adapter-on-your-runtime).
 
@@ -68,7 +68,7 @@ After retry exhaustion without a dead-letter destination, or if writing the dead
 
 ## Design for redelivery
 
-The inventory tutorial throws its own `TypeError` for an invalid ISBN, so that example exercises the ordinary retry policy. If a route instead uses [CHO validation](/message/arguments) and the delivery rejects with `CHO_MESSAGE_INVALID_MESSAGE`, Kafka skips retries and immediately applies the dead-letter policy.
+The inventory tutorial throws its own `TypeError` for an invalid ISBN, so that example exercises the ordinary retry policy. If a route instead uses [chō validation](/message/arguments) and the delivery rejects with `CHO_MESSAGE_INVALID_MESSAGE`, Kafka skips retries and immediately applies the dead-letter policy.
 
 A successful application write can precede a failed offset commit. Use a stable event identifier for writes that must tolerate repeated delivery. Increasing concurrency allows different partitions to progress independently. Records in the same partition remain ordered, including during retries.
 

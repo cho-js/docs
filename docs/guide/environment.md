@@ -34,4 +34,4 @@ const branch = env("BRANCH") ?? "central";
 
 Call `setEnv` before creating the application so startup code and newly created loggers see the bindings. The configured source is shared by all three application packages for the lifetime of the program. Supply deployment-wide settings here and keep request-specific values in the request context.
 
-An `EnvSource` may also be a lookup function such as `key => settings.get(key)`. CHO looks there first. If the result is not a string or the lookup throws, it tries `process.env` when available. Use `setEnv(undefined)` to restore the process lookup. The helpers are also exported by [`@chojs/core/utils`](/api/core-utils).
+An `EnvSource` may also be a lookup function such as `key => settings.get(key)`. chō looks there first. If the result is not a string or the lookup throws, it tries `process.env` when available. Use `setEnv(undefined)` to restore the process lookup. The helpers are also exported by [`@chojs/core/utils`](/api/core-utils).

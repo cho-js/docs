@@ -1,16 +1,16 @@
 # Trace an entry point from declaration to dispatch
 
-Use this page when debugging a new adapter or extending CHO. A provider wiring failure, a duplicate route and an exception inside a handler arise at different stages, even if they mention the same controller.
+Use this page when debugging a new adapter or extending chō. A provider wiring failure, a duplicate route and an exception inside a handler arise at different stages, even if they mention the same controller.
 
 ## 1. Record declarations
 
-Class decorators record providers, constructor dependencies and module options. Method decorators attach transport-specific metadata. CHO's decorator helpers handle standard and legacy conventions. Handlers keep ordinary instance methods and the metadata describes how the runner can reach them.
+Class decorators record providers, constructor dependencies and module options. Method decorators attach transport-specific metadata. chō's decorator helpers handle standard and legacy conventions. Handlers keep ordinary instance methods and the metadata describes how the runner can reach them.
 
 ## 2. Resolve ownership
 
 Starting at the root, the metadata graph normalizes declarations. The dependency graph computes what each module can see and links each dependency to its owning declaration. A missing token, ambiguous export or circular dependency stops graph construction.
 
-At this point CHO can validate wiring before running constructors. During resolution the injector caches the creation promise per declaration. Concurrent consumers wait for the same factory result. A provider depends on the declaration visible in its own module.
+At this point chō can validate wiring before running constructors. During resolution the injector caches the creation promise per declaration. Concurrent consumers wait for the same factory result. A provider depends on the declaration visible in its own module.
 
 ## 3. Build the transport-specific application
 

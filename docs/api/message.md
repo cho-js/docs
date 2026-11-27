@@ -201,7 +201,7 @@ handlers, with their instances, middlewares and error handlers.
 `name` of its handler, and `handle`, which handles one message.
 
 **`injector`** The injector of the application: it holds its instances. Give it to the
-`from` of another CHO module to build a second application on the same
+`from` of another chō module to build a second application on the same
 instances. An application made by `ChoMessage.create` owns it, and
 disposes it in `ChoMessage.close`; one made by
 `ChoMessage.from` has the injector it was given.

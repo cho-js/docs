@@ -1,6 +1,6 @@
 # Wrap message processing
 
-Use middleware to measure handling time, attach delivery metadata or filter messages before calling the consumer. For the incoming message, CHO invokes middleware from the feature module, controller and method, in that order.
+Use middleware to measure handling time, attach delivery metadata or filter messages before calling the consumer. For the incoming message, chō invokes middleware from the feature module, controller and method, in that order.
 
 ```ts
 import type { ChoMessageMiddlewareFn } from "@chojs/message";

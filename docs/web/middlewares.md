@@ -27,7 +27,7 @@ After `await next()`, execution unwinds in reverse order. A root module that onl
 
 ## Short-circuit or continue
 
-A middleware can return its own `Response` before calling `next()`. For example, a guard may return a `403` before the request body is read. If it returns nothing, it must have called `next()` so CHO can use the downstream response. Calling `next()` twice is an error.
+A middleware can return its own `Response` before calling `next()`. For example, a guard may return a `403` before the request body is read. If it returns nothing, it must have called `next()` so chō can use the downstream response. Calling `next()` twice is an error.
 
 ```ts
 @Middlewares(timing, validate())

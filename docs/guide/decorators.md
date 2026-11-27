@@ -1,10 +1,10 @@
 # Configure decorators
 
-Decorators record the classes, methods and dependencies that CHO will wire together at startup. The TypeScript types check whether the declarations fit the code. At runtime, CHO uses the actual tokens passed to the decorators.
+Decorators record the classes, methods and dependencies that chō will wire together at startup. The TypeScript types check whether the declarations fit the code. At runtime, chō uses the actual tokens passed to the decorators.
 
 ## Select a compiler mode
 
-For standard decorators, use TypeScript 5+ and omit `experimentalDecorators`. If an existing project enables `experimentalDecorators`, CHO also accepts that legacy calling convention. Deno, Bun and Node projects can share decorated classes. See [runtime setup](/guide/runtimes) for the runner.
+For standard decorators, use TypeScript 5+ and omit `experimentalDecorators`. If an existing project enables `experimentalDecorators`, chō also accepts that legacy calling convention. Deno, Bun and Node projects can share decorated classes. See [runtime setup](/guide/runtimes) for the runner.
 
 Dependency injection works without `emitDecoratorMetadata` or a `reflect-metadata` import. An interface disappears during compilation, so give interface-shaped values a typed token.
 

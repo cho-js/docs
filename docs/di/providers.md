@@ -33,7 +33,7 @@ class Printer {
 export class LabelsModule {}
 ```
 
-When CHO creates `Printer` it resolves `LABEL_PREFIX` first. That factory receives the branch string and returns `"[CENTRAL]"`. A factory may return a promise. CHO waits for it before constructing the consumer.
+When chō creates `Printer` it resolves `LABEL_PREFIX` first. That factory receives the branch string and returns `"[CENTRAL]"`. A factory may return a promise. chō waits for it before constructing the consumer.
 
 ## Match the declaration to the consumer
 

@@ -8,7 +8,7 @@ Put the contract and its validators in a file or package both services import. T
 
 <<< @/examples/message/contracts.ts#contract
 
-A Standard Schema can describe different input and output types. For a parse-only validator, CHO infers both from the awaited result. For an event, omit `reply` and use `client.publish`. If you only need compile-time types, use `contract<Request, Reply>({ topic })`. Type parameters alone perform no runtime checks.
+A Standard Schema can describe different input and output types. For a parse-only validator, chō infers both from the awaited result. For an event, omit `reply` and use `client.publish`. If you only need compile-time types, use `contract<Request, Reply>({ topic })`. Type parameters alone perform no runtime checks.
 
 ## Implement the subscriber
 

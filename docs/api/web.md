@@ -146,7 +146,7 @@ class UsersController {}
 
 ## ChoLinker {#symbol-ChoLinker}
 
-Links the routes of a CHO web application to a `ChoRouter`: a plain
+Links the routes of a chō web application to a `ChoRouter`: a plain
 router on the standard URL Pattern API, with no HTTP library underneath.
 
 The router only matches requests: each route answers through
@@ -392,7 +392,7 @@ application, as a tree. For introspection, such as listing routes.
 linker, then those `mount` added.
 
 **`injector`** The injector of the application: it holds its instances, and is disposed
-by `close`. Give it to the `from` of another CHO module, such as
+by `close`. Give it to the `from` of another chō module, such as
 `ChoMessage.from(app.injector)` of `@chojs/message`, to build a second
 application on the same instances. Close that application first: this
 one owns the injector.
@@ -2160,7 +2160,7 @@ The accepted branch of `await app.upgrade(request)` exposes response headers and
 
 ## ChoWebSocketIo {#symbol-ChoWebSocketIo}
 
-Adapter implementations provide `send(string | Uint8Array)`, `close(code, reason)` and the native connection. Forward the host's events to the callbacks returned by CHO.
+Adapter implementations provide `send(string | Uint8Array)`, `close(code, reason)` and the native connection. Forward the host's events to the callbacks returned by chō.
 
 ## ChoWebSocketEvents {#symbol-ChoWebSocketEvents}
 

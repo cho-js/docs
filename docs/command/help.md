@@ -1,6 +1,6 @@
 # Write help that matches the CLI
 
-Help is generated from controller and method metadata. A user can inspect an installed command even when a service normally needed by its handler is offline. CHO checks declarations during startup and constructs command dependencies when a command actually runs.
+Help is generated from controller and method metadata. A user can inspect an installed command even when a service normally needed by its handler is offline. chō checks declarations during startup and constructs command dependencies when a command actually runs.
 
 ## Describe an operation once
 

@@ -1,6 +1,6 @@
 # Mount a route on an initialized application
 
-Use `app.mount` when an endpoint needs the initialized application itself. For example, a route inventory can read `app.routes` only after CHO has compiled the controllers. Register it between `ChoWeb.create` and the first request.
+Use `app.mount` when an endpoint needs the initialized application itself. For example, a route inventory can read `app.routes` only after chō has compiled the controllers. Register it between `ChoWeb.create` and the first request.
 
 ## List the routes in a local application
 
@@ -33,7 +33,7 @@ Run the application and request `http://127.0.0.1:3000/internal/routes`. The lis
 
 A successful mount appends to `app.routes`. `app.graph` continues to describe controller declarations. Reusing a method and equivalent path throws, including paths differing only in parameter names. Distinct routes can still compete: on the built-in router and Hono an earlier root `GET /:slug` can receive `GET /docs` before a later mounted page. Fastify gives static routes precedence.
 
-Mount before serving for portability. The built-in router can accept further mounts after requests. Hono closes registration after its first request, and Fastify closes it when ready, including after `ready()`, `listen()` or the first injected request. A closed CHO application rejects new mounts.
+Mount before serving for portability. The built-in router can accept further mounts after requests. Hono closes registration after its first request, and Fastify closes it when ready, including after `ready()`, `listen()` or the first injected request. A closed chō application rejects new mounts.
 
 ## Mount an operational endpoint
 

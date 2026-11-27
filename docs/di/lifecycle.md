@@ -2,7 +2,7 @@
 
 A provider declaration has one cached result per injector. Concurrent resolutions share its creation. Dependencies finish before the factory or constructor that consumes them. A failed creation is cached as well, so build a fresh application when retrying failed initialization.
 
-| Entry point | When CHO checks the graph | When provider code runs |
+| Entry point | When chō checks the graph | When provider code runs |
 | --- | --- | --- |
 | `await ChoWeb.create(App)` | During creation | During initialization, before serving |
 | `ChoCommand.create(App)` | During creation | On demand for the selected command |
@@ -23,11 +23,11 @@ const auditProvider = provider({
 });
 ```
 
-Register `auditProvider` in the owning module and grant the process write access to the file. For your own disposable classes, use the async method for cleanup that must finish before shutdown. CHO prefers the async method when a value implements both.
+Register `auditProvider` in the owning module and grant the process write access to the file. For your own disposable classes, use the async method for cleanup that must finish before shutdown. chō prefers the async method when a value implements both.
 
 ## Close in dependency order
 
-Stop the external source of work, allow active operations to finish, then release the injector. CHO disposes values in reverse creation order and disposes a shared object once. If disposal fails it continues with the remaining values and reports the failures in an `AggregateError`. Inspect each entry in `error.errors` for `CHO_CORE_DISPOSE_FAILED`. Its `cause` identifies what the disposer threw. [Framework error codes](/reference/errors) See [HTTP shutdown](/recipes/shutdown) and [shared message consumers](/message/with-web).
+Stop the external source of work, allow active operations to finish, then release the injector. chō disposes values in reverse creation order and disposes a shared object once. If disposal fails it continues with the remaining values and reports the failures in an `AggregateError`. Inspect each entry in `error.errors` for `CHO_CORE_DISPOSE_FAILED`. Its `cause` identifies what the disposer threw. [Framework error codes](/reference/errors) See [HTTP shutdown](/recipes/shutdown) and [shared message consumers](/message/with-web).
 
 ## Overrides for tests
 

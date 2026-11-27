@@ -21,7 +21,7 @@ console.log("Listening on", server.port);
 | `onError` | Supplies the fallback error handler for matched routes |
 | `overrides` | Replaces matching provider declarations before initialization |
 
-If initialization or linking fails, creation rejects and CHO attempts to release instances already created. Start the listener only after creation succeeds.
+If initialization or linking fails, creation rejects and chō attempts to release instances already created. Start the listener only after creation succeeds.
 
 ## What the application exposes
 

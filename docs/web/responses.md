@@ -10,7 +10,7 @@ Return an object for a conventional JSON response. Return a Fetch `Response` whe
 | `Uint8Array`, `ArrayBuffer`, other array views, `Blob`, `FormData`, `URLSearchParams` or `ReadableStream` | Fetch body with the platform's applicable headers |
 | A `Response` | Its status, headers and body |
 
-CHO awaits a promise before applying these rules. Check for a missing record explicitly. Returning `undefined` from a lookup would send `204` to the client.
+chō awaits a promise before applying these rules. Check for a missing record explicitly. Returning `undefined` from a lookup would send `204` to the client.
 
 ## Report creation
 

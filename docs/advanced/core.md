@@ -1,6 +1,6 @@
 # Use the injector directly
 
-Use `@chojs/core` when building a runner that needs CHO's dependency graph without an HTTP, CLI or message dispatcher. Application packages already export their supported DI decorators and provider helpers. The core package's internal helpers can change between releases.
+Use `@chojs/core` when building a runner that needs chō's dependency graph without an HTTP, CLI or message dispatcher. Application packages already export their supported DI decorators and provider helpers. The core package's internal helpers can change between releases.
 
 ## Resolve a service
 

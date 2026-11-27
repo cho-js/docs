@@ -1,6 +1,6 @@
 # Add a WebSocket endpoint
 
-Use a WebSocket when a client needs to send messages and receive events over one long-lived connection. For a one-way feed that a browser consumes with `EventSource`, use [server-sent events](/web/sse). The WebSocket APIs below are included in CHO 3.6.0.
+Use a WebSocket when a client needs to send messages and receive events over one long-lived connection. For a one-way feed that a browser consumes with `EventSource`, use [server-sent events](/web/sse). The WebSocket APIs below are included in chō 3.6.0.
 
 ## Declare a room and its connection events
 

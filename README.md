@@ -1,6 +1,6 @@
 # cho-docs
 
-The documentation of the [CHO](https://github.com/cho-js/cho) framework, built
+The documentation of the [chō](https://github.com/cho-js/cho) framework, built
 with [VitePress](https://vitepress.dev).
 
 ```sh
@@ -13,7 +13,7 @@ npm run preview  # serve the built site
 The pages are the Markdown files of `docs/`; the navigation is in
 `docs/.vitepress/config.ts`.
 
-The [documentation status page](docs/reference/status.md) records the CHO
+The [documentation status page](docs/reference/status.md) records the chō
 framework revision covered by the guides. Follow the [update procedure](AGENTS.md)
 whenever you change the documentation.
 

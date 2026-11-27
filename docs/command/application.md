@@ -7,7 +7,7 @@
 | Option | Purpose |
 | --- | --- |
 | `name` | Program name in usage and version output. Default `chojs` |
-| `version` | Version reported by `--version`. When omitted, CHO prints `<name> (no version)` |
+| `version` | Version reported by `--version`. When omitted, chō prints `<name> (no version)` |
 | `parseOptions` | Parser options shared by every command |
 | `onError` | Error handler used when a command has no closer `@Catch` |
 | `overrides` | Replacements for declared providers, typically test doubles |

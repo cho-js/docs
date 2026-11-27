@@ -22,7 +22,7 @@ Register `Count` in the module's `controllers` list. Running the application wit
 
 Use `@Action(name, flags?)` on each public instance method and register its controller. Names must be unique across the application. An action receives its arguments with the matched name removed. The [shelf-label tutorial](/command/quick-start) shows a complete action, module and process entry point.
 
-A command application must declare either one `@Main` or one or more named actions. CHO checks the complete module graph during creation, so a second `@Main` in an imported module also fails. A controller's ordinary helper methods remain private to its implementation unless decorated as commands.
+A command application must declare either one `@Main` or one or more named actions. chō checks the complete module graph during creation, so a second `@Main` in an imported module also fails. A controller's ordinary helper methods remain private to its implementation unless decorated as commands.
 
 ## Group and extend commands
 

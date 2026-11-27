@@ -1,6 +1,6 @@
 # Use one schema at the application boundary
 
-Web and Message accept Standard Schema V1 validators, including compatible versions of Zod, Valibot and ArkType. A schema can validate, transform or do both. CHO also accepts existing objects with a synchronous or asynchronous `parse(value)` method. When a validator provides both interfaces, CHO chooses `~standard.validate`.
+Web and Message accept Standard Schema V1 validators, including compatible versions of Zod, Valibot and ArkType. A schema can validate, transform or do both. chō also accepts existing objects with a synchronous or asynchronous `parse(value)` method. When a validator provides both interfaces, chō chooses `~standard.validate`.
 
 ## Convert a query string before the handler runs
 
@@ -29,7 +29,7 @@ With `?page=2`, the response contains `{"page":2}`. With `?page=zero`, the reade
 
 ## Separate invalid input from a validator failure
 
-| What the validator does | What CHO does |
+| What the validator does | What chō does |
 | --- | --- |
 | Standard Schema returns `{ value }` | Passes the transformed value downstream |
 | Standard Schema returns `{ issues }` | Normalizes each issue into a message and optional path, then invokes the invalid-input policy |

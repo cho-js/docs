@@ -1,6 +1,6 @@
-# Run CHO on your platform
+# Run chō on your platform
 
-CHO has four officially supported runtimes: **Deno, Node.js, Bun and Cloudflare Workers**. HTTP controllers use the same Fetch handler on all four. A server process opens a listener. Cloudflare calls the Worker's exported `fetch` handler. Choose the runtime for each entry point according to the adapters it uses.
+chō has four officially supported runtimes: **Deno, Node.js, Bun and Cloudflare Workers**. HTTP controllers use the same Fetch handler on all four. A server process opens a listener. Cloudflare calls the Worker's exported `fetch` handler. Choose the runtime for each entry point according to the adapters it uses.
 
 | Platform | Execute decorated TypeScript | Receive an HTTP request | Read CLI arguments |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ CHO has four officially supported runtimes: **Deno, Node.js, Bun and Cloudflare 
 
 ## Deno
 
-Install the application package with `deno add jsr:@chojs/web`. Run a listener with `deno run --allow-net main.ts`. Add environment access when you want CHO to read debug settings, for example `--allow-env=CHO_DEBUGLOG`. The in-memory quick starts use neither a listening socket nor a broker.
+Install the application package with `deno add jsr:@chojs/web`. Run a listener with `deno run --allow-net main.ts`. Add environment access when you want chō to read debug settings, for example `--allow-env=CHO_DEBUGLOG`. The in-memory quick starts use neither a listening socket nor a broker.
 
 ## Node.js
 

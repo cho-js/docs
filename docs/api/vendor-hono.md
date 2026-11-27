@@ -4,7 +4,7 @@ outline: 2
 
 # @chojs/vendor-hono
 
-Pass an existing Hono application to the linker for router-wide setup, or adapt a native middleware at a CHO method. [Use Hono middleware in CHO](/adapters/hono) · [Browse all packages](/api/)
+Pass an existing Hono application to the linker for router-wide setup, or adapt a native middleware at a chō method. [Use Hono middleware in chō](/adapters/hono) · [Browse all packages](/api/)
 
 ## ChoHonoErrorCode {#symbol-ChoHonoErrorCode}
 
@@ -65,7 +65,7 @@ Deno.serve(app.linked.handler);
 
 ## HonoLinker {#symbol-HonoLinker}
 
-Registers the routes of a CHO web application on a Hono application.
+Registers the routes of a chō web application on a Hono application.
 
 Hono only matches requests: each route is registered with its method and
 its full path, and answers through `Route.handle`, which `@chojs/web`
@@ -81,7 +81,7 @@ responses are `@chojs/web`'s, so they behave the same on every adapter.
   handler, which logs the error and answers `500` (see `app.onError`).
 - A route mounted on the application (`app.mount`) is registered after the
   others, until Hono answers its first request: after it, Hono throws.
-- Hono middlewares (`cors()`, `logger()`, ...) are not CHO middlewares. To
+- Hono middlewares (`cors()`, `logger()`, ...) are not chō middlewares. To
   use them, add them to a Hono application and give it to the linker: the
   routes are registered after them, so they wrap every route.
 
@@ -119,20 +119,20 @@ const app = await ChoWeb.create(AppModule, { linker: new HonoLinker(hono) });
 
 ## fromHono {#symbol-fromHono}
 
-Turn a Hono middleware into a CHO middleware, so that the middlewares that
+Turn a Hono middleware into a chō middleware, so that the middlewares that
 come with Hono (`cors()`, `basicAuth()`, `etag()`, `secureHeaders()`, ...)
 can be given to `@Middlewares`, on a handler, a controller or a feature
 module.
 
 The Hono middleware runs with the Hono context of the request, at the
-place of the CHO middleware in the chain:
+place of the chō middleware in the chain:
 
-- its `next()` runs the rest of the CHO chain (the next middlewares, then
+- its `next()` runs the rest of the chō chain (the next middlewares, then
   the handler), and sets `c.res` to the response, which the middleware can
   read and change;
 - a `Response` it returns answers the request;
 - an `HTTPException` it throws is answered with the exception's response,
-  as Hono does. Any other error goes to the CHO error handlers.
+  as Hono does. Any other error goes to the chō error handlers.
 
 It only works for an application created with a `HonoLinker`: on
 another adapter the middleware throws.

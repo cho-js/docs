@@ -1,8 +1,8 @@
-# Create a workspace with the CHO CLI
+# Create a workspace with the chō CLI
 
 Use `cho new` to create a workspace and its first application. Choose `web` for an HTTP service, `cli` for a command-line tool or `message` for a [Kafka consumer](/message/kafka#start-with-the-cli-template). For deployment to Cloudflare Workers, follow the [Worker entry point guide](/guide/cloudflare-workers).
 
-CHO CLI 3.8.0 includes `cho new`, `cho add`, `cho serve` and [`cho generate`](/guide/generate). Use `cho --version` to check your installed CLI.
+chō CLI 3.8.0 includes `cho new`, `cho add`, `cho serve` and [`cho generate`](/guide/generate). Use `cho --version` to check your installed CLI.
 
 ## Create and start a web project
 

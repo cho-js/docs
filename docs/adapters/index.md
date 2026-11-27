@@ -1,6 +1,6 @@
 # Choose an HTTP adapter
 
-A linker registers CHO's compiled routes with a router. Choose it at `ChoWeb.create`, based on the environment that will receive requests and the native integrations the application needs.
+A linker registers chō's compiled routes with a router. Choose it at `ChoWeb.create`, based on the environment that will receive requests and the native integrations the application needs.
 
 ## Compare the adapters
 
@@ -12,9 +12,9 @@ A linker registers CHO's compiled routes with a router. Choose it at `ChoWeb.cre
 
 ## Behavior
 
-On Cloudflare Workers, both the built-in router and Hono run in CHO's dedicated `workerd` test suite. Use the built-in router for a Fetch entry point with `URLPattern`. Choose Hono when your application needs its native middleware or context. [Run a Worker locally](/guide/cloudflare-workers)
+On Cloudflare Workers, both the built-in router and Hono run in chō's dedicated `workerd` test suite. Use the built-in router for a Fetch entry point with `URLPattern`. Choose Hono when your application needs its native middleware or context. [Run a Worker locally](/guide/cloudflare-workers)
 
-The linker receives each route with its full path and method. CHO already handles DI, argument evaluation, validation, response conversion and route-level errors. The router decides which route matches and what to send when none does.
+The linker receives each route with its full path and method. chō already handles DI, argument evaluation, validation, response conversion and route-level errors. The router decides which route matches and what to send when none does.
 
 | Behavior | Built-in | Hono | Fastify |
 | --- | --- | --- | --- |

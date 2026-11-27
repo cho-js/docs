@@ -1,4 +1,4 @@
-# Serve CHO routes with Hono
+# Serve chō routes with Hono
 
 Use [`HonoLinker`](/api/vendor-hono#symbol-HonoLinker) to mount compiled routes on Hono. This gives controllers access to Hono middleware and native context while preserving the request and response interface used by the [HTTP tutorial](/web/quick-start).
 
@@ -34,11 +34,11 @@ hono.notFound((c) => c.json({ error: "Unknown route" }, 404));
 const app = await ChoWeb.create(Library, { linker: new HonoLinker(hono) });
 ```
 
-To run a Hono middleware on just one CHO controller or method, wrap it with [`fromHono`](/api/vendor-hono#symbol-fromHono) from `@chojs/vendor-hono` and pass the result to [`@Middlewares`](/api/web#symbol-Middlewares). It runs at that position in the CHO chain and receives Hono's own context.
+To run a Hono middleware on just one chō controller or method, wrap it with [`fromHono`](/api/vendor-hono#symbol-fromHono) from `@chojs/vendor-hono` and pass the result to [`@Middlewares`](/api/web#symbol-Middlewares). It runs at that position in the chō chain and receives Hono's own context.
 
 ## Use native bindings
 
-`ctx.native` contains Hono's `Context`, including its native `env` property when supplied by the host. On a worker that needs bindings, forward the worker's `request`, `env` and execution context to the native Hono application's `fetch`. In controllers that need only the standard request, use `ctx.req`. Configure unmatched requests on Hono and route failures through [CHO error handlers](/web/error-handling).
+`ctx.native` contains Hono's `Context`, including its native `env` property when supplied by the host. On a worker that needs bindings, forward the worker's `request`, `env` and execution context to the native Hono application's `fetch`. In controllers that need only the standard request, use `ctx.req`. Configure unmatched requests on Hono and route failures through [chō error handlers](/web/error-handling).
 
 ### Forward worker bindings
 
@@ -82,9 +82,9 @@ With either router, a provider or controller can also import `env` and `waitUnti
 
 ## Choose the middleware boundary
 
-Use Hono's native middleware on the Hono instance when it should cover requests handled entirely by Hono. Use `fromHono` at a CHO controller or method when the policy belongs to that feature. Exercise a matching route and an unknown path to check the intended coverage.
+Use Hono's native middleware on the Hono instance when it should cover requests handled entirely by Hono. Use `fromHono` at a chō controller or method when the policy belongs to that feature. Exercise a matching route and an unknown path to check the intended coverage.
 
-## Pass a Hono variable to a CHO handler
+## Pass a Hono variable to a chō handler
 
 If existing Hono middleware has already assigned a request ID, read that value from Hono's context inside the controller. Give the same environment type to the Hono instance and the context cast. The following fragments belong in the linker setup and controller respectively.
 
@@ -108,6 +108,6 @@ trace(ctx: ChoWebContext) {
 }
 ```
 
-Two requests receive distinct IDs because the middleware assigns the variable for each Hono context. For values shared by CHO middleware across router implementations, use [request state](/web/context).
+Two requests receive distinct IDs because the middleware assigns the variable for each Hono context. For values shared by chō middleware across router implementations, use [request state](/web/context).
 
-The [Hono adapter specification](https://github.com/cho-js/cho/blob/07590614be7df86d83cac92169f5c56eb97071b1/vendor/hono/specs.md) describes matching, middleware and how native Hono context reaches CHO handlers.
+The [Hono adapter specification](https://github.com/cho-js/cho/blob/07590614be7df86d83cac92169f5c56eb97071b1/vendor/hono/specs.md) describes matching, middleware and how native Hono context reaches chō handlers.

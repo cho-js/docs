@@ -121,7 +121,7 @@ assert.equal(
 ## ERROR_HEADERS {#symbol-ERROR_HEADERS}
 
 The headers of an error reply: the ones a NATS service answers with, so a
-requester reads an error of a CHO application as it reads any other.
+requester reads an error of a chō application as it reads any other.
 
 ```ts
 export const ERROR_HEADERS: {
@@ -556,7 +556,7 @@ assert.ok(linked instanceof NatsLinked);
 
 ## NatsLinker {#symbol-NatsLinker}
 
-Subscribes the topics of a CHO message application to NATS, and answers the
+Subscribes the topics of a chō message application to NATS, and answers the
 messages that ask for a reply.
 
 NATS only delivers: each message goes to `Route.handle`, which

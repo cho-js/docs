@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Documentation of the CHO framework",
+  "description": "Documentation of the chō framework",
   "scripts": {
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",

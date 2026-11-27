@@ -1,3 +1,10 @@
+---
+cover:
+  src: /social/asyncapi.png
+  alt: chō now supports AsyncAPI 3.0. Publish your message contracts.
+---
+
+
 # @chojs/asyncapi
 
 Use this package to publish the topics of a message application. For a complete example with a handler, shared injector and browser page, see [Publish AsyncAPI documentation](/message/asyncapi).

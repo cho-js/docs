@@ -212,7 +212,7 @@ type Args = ResolvedAll<[typeof Config, InjectionToken<string>]>;
 
 ## add_to_metadata_object {#symbol-add_to_metadata_object}
 
-Merge properties into the CHO record of a target.
+Merge properties into the chō record of a target.
 
 Merge rules, per key (string and symbol keys alike):
 
@@ -260,7 +260,7 @@ assert.throws(() => assert_handle(Auth, "Middleware"), {
 Assert that an options object only has known keys.
 
 The closed option types catch a misspelled option when the code is
-type-checked. This is the same check at runtime, for the decorators of CHO
+type-checked. This is the same check at runtime, for the decorators of chō
 modules, which know every option they accept: plain JavaScript, or a cast,
 would otherwise let `{ deps: [...] }` through as an option nobody reads.
 
@@ -455,7 +455,7 @@ assert.deepEqual([...method_records(Cli)], [
 
 ## read_metadata_object {#symbol-read_metadata_object}
 
-Read the CHO record of a target.
+Read the chō record of a target.
 
 Only the target's own record is returned, never the one of a parent class.
 
@@ -646,7 +646,7 @@ read_metadata_object(App);
 
 ## write_metadata_object {#symbol-write_metadata_object}
 
-Write the CHO record of a target, replacing any existing one.
+Write the chō record of a target, replacing any existing one.
 
 The stored record is a frozen copy of the own enumerable properties of
 `obj`, string and symbol keys alike. Top-level arrays are copied and frozen

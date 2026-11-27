@@ -31,11 +31,11 @@ class Inventory { /* subscriptions */ }
 
 ## Choose the policy owner
 
-CHO selects the closest [`@Catch`](/api/message#symbol-Catch) on the method, controller or declaring feature module. Otherwise it uses the application's `onError`. Exactly one handler gets the exception. A handler that only logs preserves the failure. A class used as a handler must be a visible provider with `handle(error, ctx)`.
+chō selects the closest [`@Catch`](/api/message#symbol-Catch) on the method, controller or declaring feature module. Otherwise it uses the application's `onError`. Exactly one handler gets the exception. A handler that only logs preserves the failure. A class used as a handler must be a visible provider with `handle(error, ctx)`.
 
 ## Verify the effect
 
-For a request, throw `new ReplyError(404, "Unknown copy")` when the caller should receive a specific public failure. CHO applies the selected `@Catch` first. If the failure reaches Core NATS, a typed requester can match it with `isReplyError(error, 404)`. For a durable event, a [`ReplyError`](/api/message#symbol-ReplyError) follows the ordinary failure policy. An unhandled `CHO_MESSAGE_INVALID_MESSAGE` skips ordinary retries on Kafka and JetStream. [Message contracts](/message/contracts) · [JetStream failure policy](/message/jetstream#choose-the-failure-policy)
+For a request, throw `new ReplyError(404, "Unknown copy")` when the caller should receive a specific public failure. chō applies the selected `@Catch` first. If the failure reaches Core NATS, a typed requester can match it with `isReplyError(error, 404)`. For a durable event, a [`ReplyError`](/api/message#symbol-ReplyError) follows the ordinary failure policy. An unhandled `CHO_MESSAGE_INVALID_MESSAGE` skips ordinary retries on Kafka and JetStream. [Message contracts](/message/contracts) · [JetStream failure policy](/message/jetstream#choose-the-failure-policy)
 
 Test the distinction by delivering a known bad record with `app.handle` and asserting whether the promise resolves or rejects. Manual delivery makes one attempt. The [Kafka adapter](/message/kafka) adds retries, offset commits and optional dead-letter publication.
 

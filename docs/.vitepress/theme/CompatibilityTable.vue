@@ -1,8 +1,8 @@
-<!-- Table, legend and notes from CHO's compatibility.html at 71ae544. -->
+<!-- Table, legend and notes from chō's compatibility.html at 71ae544. -->
 <template>
-  <section class="compatibility" aria-label="CHO runtime support">
+  <section class="compatibility" aria-label="chō runtime support">
       <p class="lead">
-        Which part of CHO runs on which runtime. A number next to a mark
+        Which part of chō runs on which runtime. A number next to a mark
         leads to a note under the table. The marks say what the tests of the
         repository show, not what should work.
       </p>
@@ -393,7 +393,7 @@
       <ol class="notes">
         <li id="note-1">
           <strong>The environment on a Worker.</strong> A Worker has no
-          <code>process</code>: give the environment to CHO with
+          <code>process</code>: give the environment to chō with
           <code>setEnv()</code> of <code>@chojs/web</code> or of
           <code>@chojs/message</code>, as debug logging reads it.
         </li>
@@ -405,7 +405,7 @@
         </li>
         <li id="note-3">
           <strong>A bundle keeps the names.</strong> A Worker is bundled, and
-          the bundler compiles the decorators. CHO puts the names of classes
+          the bundler compiles the decorators. chō puts the names of classes
           and functions in error messages, in logs, in the tags of an
           OpenAPI document and in the graph of <code>@chojs/dev</code>: a
           bundle that renames them changes those.

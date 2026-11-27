@@ -1,6 +1,6 @@
-# Set up a CHO project
+# Set up a chō project
 
-To generate a web application, command-line tool or Kafka consumer, follow [Create a workspace with the CHO CLI](/guide/create-workspace). For an existing project or a different entry point, use the setup below.
+To generate a web application, command-line tool or Kafka consumer, follow [Create a workspace with the chō CLI](/guide/create-workspace). For an existing project or a different entry point, use the setup below.
 
 
 Choose the package that owns your entry point. You can add another package later when the application gains a second interface.
@@ -48,7 +48,7 @@ Each tutorial supplies its own `app.ts` and entry point. Use those contents for 
 
 ### Run examples against the development version
 
-CHO 3.6.0 includes [module configuration](/di/configured-modules), [Standard Schema validation](/guide/standard-schema) and [WebSockets](/web/websockets). To try the repository examples with Deno, clone the [CHO repository](https://github.com/cho-js/cho), save the example under its `examples/` directory and run it from the repository root. Deno resolves `@chojs/*` imports against the local workspace. For the [typed shelf lookup](/message/contracts), run `deno run examples/contracts.ts`.
+chō 3.6.0 includes [module configuration](/di/configured-modules), [Standard Schema validation](/guide/standard-schema) and [WebSockets](/web/websockets). To try the repository examples with Deno, clone the [chō repository](https://github.com/cho-js/cho), save the example under its `examples/` directory and run it from the repository root. Deno resolves `@chojs/*` imports against the local workspace. For the [typed shelf lookup](/message/contracts), run `deno run examples/contracts.ts`.
 
 ## Check the environment
 

@@ -21,13 +21,13 @@ throw new HttpError(503, "Catalog index rebuild in progress", {
 | The copy is missing | Status `404` and `{"error":"Book not found"}` |
 | The catalog is rebuilding | Status `503`, `Retry-After: 30` and `{"error":"Service Unavailable"}` |
 
-`new HttpError(status, message?, { headers?, cause? })` accepts integer statuses from 400 through 599. Write 4xx messages for the caller. For a 5xx response CHO uses the status text in the body and keeps the supplied message and cause available for logging. Omitting the message uses the status text by default.
+`new HttpError(status, message?, { headers?, cause? })` accepts integer statuses from 400 through 599. Write 4xx messages for the caller. For a 5xx response chō uses the status text in the body and keeps the supplied message and cause available for logging. Omitting the message uses the status text by default.
 
-Using 3.4.0? See the [development setup](/guide/getting-started#run-examples-against-the-development-version) to try `HttpError` from the CHO checkout.
+Using 3.4.0? See the [development setup](/guide/getting-started#run-examples-against-the-development-version) to try `HttpError` from the chō checkout.
 
 ## Set a policy for a route or application
 
-For a controller route, CHO selects the closest [`@Catch`](/api/web#symbol-Catch) on the method, controller or declaring feature module, falling back to the application's `onError`. A mounted route uses the application's `onError`. Exactly one handler receives the exception, including an `HttpError`. A handler class with `handle(error, ctx)` must be a visible provider.
+For a controller route, chō selects the closest [`@Catch`](/api/web#symbol-Catch) on the method, controller or declaring feature module, falling back to the application's `onError`. A mounted route uses the application's `onError`. Exactly one handler receives the exception, including an `HttpError`. A handler class with `handle(error, ctx)` must be a visible provider.
 
 ```ts
 import { ChoWeb, isHttpError } from "@chojs/web";
@@ -44,7 +44,7 @@ const app = await ChoWeb.create(Library, {
 });
 ```
 
-[`isHttpError`](/api/web#symbol-isHttpError) recognizes errors thrown by another copy of the web package. `toResponse()` builds a fresh JSON response with the error's status and headers. A handler can also translate a domain failure by throwing an `HttpError`. Returning `undefined` preserves the original error. CHO converts an outstanding `HttpError` automatically and passes other unhandled exceptions to the adapter. To choose a response yourself, return a `Response`. Ordinary returned objects follow the [response conversion rules](/web/responses).
+[`isHttpError`](/api/web#symbol-isHttpError) recognizes errors thrown by another copy of the web package. `toResponse()` builds a fresh JSON response with the error's status and headers. A handler can also translate a domain failure by throwing an `HttpError`. Returning `undefined` preserves the original error. chō converts an outstanding `HttpError` automatically and passes other unhandled exceptions to the adapter. To choose a response yourself, return a `Response`. Ordinary returned objects follow the [response conversion rules](/web/responses).
 
 ## Handle failures outside the route
 

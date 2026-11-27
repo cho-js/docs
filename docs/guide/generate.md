@@ -1,6 +1,6 @@
 # Generate a controller, service or module
 
-In a CHO 3.8 workspace, use `cho generate` to scaffold a part for a web, CLI or message application. The project kind determines the decorators and imports. You decide which module owns the new class.
+In a chō 3.8 workspace, use `cho generate` to scaffold a part for a web, CLI or message application. The project kind determines the decorators and imports. You decide which module owns the new class.
 
 ## Add an HTTP endpoint to the starter
 

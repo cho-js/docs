@@ -1,6 +1,6 @@
 # Inject a service into a controller
 
-Suppose two endpoints need the same catalog. Declare one provider and ask CHO to pass it to each controller. This makes the lifetime explicit and gives a test a place to substitute a different catalog.
+Suppose two endpoints need the same catalog. Declare one provider and ask chō to pass it to each controller. This makes the lifetime explicit and gives a test a place to substitute a different catalog.
 
 ```ts
 import { Args, Controller, Get, Injectable, Module, Param } from "@chojs/web";
@@ -31,8 +31,8 @@ export class Library {}
 ## Trace the dependency
 
 - `providers: [Catalog]` gives the module a declaration it can instantiate. [`@Injectable()`](/api/core#symbol-Injectable) describes how to build the class.
-- `dependencies: [Catalog]` tells CHO which token to resolve for the first constructor argument. The compiler checks the constructor against that list.
-- `controllers: [Books]` registers the HTTP entry point. When creating `Books`, CHO looks up `Catalog` in the module that declares `Books`.
+- `dependencies: [Catalog]` tells chō which token to resolve for the first constructor argument. The compiler checks the constructor against that list.
+- `controllers: [Books]` registers the HTTP entry point. When creating `Books`, chō looks up `Catalog` in the module that declares `Books`.
 
 Within an application, callers resolving the same declaration receive the same instance. A controller can therefore keep a reference to the catalog. Keep request-specific data on [the request context](/web/context).
 

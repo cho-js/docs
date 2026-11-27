@@ -9,7 +9,7 @@ Topics are exact, case-sensitive names. Choose names that producer and consumer 
 | Controller namespace | Controller's `topic` | `books` |
 | Event | `@Subscribe` argument | `received` |
 
-CHO joins nonempty parts with a dot. A module that imports a feature contributes no additional namespace to that feature's subscriptions. `@Subscribe("")` inherits the surrounding parts, provided the final topic has at least one segment.
+chō joins nonempty parts with a dot. A module that imports a feature contributes no additional namespace to that feature's subscriptions. `@Subscribe("")` inherits the surrounding parts, provided the final topic has at least one segment.
 
 ## Check the producer's contract
 
@@ -24,9 +24,9 @@ Use the full topic from this table for `app.handle` or your producer. The delive
 
 ## Resolve declaration errors
 
-A segment accepts ASCII letters, digits, underscore and hyphen. Use dots between segments. Empty segments, a leading or trailing dot, wildcards and parameters are invalid. CHO accepts one handler per fully assembled topic. A duplicate at creation often means a controller was registered by two modules or two features supplied the same prefix.
+A segment accepts ASCII letters, digits, underscore and hyphen. Use dots between segments. Empty segments, a leading or trailing dot, wildcards and parameters are invalid. chō accepts one handler per fully assembled topic. A duplicate at creation often means a controller was registered by two modules or two features supplied the same prefix.
 
-When several independent systems need the same events, configure their broker subscriptions or consumer groups. CHO's route table within one application still maps each topic to one method.
+When several independent systems need the same events, configure their broker subscriptions or consumer groups. chō's route table within one application still maps each topic to one method.
 
 ## Compare the published and subscribed names
 

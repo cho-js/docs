@@ -35,7 +35,7 @@ Undeclared flags can also reach the handler. Check required values and allowed c
 
 ## Finding the command
 
-In action mode CHO looks for an action name before `--`, skipping flags and known flag values. Put global value-taking flags in `parseOptions` when they can precede the command:
+In action mode chō looks for an action name before `--`, skipping flags and known flag values. Put global value-taking flags in `parseOptions` when they can precede the command:
 
 ```ts
 const app = ChoCommand.create(Library, {
@@ -47,7 +47,7 @@ With actions named `list` and `label`, `--profile list label` now selects `label
 
 ## Read the context
 
-`ctx.argv` preserves the input passed to `run`, `ctx.command` identifies the selected action, and `ctx.args._` contains positional words. `ctx.state` holds values shared within that run. CHO consumes the reserved long flags `--help` and `--version`. Short names such as `-h` and `-v` remain available to the application.
+`ctx.argv` preserves the input passed to `run`, `ctx.command` identifies the selected action, and `ctx.args._` contains positional words. `ctx.state` holds values shared within that run. chō consumes the reserved long flags `--help` and `--version`. Short names such as `-h` and `-v` remain available to the application.
 
 ## Protect identifiers during parsing
 

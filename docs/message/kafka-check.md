@@ -4,7 +4,7 @@ Use a disposable local broker to check the parts an in-memory subscription test 
 
 ## 1. Create two local topics
 
-With Docker installed and port 9092 available, start the single-node broker used in CHO's Kafka integration tests. Bind it to the local interface.
+With Docker installed and port 9092 available, start the single-node broker used in chō's Kafka integration tests. Bind it to the local interface.
 
 ```sh
 docker run -d --rm --name cho-docs-kafka -p 127.0.0.1:9092:9092 apache/kafka:4.1.0
@@ -55,7 +55,7 @@ Stop the worker and run `docker stop cho-docs-kafka` to discard the local broker
 
 ## Check the adapter on your runtime
 
-From the CHO checkout with dependencies installed, run `tools/brokers.sh start kafka` on a machine with Docker and port 9092 free. Choose one command below to exercise the real-broker tests, including committed offsets, retries, partition ordering and consumer group rebalancing. Setting `KAFKA_BROKERS` enables the integration suite.
+From the chō checkout with dependencies installed, run `tools/brokers.sh start kafka` on a machine with Docker and port 9092 free. Choose one command below to exercise the real-broker tests, including committed offsets, retries, partition ordering and consumer group rebalancing. Setting `KAFKA_BROKERS` enables the integration suite.
 
 ::: code-group
 

@@ -4,27 +4,31 @@ lastUpdated: false
 
 # Documentation status
 
-The documentation covers CHO through **[b360b42 · docs: assets (#50)](https://github.com/cho-js/cho/commit/b360b42623e7831cb6ee7eb62276bb9d60c342d8)** on `main`.
+The documentation covers chō through **[b360b42 · docs: assets (#50)](https://github.com/cho-js/cho/commit/b360b42623e7831cb6ee7eb62276bb9d60c342d8)** on `main`.
+
+## November 27, 2026 · AsyncAPI sharing cards
+
+The [press kit](/press-kit#asyncapi-announcement) includes social and GitHub versions of the AsyncAPI announcement. The documentation and branded media use the project name **chō**.
 
 ## November 27, 2026 · AsyncAPI and refreshed butterfly artwork
 
-CHO 3.9.0 adds an [AsyncAPI guide](/message/asyncapi) and [package reference](/api/asyncapi) for documenting received messages, outbound contracts and replies. The [press kit](/press-kit), social cards and site icons use the updated butterfly artwork. [Compare CHO revisions](https://github.com/cho-js/cho/compare/07590614be7df86d83cac92169f5c56eb97071b1...b360b42623e7831cb6ee7eb62276bb9d60c342d8)
+chō 3.9.0 adds an [AsyncAPI guide](/message/asyncapi) and [package reference](/api/asyncapi) for documenting received messages, outbound contracts and replies. The [press kit](/press-kit), social cards and site icons use the updated butterfly artwork. [Compare chō revisions](https://github.com/cho-js/cho/compare/07590614be7df86d83cac92169f5c56eb97071b1...b360b42623e7831cb6ee7eb62276bb9d60c342d8)
 
 ## November 25, 2026 · CLI generation and Kafka starter
 
-CHO 3.8.0 can [generate controllers, services and modules](/guide/generate) and [scaffold a Kafka consumer](/message/kafka#start-with-the-cli-template). The documentation also covers CORS cache headers, compression of structured media types and the [macOS and Windows CI matrix](/reference/compatibility#operating-system-coverage). [Compare CHO revisions](https://github.com/cho-js/cho/compare/71ae544b12ab848ab462878702cf89f897188e64...07590614be7df86d83cac92169f5c56eb97071b1)
+chō 3.8.0 can [generate controllers, services and modules](/guide/generate) and [scaffold a Kafka consumer](/message/kafka#start-with-the-cli-template). The documentation also covers CORS cache headers, compression of structured media types and the [macOS and Windows CI matrix](/reference/compatibility#operating-system-coverage). [Compare chō revisions](https://github.com/cho-js/cho/compare/71ae544b12ab848ab462878702cf89f897188e64...07590614be7df86d83cac92169f5c56eb97071b1)
 
 ## November 25, 2026 · Multi-project workspaces, environment and routing
 
-The [workspace guide](/guide/create-workspace) covers the common layout for Deno, Node.js and Bun. Learn to [add libraries and run applications](/guide/workspace-projects), [read environment settings](/guide/environment) and [handle encoded path parameters](/web/routing#percent-encoded-path-parameters). The published workspace schema follows the CLI source. [Compare CHO revisions](https://github.com/cho-js/cho/compare/45bb7873ab669f452a80e94f11a4c5fc7b561043...71ae544b12ab848ab462878702cf89f897188e64)
+The [workspace guide](/guide/create-workspace) covers the common layout for Deno, Node.js and Bun. Learn to [add libraries and run applications](/guide/workspace-projects), [read environment settings](/guide/environment) and [handle encoded path parameters](/web/routing#percent-encoded-path-parameters). The published workspace schema follows the CLI source. [Compare chō revisions](https://github.com/cho-js/cho/compare/45bb7873ab669f452a80e94f11a4c5fc7b561043...71ae544b12ab848ab462878702cf89f897188e64)
 
 ## November 22, 2026 · Press kit
 
 The [press kit](/press-kit) includes butterfly logos for light and dark backgrounds and matching cross-runtime banners.
 
-## November 22, 2026 · New CHO butterfly
+## November 22, 2026 · New chō butterfly
 
-The site theme, sharing cards, article artwork and app icons use the blue butterfly from [CHO commit 24b2430](https://github.com/cho-js/cho/commit/24b24309bd3c89ef35fc095024e91dfe762beee1).
+The site theme, sharing cards, article artwork and app icons use the blue butterfly from [chō commit 24b2430](https://github.com/cho-js/cho/commit/24b24309bd3c89ef35fc095024e91dfe762beee1).
 
 ## November 21, 2026 · Portability and decorators
 
@@ -32,7 +36,7 @@ The [new blog article](/blog/portable-applications-explicit-dependencies) explai
 
 ## November 21, 2026 · Workspace CLI, terminal prompts and application inspection
 
-New guides cover [generating a workspace](/guide/create-workspace), [asking terminal questions](/command/prompts) and [inspecting endpoints and dependencies](/advanced/inspect-application). The [DI reference](/api/core-di#symbol-build_meta_graph) documents both graph builders. The [compatibility table](/reference/compatibility) includes the three developer tools. This update follows the framework source and comments. [Compare CHO revisions](https://github.com/cho-js/cho/compare/221b77c264413c02f6db1370cadd46659e53984c...45bb7873ab669f452a80e94f11a4c5fc7b561043)
+New guides cover [generating a workspace](/guide/create-workspace), [asking terminal questions](/command/prompts) and [inspecting endpoints and dependencies](/advanced/inspect-application). The [DI reference](/api/core-di#symbol-build_meta_graph) documents both graph builders. The [compatibility table](/reference/compatibility) includes the three developer tools. This update follows the framework source and comments. [Compare chō revisions](https://github.com/cho-js/cho/compare/221b77c264413c02f6db1370cadd46659e53984c...45bb7873ab669f452a80e94f11a4c5fc7b561043)
 
 
 ## November 19, 2026 · Contact and professional support
@@ -43,11 +47,11 @@ The [contact](/contact) and [support](/support) pages now include a direct email
 
 ## November 19, 2026 · WebSockets and runtime compatibility
 
-The [WebSocket guide](/web/websockets) covers controller events, connection state and hosting on all four runtimes. The [compatibility table](/reference/compatibility) reproduces the framework report, including its support marks and runtime-specific notes. The site footer also links to the new [about](/about), [contact](/contact) and [support](/support) pages. This update follows a static review of the framework changes. [Compare CHO revisions](https://github.com/cho-js/cho/compare/913e9647671af610473c7cd6f69e37a685749158...221b77c264413c02f6db1370cadd46659e53984c)
+The [WebSocket guide](/web/websockets) covers controller events, connection state and hosting on all four runtimes. The [compatibility table](/reference/compatibility) reproduces the framework report, including its support marks and runtime-specific notes. The site footer also links to the new [about](/about), [contact](/contact) and [support](/support) pages. This update follows a static review of the framework changes. [Compare chō revisions](https://github.com/cho-js/cho/compare/913e9647671af610473c7cd6f69e37a685749158...221b77c264413c02f6db1370cadd46659e53984c)
 
-## November 19, 2026 · CHO blog
+## November 19, 2026 · chō blog
 
-The [blog](/blog/) opens with [Building CHO, a TypeScript framework for every JavaScript runtime](/blog/building-cho-for-every-js-runtime), an article about moving an HTTP endpoint between a server process and Cloudflare Workers.
+The [blog](/blog/) opens with [Building chō, a TypeScript framework for every JavaScript runtime](/blog/building-cho-for-every-js-runtime), an article about moving an HTTP endpoint between a server process and Cloudflare Workers.
 
 ## November 19, 2026 · Standard Schema and migration from NestJS
 
@@ -74,13 +78,13 @@ The coverage notes follow the framework's runtime guides and CI workflow. [Chang
 
 ## November 18, 2026 · Framework overview
 
-The [homepage](/) and site description now introduce CHO as a TypeScript framework for enterprise applications. The overview highlights module boundaries, startup dependency checks and durable event processing.
+The [homepage](/) and site description now introduce chō as a TypeScript framework for enterprise applications. The overview highlights module boundaries, startup dependency checks and durable event processing.
 
 ## November 18, 2026 · Message contracts and JetStream
 
-The previous update covered Core NATS through [4329a0e](https://github.com/cho-js/cho/commit/4329a0ead1afb156572c30e2f41c84327ddfa928). This update covers the next three framework commits. [Compare the two CHO revisions](https://github.com/cho-js/cho/compare/4329a0ead1afb156572c30e2f41c84327ddfa928...0ffadb48e87366545b104c7b226a828d34e0f18c).
+The previous update covered Core NATS through [4329a0e](https://github.com/cho-js/cho/commit/4329a0ead1afb156572c30e2f41c84327ddfa928). This update covers the next three framework commits. [Compare the two chō revisions](https://github.com/cho-js/cho/compare/4329a0ead1afb156572c30e2f41c84327ddfa928...0ffadb48e87366545b104c7b226a828d34e0f18c).
 
-| CHO commit | What you can do | Guide |
+| chō commit | What you can do | Guide |
 | --- | --- | --- |
 | [7a4d970](https://github.com/cho-js/cho/commit/7a4d9707953f30b767e02901f67c93af1550218c) | Read the payload, key and headers as handler arguments and validate them before processing | [Message arguments](/message/arguments) |
 | [f1d7c0d](https://github.com/cho-js/cho/commit/f1d7c0d4e43ab6b6bcdfae6975a8375b56837c97) | Share a typed request and reply between services and exercise both sides in memory | [Message contracts](/message/contracts) |

@@ -18,9 +18,9 @@ const bannerLabels: Record<string, string> = {
 
 export default defineConfig({
   base,
-  title: "CHO",
+  title: "chō",
   description:
-    "CHO is a TypeScript framework for enterprise applications. Run HTTP APIs on Deno, Node.js, Bun and Cloudflare Workers, and Kafka consumers on Node.js, Deno and Bun.",
+    "chō is a TypeScript framework for enterprise applications. Run HTTP APIs on Deno, Node.js, Bun and Cloudflare Workers, and Kafka consumers on Node.js, Deno and Bun.",
   lang: "en-US",
   cleanUrls: true,
   lastUpdated: true,
@@ -61,13 +61,13 @@ gtag('js', new Date());`,
     const cover = pageData.frontmatter.cover;
     const imageUrl = new URL(cover?.src ?? `/social/${banner}.png`, origin);
     if (imageUrl.origin === origin && ["/social/", "/press/"].some(prefix => imageUrl.pathname.startsWith(prefix))) {
-      imageUrl.searchParams.set("v", "b360b42");
+      imageUrl.searchParams.set("v", "wordmark-2");
     }
     const image = imageUrl.href;
-    const alt = cover?.alt ?? `CHO — ${bannerLabels[banner]}, with the blue butterfly logo`;
+    const alt = cover?.alt ?? `chō — ${bannerLabels[banner]}, with the blue butterfly logo`;
     return [
       ["meta", { property: "og:type", content: route ? "article" : "website" }],
-      ["meta", { property: "og:site_name", content: "CHO" }],
+      ["meta", { property: "og:site_name", content: "chō" }],
       ["meta", { property: "og:url", content: url }],
       ["meta", { property: "og:title", content: title }],
       ["meta", { property: "og:description", content: description }],

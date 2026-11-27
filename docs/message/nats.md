@@ -1,6 +1,6 @@
 # Ask a service for a reply over NATS
 
-Use `@chojs/vendor-nats` when a caller needs an answer from a running message service. Each complete CHO topic becomes a NATS subject. If several instances subscribe in the same queue group, NATS selects one to handle each request.
+Use `@chojs/vendor-nats` when a caller needs an answer from a running message service. Each complete chō topic becomes a NATS subject. If several instances subscribe in the same queue group, NATS selects one to handle each request.
 
 ## Run a shelf lookup
 
@@ -10,7 +10,7 @@ Start a local Core NATS server in a separate terminal. If you use Docker, this c
 docker run --rm -p 127.0.0.1:4222:4222 nats:2
 ```
 
-The adapter and reply headers ship in 3.5.0. To follow the example with Deno, save the example below as `examples/library-nats.ts` in the [CHO checkout](/guide/getting-started#run-examples-against-the-development-version). The workspace already declares the Deno transport. Run this command from the repository root.
+The adapter and reply headers ship in 3.5.0. To follow the example with Deno, save the example below as `examples/library-nats.ts` in the [chō checkout](/guide/getting-started#run-examples-against-the-development-version). The workspace already declares the Deno transport. Run this command from the repository root.
 
 ```sh
 deno run --allow-net=127.0.0.1:4222 examples/library-nats.ts
@@ -33,13 +33,13 @@ Read the service-error header before decoding the payload. The missing copy prod
 | --- | --- | --- |
 | Returns a value | Receives the encoded payload and any [reply headers](/message/replies#attach-headers-to-a-reply) | The adapter drops the reply |
 | Returns nothing | Receives an empty reply | Processing ends |
-| Fails after CHO error handling | Receives a service-error reply | The event is lost. The failure appears in the adapter's debug output when enabled |
+| Fails after chō error handling | Receives a service-error reply | The event is lost. The failure appears in the adapter's debug output when enabled |
 
 Core NATS delivers at most once. Use a request when the caller needs to know the outcome. For durable events on the same connection, configure [JetStream streams and consumers](/message/jetstream). For typed requests across services, share a [message contract](/message/contracts) and give `linker.sender` to [`ChoMessageClient`](/api/message#symbol-ChoMessageClient). The NATS sender uses a default request timeout of 1000 ms.
 
 ## Map a failure for the caller
 
-An [`@Catch`](/api/message#symbol-Catch) that returns a fallback value produces an ordinary successful reply. If a [`ReplyError`](/api/message#symbol-ReplyError) reaches the adapter, its code and description go directly to the requester. For other failures, `errorReply(error, message)` can supply `{ code, description, value? }`, as the example does for `UnknownCopy`. Returning `undefined` selects the default empty service-error reply. Invalid input rejected by CHO validation gets `400 Bad Request` and other failures get `500 Internal Error`. Enable the adapter's debug output to see the original exception.
+An [`@Catch`](/api/message#symbol-Catch) that returns a fallback value produces an ordinary successful reply. If a [`ReplyError`](/api/message#symbol-ReplyError) reaches the adapter, its code and description go directly to the requester. For other failures, `errorReply(error, message)` can supply `{ code, description, value? }`, as the example does for `UnknownCopy`. Returning `undefined` selects the default empty service-error reply. Invalid input rejected by chō validation gets `400 Bad Request` and other failures get `500 Internal Error`. Enable the adapter's debug output to see the original exception.
 
 ## Configure a worker
 

@@ -1,6 +1,6 @@
 # Build a runner for decorated methods
 
-A transport adapter consumes routes that CHO already understands. A package that introduces a new kind of entry point also needs to describe and discover the methods itself. This example implements a named job that runs on demand.
+A transport adapter consumes routes that chō already understands. A package that introduces a new kind of entry point also needs to describe and discover the methods itself. This example implements a named job that runs on demand.
 
 ## Declare and execute a job
 

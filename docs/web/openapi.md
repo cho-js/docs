@@ -24,7 +24,7 @@ bunx jsr add @chojs/openapi @chojs/web
 
 :::
 
-If you are working from the CHO repository, you can also run `deno run --allow-net examples/openapi-http.ts` at its root. That example serves a users API on port `8082` with Swagger UI, Scalar and Redoc.
+If you are working from the chō repository, you can also run `deno run --allow-net examples/openapi-http.ts` at its root. That example serves a users API on port `8082` with Swagger UI, Scalar and Redoc.
 
 ## 2. Serve the catalog and its documentation
 
@@ -50,7 +50,7 @@ The extension builds the document once when `openApi` is called. Its own endpoin
 
 ## Choose the page and who can open it
 
-The `route` option takes the full base path in CHO route syntax. For example, `route: "internal/api-docs"` puts the document at `/internal/api-docs/openapi.json`. `ui` accepts `"swagger"` (default), `"scalar"`, `"redoc"`, or a function receiving `{ url, title }` and returning HTML. Set `ui: false` to serve only the JSON. Built-in pages load version-pinned client assets from jsDelivr. Set `assets` to the base URL of a self-hosted copy when serving those files locally.
+The `route` option takes the full base path in chō route syntax. For example, `route: "internal/api-docs"` puts the document at `/internal/api-docs/openapi.json`. `ui` accepts `"swagger"` (default), `"scalar"`, `"redoc"`, or a function receiving `{ url, title }` and returning HTML. Set `ui: false` to serve only the JSON. Built-in pages load version-pinned client assets from jsDelivr. Set `assets` to the base URL of a self-hosted copy when serving those files locally.
 
 To restrict the page and JSON, pass a middleware function that uses your application's access check in `openApi`'s `middlewares` array. Both routes run that middleware. Controller and feature guards apply only to their declared handlers. OpenAPI `securitySchemes` and `security` describe credentials for API clients. Enforcement belongs in request middleware.
 

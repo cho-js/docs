@@ -39,7 +39,7 @@ class Books {
 
 ## Place the middleware
 
-Attach `validate()` to a method, controller or feature module. An outer authentication middleware can reject a request before CHO reads its arguments. Without validation middleware, built-in readers still extract data, but their validators are skipped. A TypeScript annotation or `Body<T>()` alone performs no runtime check.
+Attach `validate()` to a method, controller or feature module. An outer authentication middleware can reject a request before chō reads its arguments. Without validation middleware, built-in readers still extract data, but their validators are skipped. A TypeScript annotation or `Body<T>()` alone performs no runtime check.
 
 Async `parse` methods are supported. A parser should return the normalized value or throw. Errors from built-in input readers, such as malformed JSON, also reach the validation middleware. Exceptions thrown by the handler itself go through [route error handling](/web/error-handling).
 

@@ -185,7 +185,7 @@ const close = (linked: Linked) => linked.stop();
 
 ## KafkaLinker {#symbol-KafkaLinker}
 
-Subscribes the topics of a CHO message application to Apache Kafka. The
+Subscribes the topics of a chō message application to Apache Kafka. The
 client library is written for Node.js; the adapter is tested on Deno and
 Bun too.
 

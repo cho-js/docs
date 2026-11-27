@@ -44,7 +44,7 @@ The symbol keeps independently written middleware from overwriting the same key.
 
 ## Read a body once
 
-`ctx.req` follows Fetch body-consumption rules. After a middleware consumes `req.text()`, a handler cannot independently read `req.json()` from that request. Choose one reader and pass its result through `state`, or use CHO's cached [body arguments](/web/arguments).
+`ctx.req` follows Fetch body-consumption rules. After a middleware consumes `req.text()`, a handler cannot independently read `req.json()` from that request. Choose one reader and pass its result through `state`, or use chō's cached [body arguments](/web/arguments).
 
 ## Keep concurrent requests independent
 

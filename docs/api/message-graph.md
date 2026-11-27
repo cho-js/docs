@@ -14,7 +14,7 @@ These declarations share their implementation with another entry point. Each lin
 
 ## Read documentation metadata
 
-Feature, controller and handler nodes expose their local `doc: ChoMessageDoc`, defaulting to an empty object. `ChoMessageDocReply` describes a documented reply. Use the [message decorator](/api/message#symbol-Doc) to supply metadata. For utilities that accept unknown inputs, `is_contract(value)` narrows a value to a CHO contract:
+Feature, controller and handler nodes expose their local `doc: ChoMessageDoc`, defaulting to an empty object. `ChoMessageDocReply` describes a documented reply. Use the [message decorator](/api/message#symbol-Doc) to supply metadata. For utilities that accept unknown inputs, `is_contract(value)` narrows a value to a chō contract:
 
 ```ts
 import { is_contract } from "@chojs/message/graph";

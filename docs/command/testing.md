@@ -33,4 +33,4 @@ A help test can also use a factory that would throw if invoked. Help should succ
 
 ## Exercise shell quoting without a shell
 
-Pass a book title containing a space as one array element. In a second call, deliberately split it across two elements. The resulting positional values show which behavior belongs to shell tokenization and which belongs to the CHO command.
+Pass a book title containing a space as one array element. In a second call, deliberately split it across two elements. The resulting positional values show which behavior belongs to shell tokenization and which belongs to the chō command.

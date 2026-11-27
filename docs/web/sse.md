@@ -42,7 +42,7 @@ Yielding a plain string is shorthand for an event with only `data`. To support r
 
 Set `{ keepAlive: 15000 }` to emit a comment after 15 seconds of silence. Pass `ctx.req.signal` to work that waits for the next event and release subscriptions in the generator's `finally`. For clients that send a body, configure `{ method: "POST" }` and read the event stream with `fetch`.
 
-Perform checks that must return an HTTP error **before returning the iterator**. Code inside an async generator starts on iteration, after CHO has created the streaming response. A regular method decorated with `@Sse` can return either a rejection `Response` or an async iterable. A failure during iteration terminates the stream. A route error handler can no longer replace its status.
+Perform checks that must return an HTTP error **before returning the iterator**. Code inside an async generator starts on iteration, after chō has created the streaming response. A regular method decorated with `@Sse` can return either a rejection `Response` or an async iterable. A failure during iteration terminates the stream. A route error handler can no longer replace its status.
 
 For raw byte streams, see [streaming responses](/recipes/streaming). For bounded server shutdown with active event streams, see [graceful shutdown](/recipes/shutdown).
 

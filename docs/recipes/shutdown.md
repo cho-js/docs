@@ -1,6 +1,6 @@
 # Drain requests before closing providers
 
-A running HTTP service has two owners. The listener owns connections and the CHO application owns provider instances. Stop the listener first so a request still using a store can complete before the store closes.
+A running HTTP service has two owners. The listener owns connections and the chō application owns provider instances. Stop the listener first so a request still using a store can complete before the store closes.
 
 ## Install a shutdown handler
 

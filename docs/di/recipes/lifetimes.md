@@ -1,10 +1,10 @@
 # Share an instance or create one per operation
 
-CHO caches one result per provider declaration in each injector. Choose what the declaration returns based on how long the **object you use** should live.
+chō caches one result per provider declaration in each injector. Choose what the declaration returns based on how long the **object you use** should live.
 
 | Desired lifetime | What to register | Where the object is created |
 | --- | --- | --- |
-| Shared service (singleton) | The service class or a factory returning its instance | Once when CHO resolves the declaration |
+| Shared service (singleton) | The service class or a factory returning its instance | Once when chō resolves the declaration |
 | Fresh on demand (transient) | A function that constructs the object | Each time the consumer calls the injected function |
 | Shared within one HTTP request | The same creator plus a route middleware | Once in middleware for the matched request |
 
@@ -18,7 +18,7 @@ Suppose a checkout desk needs a new slip for each transaction. Inject a creator 
 
 <<< @/examples/di/slips.ts#creator
 
-The outer function runs once for the provider declaration. The inner function runs every time a consumer calls `newSlip()`. Two calls produce two different slips, even in the same request. For objects that own resources, the caller must also arrange cleanup. CHO tracks the provider result, which here is the creator function.
+The outer function runs once for the provider declaration. The inner function runs every time a consumer calls `newSlip()`. Two calls produce two different slips, even in the same request. For objects that own resources, the caller must also arrange cleanup. chō tracks the provider result, which here is the creator function.
 
 ## Share the object for one HTTP request
 

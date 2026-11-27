@@ -2,7 +2,7 @@
 layout: home
 markdownStyles: false
 pageClass: cho-home
-title: CHO
+title: chō
 titleTemplate: Modular applications, on every runtime
 ---
 
@@ -66,7 +66,7 @@ onUnmounted(() => {
 <h1 id="hero-title">One framework.<br><span class="cho-grad">Every runtime.</span></h1>
 <p class="cho-lead">Build enterprise applications in TypeScript. Share business logic across HTTP APIs, command-line tools and message workers, with explicit module boundaries and dependency checks at startup.</p>
 <div class="cho-actions">
-<a class="cho-btn primary" :href="withBase('/guide/introduction')">How CHO works <span>→</span></a>
+<a class="cho-btn primary" :href="withBase('/guide/introduction')">How chō works <span>→</span></a>
 <a class="cho-btn" href="https://github.com/cho-js/cho" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
 </div>
 <div class="cho-install">
@@ -124,7 +124,7 @@ await serve(app.handler, { port: 3000 });
 </section>
 </div>
 
-<nav class="cho-section-nav" aria-label="Explore CHO">
+<nav class="cho-section-nav" aria-label="Explore chō">
 <div class="cho-wrap"><span>Framework overview</span><a href="#one-shape">One shape</a><a href="#portable">Portable</a><a href="#type-safe">Type-safe</a><a href="#batteries-included">In the box <span aria-hidden="true">↓</span></a></div>
 </nav>
 
@@ -139,7 +139,7 @@ await serve(app.handler, { port: 3000 });
 <a :href="withBase('/command/quick-start')"><span class="cho-package-icon" aria-hidden="true">&gt;_</span><span><b>Command-line tools</b><code>@chojs/command</code></span><span class="cho-package-arrow" aria-hidden="true">→</span></a>
 <a :href="withBase('/message/quick-start')"><span class="cho-package-icon" aria-hidden="true">⇄</span><span><b>Message consumers</b><code>@chojs/message</code></span><span class="cho-package-arrow" aria-hidden="true">→</span></a>
 </div>
-<a class="cho-more" :href="withBase('/guide/introduction')">How CHO is organized <span>→</span></a>
+<a class="cho-more" :href="withBase('/guide/introduction')">How chō is organized <span>→</span></a>
 </div>
 <div class="cho-code vp-doc" data-r="right" style="--d: 1">
 
@@ -241,7 +241,7 @@ await app.close();
 <div class="cho-copy" data-r="right">
 <span class="cho-eyebrow">02 · Portable</span>
 <h2>Your application.<br><span class="cho-grad">Your stack.</span></h2>
-<p>CHO tests HTTP applications on four runtimes: Deno, Node.js, Bun and Cloudflare Workers. A dedicated CI job runs the Workers tests in <code>workerd</code>, including requests that use bindings and background tasks.</p>
+<p>chō tests HTTP applications on four runtimes: Deno, Node.js, Bun and Cloudflare Workers. A dedicated CI job runs the Workers tests in <code>workerd</code>, including requests that use bindings and background tasks.</p>
 <ul class="cho-ticks">
 <li>A router is built in, on the standard <code>URLPattern</code>.</li>
 <li>Use Hono on all four runtimes or Fastify on Node.js.</li>
@@ -275,7 +275,7 @@ await app.close();
 <div class="cho-copy" data-r="left">
 <span class="cho-eyebrow">03 · Standard decorators</span>
 <h2>Less magic.<br><span class="cho-grad">More confidence.</span></h2>
-<p>CHO runs with TC39 decorators, and with the legacy ones of TypeScript and Bun. Dependencies are declared, not guessed from emitted types, and the compiler checks them against the constructor.</p>
+<p>chō runs with TC39 decorators, and with the legacy ones of TypeScript and Bun. Dependencies are declared, not guessed from emitted types, and the compiler checks them against the constructor.</p>
 <ul class="cho-ticks">
 <li>No <code>reflect-metadata</code>, no <code>emitDecoratorMetadata</code>.</li>
 <li>The same application with both forms of decorators.</li>

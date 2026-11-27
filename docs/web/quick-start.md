@@ -8,7 +8,7 @@ Save this file as `app.ts`.
 
 <<< @/examples/web/app.ts
 
-The path has three pieces here. The application contributes `api`, the controller contributes `books` and the method captures one segment as `id`. CHO passes its decoded value to `find` and serializes the returned object as JSON. The fixed title keeps the example focused on routing.
+The path has three pieces here. The application contributes `api`, the controller contributes `books` and the method captures one segment as `id`. chō passes its decoded value to `find` and serializes the returned object as JSON. The fixed title keeps the example focused on routing.
 
 ## 2. Start a local server
 

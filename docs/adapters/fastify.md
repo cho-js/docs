@@ -1,4 +1,4 @@
-# Serve CHO routes with Fastify
+# Serve chō routes with Fastify
 
 Use Fastify on Node.js when the service depends on Fastify plugins, hooks or its native server. In the Node.js [HTTP tutorial project](/web/quick-start), run `npx jsr add @chojs/vendor-fastify`. Also install `fastify` as a direct dependency when constructing an instance as below.
 
@@ -25,13 +25,13 @@ try {
 }
 ```
 
-Request `/api/books/42` and look for the request in Fastify's log. For shutdown, close `native` before releasing `app`. CHO registers its routes in a Fastify plugin and leaves the raw request body available for Fetch readers.
+Request `/api/books/42` and look for the request in Fastify's log. For shutdown, close `native` before releasing `app`. chō registers its routes in a Fastify plugin and leaves the raw request body available for Fetch readers.
 
 ## Using Fastify options, plugins and hooks
 
-Configure application-wide plugins and hooks on `native` before passing it to the linker. Set its not-found and error handlers there. For a hook that should run only on a CHO controller or method, use `fromFastify(hook)` in [`@Middlewares`](/api/web#symbol-Middlewares). The wrapper supports a pre-handler check. For changes after a response has been produced, use an appropriate native hook.
+Configure application-wide plugins and hooks on `native` before passing it to the linker. Set its not-found and error handlers there. For a hook that should run only on a chō controller or method, use `fromFastify(hook)` in [`@Middlewares`](/api/web#symbol-Middlewares). The wrapper supports a pre-handler check. For changes after a response has been produced, use an appropriate native hook.
 
-In an adapter-specific controller, narrow `ctx.native` to [`FastifyNative`](/api/vendor-fastify#symbol-FastifyNative) from `@chojs/vendor-fastify` to use its `request` and `reply`. Use `ctx.req` to read the body of a CHO route.
+In an adapter-specific controller, narrow `ctx.native` to [`FastifyNative`](/api/vendor-fastify#symbol-FastifyNative) from `@chojs/vendor-fastify` to use its `request` and `reply`. Use `ctx.req` to read the body of a chō route.
 
 ## Test without a socket
 
@@ -44,7 +44,7 @@ console.log(result.statusCode, result.json());
 
 ## Adapt a request hook
 
-For a route that requires a particular media type, run a native hook before CHO reads the body. This example uses Fastify's request headers and short-circuits with its reply object.
+For a route that requires a particular media type, run a native hook before chō reads the body. This example uses Fastify's request headers and short-circuits with its reply object.
 
 ```ts
 import { Controller, Middlewares, Post } from "@chojs/web";
@@ -63,7 +63,7 @@ class Imports {
 }
 ```
 
-Register `Imports` with the module and test it through Fastify. A `text/plain` request should receive `415` without calling `create`. A request with the JSON media type should reach the controller. A transport-independent version of this check could read `ctx.req.headers` in a CHO middleware.
+Register `Imports` with the module and test it through Fastify. A `text/plain` request should receive `415` without calling `create`. A request with the JSON media type should reach the controller. A transport-independent version of this check could read `ctx.req.headers` in a chō middleware.
 
 ## Register before the instance becomes ready
 

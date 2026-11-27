@@ -14,7 +14,7 @@ update(id: string, notify: string | undefined, body: unknown, ctx: ChoWebContext
 
 | Reader | Whole source | Named value |
 | --- | --- | --- |
-| `Param` | Decoded path parameters | String. CHO checks the name against the full path during creation |
+| `Param` | Decoded path parameters | String. chō checks the name against the full path during creation |
 | `Query` | Query keys mapped to first values | First value or `undefined` |
 | `Header` | Request headers with lowercase names | Case-insensitive lookup or `undefined` |
 | `Body` | Parsed JSON, or `undefined` for empty input | Object property or `undefined` |
@@ -24,7 +24,7 @@ Call a reader with no arguments for the whole source. Pass a string key for one 
 
 ## Work with repeated values and bodies
 
-Use `ctx.url.searchParams.getAll("tag")` for every query value. For multipart forms, use `await ctx.req.formData()`. [`Form`](/api/web#symbol-Form) parses URL-encoded text. The chosen body reader determines how CHO interprets the body, independently of the request's content type.
+Use `ctx.url.searchParams.getAll("tag")` for every query value. For multipart forms, use `await ctx.req.formData()`. [`Form`](/api/web#symbol-Form) parses URL-encoded text. The chosen body reader determines how chō interprets the body, independently of the request's content type.
 
 Multiple [`Body`](/api/web#symbol-Body) arguments can use the same cached JSON parse. `Body` and `Form` share the underlying text read and cache their own parsed representations. Choose the reader that matches the input your endpoint accepts. Calling `req.json()` yourself after `Body()` has already consumed the stream also fails.
 
@@ -43,7 +43,7 @@ class Search {
 }
 ```
 
-Readers may return promises. CHO evaluates them sequentially after route middleware calls through. An earlier failure prevents later reads and skips the handler. TypeScript checks the declared input types. Two parameters with the same type can still be accidentally transposed.
+Readers may return promises. chō evaluates them sequentially after route middleware calls through. An earlier failure prevents later reads and skips the handler. TypeScript checks the declared input types. Two parameters with the same type can still be accidentally transposed.
 
 ## Choose between a named field and a context
 

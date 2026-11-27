@@ -1,6 +1,6 @@
 # Trace routing, injection and delivery
 
-Select a debug context before creating the application. CHO writes its diagnostics to stderr, which leaves a command's stdout available for its output.
+Select a debug context before creating the application. chō writes its diagnostics to stderr, which leaves a command's stdout available for its output.
 
 | Context | Use it to inspect |
 | --- | --- |

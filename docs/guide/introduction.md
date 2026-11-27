@@ -1,13 +1,13 @@
-# How CHO applications fit together
+# How chō applications fit together
 
-Think of a library that receives shipments, serves its catalog over HTTP and prints shelf labels from a terminal. All three operations need a catalog. Only one needs to know what an HTTP request looks like. In CHO, **providers implement the work, controllers translate inputs, and modules decide which dependencies those controllers can use**. An application connects those declarations to a particular way of invoking the work.
+Think of a library that receives shipments, serves its catalog over HTTP and prints shelf labels from a terminal. All three operations need a catalog. Only one needs to know what an HTTP request looks like. In chō, **providers implement the work, controllers translate inputs, and modules decide which dependencies those controllers can use**. An application connects those declarations to a particular way of invoking the work.
 
 ## Follow a book lookup from declaration to response
 
 <<< @/examples/web/app.ts
 
 1. **Declare the boundary.** `Library` owns the `Books` controller. The standard TypeScript decorators record the declarations as the classes are defined. A constructor dependency is listed explicitly, so the injector can resolve it without reflecting on emitted parameter types.
-2. **Create the application.** Calling `createApp()` starts from the root module. CHO reads its imports, checks the dependency graph and composes the application prefix, controller route and method path. The HTTP linker registers `GET /api/books/:id` with the router.
+2. **Create the application.** Calling `createApp()` starts from the root module. chō reads its imports, checks the dependency graph and composes the application prefix, controller route and method path. The HTTP linker registers `GET /api/books/:id` with the router.
 3. **Dispatch one input.** A Fetch request for `/api/books/42` matches this route. Its middleware runs around the handler. `@Args(Param("id"))` reads the captured string and supplies it as the first argument of `find`. The returned object becomes a JSON response.
 4. **Give the application an owner.** A server can receive thousands of requests through the same handler. Its owner closes the application when it has finished serving. The [shutdown recipe](/recipes/shutdown) shows how to drain requests before releasing providers.
 
@@ -23,7 +23,7 @@ To connect this endpoint to a real catalog, move the lookup into an injectable c
 
 Follow [one catalog through all three entry points](/guide/three-entry-points) to see how a missing book becomes an HTTP status, a CLI exit code or a service reply.
 
-Try each entry point before connecting a host. Pass a `Request` to `web.handler`, an array such as `["label", "Odyssey"]` to `command.run`, or a topic and delivery to `messages.handle`. These calls go through CHO's dispatch pipeline. For two application models in one process, create one injector and attach the second application with `from`. The [shared inventory guide](/message/with-web) shows a delivery changing the result of an HTTP request.
+Try each entry point before connecting a host. Pass a `Request` to `web.handler`, an array such as `["label", "Odyssey"]` to `command.run`, or a topic and delivery to `messages.handle`. These calls go through chō's dispatch pipeline. For two application models in one process, create one injector and attach the second application with `from`. The [shared inventory guide](/message/with-web) shows a delivery changing the result of an HTTP request.
 
 ## Choose where the input comes from
 

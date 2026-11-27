@@ -1,6 +1,13 @@
+---
+cover:
+  src: /social/asyncapi.png
+  alt: chō now supports AsyncAPI 3.0. Publish your message contracts.
+---
+
+
 # Publish AsyncAPI documentation for message consumers
 
-CHO 3.9 can turn a message application's subscriptions into an AsyncAPI 3.0.0 document. A consumer team can look up a topic, its payload, headers and reply in a browser. The document comes from the message graph, so you can publish it before connecting to Kafka or NATS.
+chō 3.9 can turn a message application's subscriptions into an AsyncAPI 3.0.0 document. A consumer team can look up a topic, its payload, headers and reply in a browser. The document comes from the message graph, so you can publish it before connecting to Kafka or NATS.
 
 ## Serve a topic catalog
 

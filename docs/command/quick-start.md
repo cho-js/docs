@@ -4,7 +4,7 @@ The command `library label "The Odyssey" --shelf classics` will print a label. I
 
 ## 1. Declare the command
 
-Save as `app.ts`. The action name selects the method, `args._` contains the positional title, and `args.shelf` contains the named option. CHO also uses the flag declaration to generate help.
+Save as `app.ts`. The action name selects the method, `args._` contains the positional title, and `args.shelf` contains the named option. chō also uses the flag declaration to generate help.
 
 <<< @/examples/command/app.ts
 

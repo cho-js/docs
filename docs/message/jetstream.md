@@ -1,6 +1,6 @@
 # Deliver inventory events with NATS JetStream
 
-Use a stream when a worker must receive events published while it was offline. In the same CHO application, a shelf lookup can keep answering Core NATS requests while inventory updates go through a durable JetStream consumer. The subjects captured by your streams determine which route uses which behavior.
+Use a stream when a worker must receive events published while it was offline. In the same chō application, a shelf lookup can keep answering Core NATS requests while inventory updates go through a durable JetStream consumer. The subjects captured by your streams determine which route uses which behavior.
 
 ## Run a delivery, retry and dead letter
 
@@ -10,7 +10,7 @@ Start a disposable JetStream server in its own terminal. The example creates, re
 docker run --rm -p 127.0.0.1:14222:4222 nats:2 -js
 ```
 
-From the root of the [CHO development checkout](/guide/getting-started#run-examples-against-the-development-version), run the included `examples/nats-stream.ts` against that port.
+From the root of the [chō development checkout](/guide/getting-started#run-examples-against-the-development-version), run the included `examples/nats-stream.ts` against that port.
 
 ```sh
 NATS_URL=127.0.0.1:14222 deno run --allow-env=NATS_URL,CHO_DEBUG,CHO_DEBUGLOG --allow-net=127.0.0.1:14222 examples/nats-stream.ts
@@ -46,7 +46,7 @@ const linker = new NatsLinker({
 });
 ```
 
-The Deno import above uses the alias in CHO's workspace for `jsr:@nats-io/jetstream`. On Node.js and Bun, import `jetstream` from `@nats-io/jetstream` and `connect` from `@nats-io/transport-node`. Pass `linker` to `ChoMessage.create` and await `app.start()`. Use the JetStream client when the publisher needs confirmation that the stream stored an event.
+The Deno import above uses the alias in chō's workspace for `jsr:@nats-io/jetstream`. On Node.js and Bun, import `jetstream` from `@nats-io/jetstream` and `connect` from `@nats-io/transport-node`. Pass `linker` to `ChoMessage.create` and await `app.start()`. Use the JetStream client when the publisher needs confirmation that the stream stored an event.
 
 ```ts
 const js = jetstream(app.linked.instance);
@@ -65,7 +65,7 @@ console.log(ack.stream, ack.seq);
 
 The dead letter retains the original payload and headers. Inspect `cho-topic`, `cho-stream`, `cho-sequence`, `cho-consumer`, `cho-attempts` and `cho-error` to trace the failure. The package exports their names as [`DEAD_LETTER_HEADERS`](/api/vendor-nats#symbol-DEAD_LETTER_HEADERS).
 
-Each queue group shares one durable consumer per matching route across replicas. Delivery is at least once. Use an idempotent write and set `ackWait` (default `30000` ms) to cover normal handler duration. `concurrency` defaults to `1` per route and includes messages waiting for retry. Read `(ctx.native as NatsStreamNative).attempt` for the delivery count. On shutdown, CHO waits for active handlers and leaves received but unprocessed work available for redelivery.
+Each queue group shares one durable consumer per matching route across replicas. Delivery is at least once. Use an idempotent write and set `ackWait` (default `30000` ms) to cover normal handler duration. `concurrency` defaults to `1` per route and includes messages waiting for retry. Read `(ctx.native as NatsStreamNative).attempt` for the delivery count. On shutdown, chō waits for active handlers and leaves received but unprocessed work available for redelivery.
 
 ## Choose what a restart should recover
 

@@ -96,7 +96,7 @@ await app.linked.instance.listen({ port: 3000 });
 
 ## FastifyLinker {#symbol-FastifyLinker}
 
-Registers the routes of a CHO web application on a Fastify application.
+Registers the routes of a chō web application on a Fastify application.
 Fastify runs on Node.js: so does this adapter.
 
 Fastify only matches requests: each route is registered with its method and
@@ -119,7 +119,7 @@ responses are `@chojs/web`'s, so they behave the same on every adapter.
   not-found handler (see `setNotFoundHandler`).
 - A route mounted on the application (`app.mount`) is taken until the
   Fastify application is ready, and not after.
-- Fastify plugins and hooks are not CHO middlewares. To use them, add them
+- Fastify plugins and hooks are not chō middlewares. To use them, add them
   to a Fastify application and give it to the linker: they apply to every
   route.
 
@@ -184,29 +184,29 @@ ip(ctx: ChoWebContext) {
 
 ## fromFastify {#symbol-fromFastify}
 
-Turn a Fastify hook into a CHO middleware, so that what Fastify plugins
+Turn a Fastify hook into a chō middleware, so that what Fastify plugins
 give to protect a route (`fastify.basicAuth`, `fastify.auth([...])`,
 `fastify.rateLimit()`, ...) can be given to `@Middlewares`, on a handler, a
 controller or a feature module.
 
-The hook runs with Fastify's request and reply, at the place of the CHO
+The hook runs with Fastify's request and reply, at the place of the chō
 middleware in the chain, on the Fastify application of the route (`this`):
 
 - when it is done (its promise resolves, or it calls `done()`), the rest
-  of the CHO chain runs;
+  of the chō chain runs;
 - when it answers by itself (`reply.send()`, `reply.redirect()`), the rest
   of the chain does not run, and the response is the one Fastify sends.
-  The CHO middlewares around it see a response with that status and those
+  The chō middlewares around it see a response with that status and those
   headers, and cannot change it;
 - when it fails (it throws, rejects, or calls `done(error)`), the error
-  goes to the CHO error handlers, then to Fastify's.
+  goes to the chō error handlers, then to Fastify's.
 
 A hook is a step before the handler: it cannot change the response of the
 handler. For that, and for plugins that are not hooks (`@fastify/cors`,
 `@fastify/helmet`), register the plugin on the Fastify application given
 to the linker.
 
-Fastify does not parse the body of CHO routes, so `request.body` is not set
+Fastify does not parse the body of chō routes, so `request.body` is not set
 in a hook.
 
 It only works for an application created with a `FastifyLinker`: on

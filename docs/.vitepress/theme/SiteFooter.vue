@@ -6,7 +6,7 @@ import { withBase } from "vitepress";
   <footer class="site-footer">
     <nav class="footer-links" aria-label="Footer">
       <div class="identity">
-        <a :href="withBase('/')" aria-label="CHO home"><img :src="withBase('/cho.svg')" alt="" width="38" height="38"> CHO</a>
+        <a :href="withBase('/')" aria-label="chō home"><img :src="withBase('/cho.svg')" alt="" width="38" height="38"> chō</a>
         <a href="https://github.com/cho-js/cho/blob/main/LICENSE">MIT License</a>
       </div>
       <div>
@@ -17,7 +17,7 @@ import { withBase } from "vitepress";
       </div>
       <div>
         <strong>Project</strong>
-        <a :href="withBase('/about')">About CHO</a>
+        <a :href="withBase('/about')">About chō</a>
         <a :href="withBase('/press-kit')">Press kit</a>
         <a :href="withBase('/blog/')">Blog</a>
         <a :href="withBase('/support')">Support</a>

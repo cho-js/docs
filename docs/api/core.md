@@ -162,7 +162,7 @@ try {
 An error handler, declared with `@Catch`: a function, or a class.
 
 The core only stores it. What it receives and returns, and how a class is
-used, is defined by the CHO module that runs it, which declares its own,
+used, is defined by the chō module that runs it, which declares its own,
 precise type (`ChoWebErrorHandler` in `@chojs/web`).
 
 ```ts
@@ -230,7 +230,7 @@ export function Controller<const D extends readonly Dependency[] = []>(
 A middleware, declared with `@Middlewares`: a function, or a class.
 
 The core only stores middlewares. What a middleware receives and returns,
-and how a class is used, is defined by the CHO module that runs it, which
+and how a class is used, is defined by the chō module that runs it, which
 declares its own, precise type (`ChoWebMiddleware` in `@chojs/web`).
 
 ```ts
@@ -295,7 +295,7 @@ A controller is declared in the `controllers` of a module, not in its
 `providers`. It is injectable: the injector creates it with the values of
 `dependencies`, which resolve in the scope of the module that declares it.
 
-CHO modules can accept options of their own (type parameter `E`), and
+chō modules can accept options of their own (type parameter `E`), and
 attach metadata to the controller's methods; the DI system collects both
 (`ControllerMetadata.options` and `.methods`) but does not interpret them.
 
@@ -341,7 +341,7 @@ is_controller(): this is DependencyNode<ControllerMetadata> {
 
 Options of `@Controller`: its `dependencies`.
 
-The type is closed, like `ModuleOptions`: a CHO module that reads
+The type is closed, like `ModuleOptions`: a chō module that reads
 options of its own (the route of a web controller) declares them with the
 type parameter of `@Controller`.
 
@@ -475,7 +475,7 @@ is_controller(): this is DependencyNode<ControllerMetadata> {
 
 ## ExtraOptions {#symbol-ExtraOptions}
 
-The options a CHO module adds to `@Module` or `@Controller`: the type
+The options a chō module adds to `@Module` or `@Controller`: the type
 parameter of both decorators. They are stored as is in the class's record,
 and the metadata graph hands them back as `options`.
 
@@ -487,7 +487,7 @@ export type ExtraOptions = Record<string, unknown>;
 
 ### Usage {#ExtraOptions-usage}
 
-A CHO module's own `@Controller`
+A chō module's own `@Controller`
 ```ts
 type WebOptions = { route?: string };
 
@@ -502,7 +502,7 @@ export function Controller(
 ## HandlersMetadata {#symbol-HandlersMetadata}
 
 What `@Middlewares` and `@Catch` declared on a module, a controller or a
-method. The DI system only stores them; the CHO module that runs the class
+method. The DI system only stores them; the chō module that runs the class
 or method uses them.
 
 ```ts
@@ -724,7 +724,7 @@ class Db {
 ```
 
 The injector never disposes on its own: call this when the application
-ends (CHO modules do, in their `close()`). Disposal is final: afterwards
+ends (chō modules do, in their `close()`). Disposal is final: afterwards
 `resolve()` and `init()` reject, and an `init()` that was still running
 creates nothing more. Calling it again returns the same disposal.
 
@@ -854,7 +854,7 @@ assert.throws(
 
 ## MethodMetadata {#symbol-MethodMetadata}
 
-A method of a controller that carries metadata: what CHO modules' own
+A method of a controller that carries metadata: what chō modules' own
 decorators wrote on it (such as `@Action`), and its middlewares and error
 handler.
 
@@ -959,7 +959,7 @@ const imports_of_a: ModuleMetadata[] = [];
 Options of `@Module`. Every field is optional; the lists default to `[]`.
 
 The type is closed: a key that is not listed is a compile error, so a typo
-(`provider` for `providers`) cannot pass as an option. A CHO module that
+(`provider` for `providers`) cannot pass as an option. A chō module that
 reads options of its own (the route prefix of a web feature) declares them
 with the type parameter of `@Module`, and exports a decorator typed with it
 (see `ExtraOptions`).
@@ -1056,10 +1056,10 @@ return CoreController<NoExtraOptions, D>(options);
 
 ## OptionsMetadata {#symbol-OptionsMetadata}
 
-The other keys of a class's record, as they are: the extra options a CHO
+The other keys of a class's record, as they are: the extra options a chō
 module accepts on `@Module` / `@Controller` (string keys, such as `route`)
 and what its own class decorators wrote (symbol keys). The DI system
-ignores them; each CHO module reads its own.
+ignores them; each chō module reads its own.
 
 They are kept apart from the normalized fields, so an option can have any
 name (`middlewares`, `provider`, ...) without being mistaken for a field.

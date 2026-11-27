@@ -1,6 +1,6 @@
 # Accept a multipart file upload
 
-A browser file upload uses `multipart/form-data`. Read it with `ctx.req.formData()`. CHO's [`Form`](/api/web#symbol-Form) argument reader is for URL-encoded text fields.
+A browser file upload uses `multipart/form-data`. Read it with `ctx.req.formData()`. chō's [`Form`](/api/web#symbol-Form) argument reader is for URL-encoded text fields.
 
 ## Limit the request and inspect the file
 

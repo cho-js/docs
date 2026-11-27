@@ -1,8 +1,8 @@
 # Supply a value, class, alias or factory
 
-CHO accepts an [`@Injectable`](/api/core#symbol-Injectable) class directly in `providers` when consumers look it up by class. For an explicit binding, CHO has one provider object shape. `provide` is the token consumers request, `deps` lists the inputs in order and `factory` returns the value they receive.
+chō accepts an [`@Injectable`](/api/core#symbol-Injectable) class directly in `providers` when consumers look it up by class. For an explicit binding, chō has one provider object shape. `provide` is the token consumers request, `deps` lists the inputs in order and `factory` returns the value they receive.
 
-| If you usually reach for… | In CHO |
+| If you usually reach for… | In chō |
 | --- | --- |
 | `useValue` | Return the configuration value or existing object from a zero-argument factory |
 | `useClass` | Construct the chosen implementation in the factory for the public token |
@@ -34,7 +34,7 @@ Both desks receive the same object. Constructing another `ShelfPrinter` in the a
 
 <<< @/examples/di/labels.ts#factory
 
-CHO resolves the printer before calling the outer function. It caches the resulting batch function, which the desk can call with different titles each time. For asynchronous setup, a factory can return a promise. CHO waits for its result before creating dependent providers.
+chō resolves the printer before calling the outer function. It caches the resulting batch function, which the desk can call with different titles each time. For asynchronous setup, a factory can return a promise. chō waits for its result before creating dependent providers.
 
 ## Wire the recipes together
 
