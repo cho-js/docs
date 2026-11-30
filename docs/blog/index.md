@@ -5,6 +5,12 @@ outline: false
 
 # Blog
 
+## [The Architectural Problems with NestJS — and Why I Built CHO](/blog/nest-and-cho)
+
+November 30, 2026
+
+NestJS brought structure and modularity to the JavaScript backend ecosystem, but some of its architectural decisions deserve reconsideration. From Angular-inspired abstractions and unnecessary dependencies like RxJS to fragmented middleware mechanisms, implicit module dependencies, outdated configuration patterns, and Node.js runtime coupling, this article examines where NestJS introduces unnecessary complexity and architectural limitations. It also explores the motivation behind chō — a framework designed from first principles to preserve the familiar developer experience of NestJS while embracing simplicity, composability, explicit dependencies, modern JavaScript standards, and runtime independence.
+
 ## [What makes a chō application portable?](/blog/portable-applications-explicit-dependencies)
 
 November 21, 2026
