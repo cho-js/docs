@@ -5,7 +5,7 @@ outline: false
 
 # Blog
 
-## [The Architectural Problems with NestJS (and Why I Built CHO)](/blog/nest-and-cho)
+## [The Architectural Problems with NestJS (and Why I Built chō)](/blog/nest-and-cho)
 
 November 30, 2026
 
