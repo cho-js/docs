@@ -1,5 +1,8 @@
-import {defineConfig} from "vitepress";
-import {sidebar} from "./sidebar";
+import {existsSync} from "node:fs";
+import {fileURLToPath} from "node:url";
+import {type DefaultTheme, defineConfig} from "vitepress";
+import {type LocaleKey, localeKeys, locales} from "./i18n";
+import {localized_sidebar, sidebar} from "./sidebar";
 
 // The path the site is served under. The site has a domain of its own
 // (chojs.io), so it is the root.
@@ -20,6 +23,84 @@ const bannerLabels: Record<string, string> = {
     command: "Command-line tools", message: "Messaging", api: "API reference",
 };
 
+/** Whether a page exists: `path` is relative to docs/, as "zh/guide/runtimes.md". */
+const hasPage = (path: string) => existsSync(fileURLToPath(new URL(`../${path}`, import.meta.url)));
+
+/** The language of a page, and its path without the folder of the language. */
+function splitLocale(page: string): [LocaleKey | undefined, string] {
+    const key = localeKeys.find((key) => page.startsWith(`${key}/`));
+    return key ? [key, page.slice(key.length + 1)] : [undefined, page];
+}
+
+/** The address of a page: "guide/index.md" is "guide/". */
+const routeOf = (page: string) => page.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "");
+
+/** The top bar: the same links in every language, under `prefix`. */
+function nav(prefix: string, text: {guide: string; web: string; command: string; message: string; api: string; blog: string},
+             menu: {packages: string; releases: string; contributing: string}): DefaultTheme.NavItem[] {
+    // A section that is not translated yet leads to the English one.
+    const to = (path: string, index: string) => hasPage(`${prefix.slice(1)}${prefix ? "/" : ""}${index}`) ? `${prefix}${path}` : path;
+    const at = prefix ? `^${prefix}` : "^";
+    return [
+        {text: text.guide, link: to("/guide/introduction", "guide/introduction.md"), activeMatch: `${at}/(guide|di)/|${at}/advanced/inspect-application`},
+        {text: text.web, link: to("/web/", "web/index.md"), activeMatch: `${at}/(web|adapters|recipes)/`},
+        {text: text.command, link: to("/command/", "command/index.md"), activeMatch: `${at}/command/`},
+        {text: text.message, link: to("/message/", "message/index.md"), activeMatch: `${at}/message/`},
+        {text: text.api, link: "/api/", activeMatch: `${at}/(api|reference)/|${at}/advanced/(?!inspect-application)`},
+        {text: text.blog, link: "/blog/", activeMatch: "^/blog/"},
+        {
+            text: `v${choVersion}`,
+            items: [
+                {text: menu.packages, link: "https://jsr.io/@chojs"},
+                {text: menu.releases, link: "https://github.com/cho-js/cho/releases"},
+                {text: menu.contributing, link: "https://github.com/cho-js/cho/blob/main/CONTRIBUTING.md"},
+            ],
+        },
+    ];
+}
+
+/** What a language changes in the site: its texts, its top bar and its sidebars. */
+function localeConfig(key: LocaleKey) {
+    const {label, lang, description, nav: text, versionMenu, theme} = locales[key];
+    return {
+        label,
+        lang,
+        description,
+        themeConfig: {
+            nav: nav(`/${key}`, text, versionMenu),
+            sidebar: localized_sidebar(key),
+            outline: {level: [2, 3] as [number, number], label: theme.outline},
+            docFooter: {prev: theme.previous, next: theme.next},
+            lastUpdated: {text: theme.lastUpdated},
+            editLink: {pattern: "https://github.com/cho-js/docs/edit/main/docs/:path", text: theme.editLink},
+            darkModeSwitchLabel: theme.darkMode,
+            lightModeSwitchTitle: theme.lightSwitch,
+            darkModeSwitchTitle: theme.darkSwitch,
+            sidebarMenuLabel: theme.sidebarMenu,
+            returnToTopLabel: theme.returnToTop,
+            langMenuLabel: theme.langMenu,
+            skipToContentLabel: theme.skipToContent,
+            notFound: {title: theme.notFoundTitle, quote: theme.notFoundQuote, linkText: theme.notFoundLink, link: `/${key}/`},
+        },
+    };
+}
+
+/** The words of the search box in a language. */
+function searchWords(key: LocaleKey) {
+    const {theme} = locales[key];
+    return {
+        translations: {
+            button: {buttonText: theme.search, buttonAriaLabel: theme.search},
+            modal: {
+                noResultsText: theme.searchNoResults,
+                resetButtonTitle: theme.searchReset,
+                backButtonTitle: theme.searchBack,
+                footer: {selectText: theme.searchSelect, navigateText: theme.searchNavigate, closeText: theme.searchClose},
+            },
+        },
+    };
+}
+
 export default defineConfig({
     base,
     title: "chō",
@@ -29,6 +110,12 @@ export default defineConfig({
     cleanUrls: true,
     lastUpdated: true,
     sitemap: {hostname: origin},
+    // The English pages are at the root. A language has a folder of its own
+    // (docs/zh/, docs/ja/) and its words in i18n.ts.
+    locales: {
+        root: {label: "English", lang: "en-US"},
+        ...Object.fromEntries(localeKeys.map((key) => [key, localeConfig(key)])),
+    },
     head: [
         ["link", {rel: "preconnect", href: "https://fonts.googleapis.com"}],
         ["link", {rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "anonymous"}],
@@ -64,8 +151,20 @@ gtag('js', new Date());`,
     ],
     transformHead({page, pageData, title, description}) {
         if (pageData.isNotFound || page === "404.md") return [];
-        const route = page.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "");
-        const banner = sectionBanners[route.split("/")[0]] ?? "framework";
+        const route = routeOf(page);
+        const [locale, english] = splitLocale(page);
+        const banner = sectionBanners[english.split("/")[0]] ?? "framework";
+        // The same page in the other languages, for a search engine.
+        const versions = [
+            ...(hasPage(english) ? [{lang: "en", page: english}] : []),
+            ...localeKeys.filter((key) => hasPage(`${key}/${english}`))
+                .map((key) => ({lang: locales[key].lang, page: `${key}/${english}`})),
+        ];
+        const alternates: [string, Record<string, string>][] = versions.length < 2 ? [] : [
+            ...versions.map(({lang, page}): [string, Record<string, string>] =>
+                ["link", {rel: "alternate", hreflang: lang, href: new URL(routeOf(page), origin).href}]),
+            ["link", {rel: "alternate", hreflang: "x-default", href: new URL(routeOf(english), origin).href}],
+        ];
         const url = new URL(route, origin).href;
         const cover = pageData.frontmatter.cover;
         const imageUrl = new URL(cover?.src ?? `/social/${banner}.png`, origin);
@@ -76,6 +175,8 @@ gtag('js', new Date());`,
         const alt = cover?.alt ?? `chō — ${bannerLabels[banner]}, with the blue butterfly logo`;
         return [
             ["link", {rel: "canonical", href: url}],
+            ...alternates,
+            ["meta", {property: "og:locale", content: (locale ? locales[locale].lang : "en-US").replace("-", "_")}],
             ["meta", {property: "og:type", content: route ? "article" : "website"}],
             ["meta", {property: "og:site_name", content: "chō"}],
             ["meta", {property: "og:url", content: url}],
@@ -101,23 +202,12 @@ gtag('js', new Date());`,
         siteTitle: false,
         logo: {light: "/cho.svg", dark: "/press/cho-on-dark.svg", alt: "chō"},
         outline: [2, 3],
-        search: {provider: "local"},
-        nav: [
-            {text: "Guide", link: "/guide/introduction", activeMatch: "^/(guide|di)/|^/advanced/inspect-application"},
-            {text: "Web", link: "/web/", activeMatch: "^/(web|adapters|recipes)/"},
-            {text: "Command", link: "/command/", activeMatch: "^/command/"},
-            {text: "Message", link: "/message/", activeMatch: "^/message/"},
-            {text: "API", link: "/api/", activeMatch: "^/(api|reference)/|^/advanced/(?!inspect-application)"},
-            {text: "Blog", link: "/blog/", activeMatch: "^/blog/"},
-            {
-                text: `v${choVersion}`,
-                items: [
-                    {text: "Packages on JSR", link: "https://jsr.io/@chojs"},
-                    {text: "Releases", link: "https://github.com/cho-js/cho/releases"},
-                    {text: "Contributing", link: "https://github.com/cho-js/cho/blob/main/CONTRIBUTING.md"},
-                ],
-            },
-        ],
+        search: {
+            provider: "local",
+            options: {locales: Object.fromEntries(localeKeys.map((key) => [key, searchWords(key)]))},
+        },
+        nav: nav("", {guide: "Guide", web: "Web", command: "Command", message: "Message", api: "API", blog: "Blog"},
+            {packages: "Packages on JSR", releases: "Releases", contributing: "Contributing"}),
         sidebar,
         socialLinks: [
             {icon: "github", link: "https://github.com/cho-js/cho"},

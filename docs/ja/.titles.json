@@ -1,0 +1,290 @@
+{
+ "/about": [
+  "chō について"
+ ],
+ "/adapters/": [
+  "HTTP アダプターを選ぶ"
+ ],
+ "/adapters/cho": [
+  "組み込みルーターを設定する"
+ ],
+ "/adapters/custom": [
+  "HTTP リンカーを実装する"
+ ],
+ "/adapters/fastify": [
+  "Fastify で chō のルートを配信する"
+ ],
+ "/adapters/hono": [
+  "Hono で chō のルートを配信する"
+ ],
+ "/adapters/middlewares": [
+  "組み込みミドルウェア（`@chojs/vendor-cho`）"
+ ],
+ "/advanced/cho-module": [
+  "デコレーター付きメソッドのランナーを作る"
+ ],
+ "/advanced/core": [
+  "インジェクターを直接使う"
+ ],
+ "/advanced/inspect-application": [
+  "アプリケーションを調べる"
+ ],
+ "/advanced/internals": [
+  "宣言からディスパッチまでエントリーポイントをたどる"
+ ],
+ "/command/": [
+  "コマンドが実行される仕組み"
+ ],
+ "/command/application": [
+  "コマンドアプリケーションを組み込む、または起動する"
+ ],
+ "/command/commands": [
+  "コマンドのレイアウトを選ぶ"
+ ],
+ "/command/errors": [
+  "失敗と終了コードを報告する"
+ ],
+ "/command/file-audit": [
+  "カタログ監査コマンドを作る"
+ ],
+ "/command/flags": [
+  "フラグと位置引数を解析する"
+ ],
+ "/command/help": [
+  "CLI と一致するヘルプを書く"
+ ],
+ "/command/middlewares": [
+  "コマンドの呼び出しを包む"
+ ],
+ "/command/prompts": [
+  "ターミナルで質問する"
+ ],
+ "/command/quick-start": [
+  "棚ラベルの CLI を作る"
+ ],
+ "/command/shipping": [
+  "CLI を配布する"
+ ],
+ "/command/testing": [
+  "CLI のコントラクトをテストする"
+ ],
+ "/contact": [
+  "お問い合わせ"
+ ],
+ "/di/configured-modules": [
+  "ライブラリモジュールをアプリケーション向けに構成する"
+ ],
+ "/di/lifecycle": [
+  "依存関係の初期化と破棄"
+ ],
+ "/di/modules": [
+  "モジュール間でプロバイダーを共有する"
+ ],
+ "/di/overview": [
+  "コントローラーにサービスを注入する"
+ ],
+ "/di/providers": [
+  "トークンとファクトリーで値を提供する"
+ ],
+ "/di/recipes/bindings": [
+  "値、クラス、別名、ファクトリーを提供する"
+ ],
+ "/di/recipes/lifetimes": [
+  "インスタンスを共有する、または操作ごとに作成する"
+ ],
+ "/guide/architecture": [
+  "モジュール、依存関係、ディスパッチ"
+ ],
+ "/guide/cloudflare-workers": [
+  "Cloudflare Workers で HTTP アプリケーションを提供する"
+ ],
+ "/guide/create-workspace": [
+  "chō CLI でワークスペースを作成する"
+ ],
+ "/guide/decorators": [
+  "デコレーターを設定する"
+ ],
+ "/guide/environment": [
+  "ランタイムをまたいで設定を読み取る"
+ ],
+ "/guide/generate": [
+  "コントローラー、サービス、モジュールを生成する"
+ ],
+ "/guide/getting-started": [
+  "chō プロジェクトをセットアップする"
+ ],
+ "/guide/introduction": [
+  "chō アプリケーションの全体像"
+ ],
+ "/guide/migration-from-nestjs": [
+  "NestJS から chō へ移行する"
+ ],
+ "/guide/runtimes": [
+  "各プラットフォームで chō を実行する"
+ ],
+ "/guide/standard-schema": [
+  "アプリケーションの境界で 1 つのスキーマを使う"
+ ],
+ "/guide/three-entry-points": [
+  "1 つのカタログを HTTP、CLI、メッセージで公開する"
+ ],
+ "/guide/upgrade-notes": [
+  "アップグレードノート"
+ ],
+ "/guide/workspace-projects": [
+  "ワークスペースのプロジェクトを追加して実行する"
+ ],
+ "/message/": [
+  "chō でメッセージが流れる仕組み"
+ ],
+ "/message/adapters": [
+  "コンパイル済みのサブスクリプションにブローカーを接続する"
+ ],
+ "/message/application": [
+  "コンシューマーを開始し、配信し、閉じる"
+ ],
+ "/message/arguments": [
+  "メッセージの引数を読み取り、バリデーションする"
+ ],
+ "/message/asyncapi": [
+  "メッセージコンシューマー向けの AsyncAPI ドキュメントを公開する"
+ ],
+ "/message/contracts": [
+  "サービス間でメッセージコントラクトを共有する"
+ ],
+ "/message/error-handling": [
+  "失敗した配信を確定するかどうかを決める"
+ ],
+ "/message/graph": [
+  "メッセージのサブスクリプションを調べる"
+ ],
+ "/message/handlers": [
+  "配信を読み取り、処理する"
+ ],
+ "/message/jetstream": [
+  "NATS JetStream で在庫イベントを配信する"
+ ],
+ "/message/kafka": [
+  "Kafka から在庫イベントを消費する"
+ ],
+ "/message/kafka-check": [
+  "Kafka の配信とリトライを検証する"
+ ],
+ "/message/middlewares": [
+  "メッセージ処理を包む"
+ ],
+ "/message/nats": [
+  "NATS 経由でサービスに返信を求める"
+ ],
+ "/message/quick-start": [
+  "在庫メッセージを受信する"
+ ],
+ "/message/replies": [
+  "サブスクリプションから返信を返す"
+ ],
+ "/message/testing": [
+  "ブローカーなしでサブスクリプションをテストする"
+ ],
+ "/message/topics": [
+  "トピックに名前を付ける"
+ ],
+ "/message/transports": [
+  "配信と返信のサポートを比較する"
+ ],
+ "/message/with-web": [
+  "HTTP とメッセージでストアを共有する"
+ ],
+ "/recipes/": [
+  "HTTP レシピ"
+ ],
+ "/recipes/downloads": [
+  "ファイルをダウンロードとして送信する"
+ ],
+ "/recipes/proxy": [
+  "カタログの検索を上流サービスに転送する"
+ ],
+ "/recipes/shutdown": [
+  "リソースを解放する前に HTTP リクエストをドレインする"
+ ],
+ "/recipes/streaming": [
+  "レコードが利用可能になり次第、レスポンスをストリーミングする"
+ ],
+ "/recipes/uploads": [
+  "マルチパートのファイルアップロードを受け付ける"
+ ],
+ "/reference/command": [
+  "コマンド API リファレンス"
+ ],
+ "/reference/compatibility": [
+  "ランタイムの互換性"
+ ],
+ "/reference/debugging": [
+  "ルーティング、注入、配信をトレースする"
+ ],
+ "/reference/error-codes": [
+  "エラーコード"
+ ],
+ "/reference/errors": [
+  "アプリケーションの失敗を診断する"
+ ],
+ "/reference/message": [
+  "メッセージ API リファレンス"
+ ],
+ "/reference/web": [
+  "HTTP API リファレンス"
+ ],
+ "/support": [
+  "サポート"
+ ],
+ "/web/": [
+  "HTTPリクエストのライフサイクル"
+ ],
+ "/web/api-docs": [
+  "ツール向けにHTTP APIを記述する"
+ ],
+ "/web/application": [
+  "HTTPアプリケーションを作成して配信する"
+ ],
+ "/web/arguments": [
+  "リクエストデータをメソッドの引数にバインドする"
+ ],
+ "/web/context": [
+  "リクエストコンテキストを読む"
+ ],
+ "/web/error-handling": [
+  "ルートの失敗をHTTPレスポンスに変換する"
+ ],
+ "/web/example": [
+  "書き込み可能な本のカタログを作る"
+ ],
+ "/web/middlewares": [
+  "ルートの前後でミドルウェアを実行する"
+ ],
+ "/web/mounted-routes": [
+  "`@chojs/dev`でルートを調べる"
+ ],
+ "/web/openapi": [
+  "OpenAPI ドキュメントを公開する"
+ ],
+ "/web/quick-start": [
+  "本を JSON として配信する"
+ ],
+ "/web/responses": [
+  "レスポンスのステータス、ボディ、ヘッダーを設定する"
+ ],
+ "/web/routing": [
+  "メソッドを URL に対応付ける"
+ ],
+ "/web/sse": [
+  "サーバー送信イベントを送る"
+ ],
+ "/web/testing": [
+  "HTTP アプリケーションをメモリ内でテストする"
+ ],
+ "/web/validation": [
+  "入力のバリデーションと変換を行う"
+ ],
+ "/web/websockets": [
+  "WebSocket エンドポイントを追加する"
+ ]
+}

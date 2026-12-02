@@ -1,30 +1,45 @@
 <script setup lang="ts">
-import { withBase } from "vitepress";
+import { computed } from "vue";
+import { useData, withBase } from "vitepress";
+import { type LocaleKey, locales } from "../i18n";
+
+const english = {
+  home: "chō home", license: "MIT License", documentation: "Documentation", guides: "Guides",
+  api: "API reference", compatibility: "Runtime compatibility", project: "Project", about: "About chō",
+  pressKit: "Press kit", blog: "Blog", support: "Support", contact: "Contact", community: "Community",
+};
+
+// The language of the page: "root" for English, or the folder of a language.
+const { localeIndex } = useData();
+const key = computed(() => (localeIndex.value in locales ? localeIndex.value as LocaleKey : undefined));
+const t = computed(() => (key.value ? locales[key.value].footer : english));
+// A translated page, under the folder of the language.
+const to = (path: string) => withBase(key.value ? `/${key.value}${path}` : path);
 </script>
 
 <template>
   <footer class="site-footer">
     <nav class="footer-links" aria-label="Footer">
       <div class="identity">
-        <a :href="withBase('/')" aria-label="chō home"><img :src="withBase('/cho.svg')" alt="" width="38" height="38"> chō</a>
-        <a href="https://github.com/cho-js/cho/blob/main/LICENSE">MIT License</a>
+        <a :href="to('/')" :aria-label="t.home"><img :src="withBase('/cho.svg')" alt="" width="38" height="38"> chō</a>
+        <a href="https://github.com/cho-js/cho/blob/main/LICENSE">{{ t.license }}</a>
       </div>
       <div>
-        <strong>Documentation</strong>
-        <a :href="withBase('/guide/introduction')">Guides</a>
-        <a :href="withBase('/api/')">API reference</a>
-        <a :href="withBase('/reference/compatibility')">Runtime compatibility</a>
+        <strong>{{ t.documentation }}</strong>
+        <a :href="to('/guide/introduction')">{{ t.guides }}</a>
+        <a :href="withBase('/api/')">{{ t.api }}</a>
+        <a :href="to('/reference/compatibility')">{{ t.compatibility }}</a>
       </div>
       <div>
-        <strong>Project</strong>
-        <a :href="withBase('/about')">About chō</a>
-        <a :href="withBase('/press-kit')">Press kit</a>
-        <a :href="withBase('/blog/')">Blog</a>
-        <a :href="withBase('/support')">Support</a>
-        <a :href="withBase('/contact')">Contact</a>
+        <strong>{{ t.project }}</strong>
+        <a :href="to('/about')">{{ t.about }}</a>
+        <a :href="withBase('/press-kit')">{{ t.pressKit }}</a>
+        <a :href="withBase('/blog/')">{{ t.blog }}</a>
+        <a :href="to('/support')">{{ t.support }}</a>
+        <a :href="to('/contact')">{{ t.contact }}</a>
       </div>
       <div>
-        <strong>Community</strong>
+        <strong>{{ t.community }}</strong>
         <a href="https://github.com/cho-js/cho">GitHub</a>
         <a href="https://x.com/cho_framework">X / @cho_framework</a>
         <a href="https://github.com/sponsors/ziv">GitHub Sponsors</a>
