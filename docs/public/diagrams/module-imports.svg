@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 224" role="img" aria-labelledby="title desc">
+  <title id="title">Two explicit imports of one module</title>
+  <desc id="desc">UsersModule and OrdersModule each import DatabaseModule. Registering and exporting the database provider there makes it visible to both features.</desc>
+  <style>
+    svg { --ink: #142139; --muted: #51637a; --brand: #153ca6; --paper: #f8fbff; --surface: #fff; --tint: #eef4fc; --border: #d9e3ef; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink: #ecf3ff; --muted: #aebed4; --brand: #92caff; --paper: #111a2a; --surface: #1c2a40; --tint: #182338; --border: #303e56; }
+    }
+    text { font-family: "IBM Plex Sans", system-ui, sans-serif; fill: var(--ink); }
+    .name { font-size: 17px; font-weight: 600; }
+    .body { font-size: 15px; fill: var(--muted); }
+    .label { font-size: 15px; font-weight: 600; fill: var(--brand); }
+    .sheet { fill: var(--paper); stroke: var(--border); }
+    .node { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+    .focus { fill: var(--tint); stroke: var(--brand); stroke-width: 1.5; }
+    .edge { fill: none; stroke: var(--brand); stroke-width: 1.8; stroke-linejoin: round; }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--brand)"/></marker></defs>
+  <rect class="sheet" x="1" y="1" width="438" height="222" rx="15"/>
+  <g><rect class="node" x="15" y="22" width="185" height="51" rx="9"/>
+    <text class="name" x="107.5" y="53.5" text-anchor="middle">UsersModule</text></g>
+  <g><rect class="node" x="240" y="22" width="185" height="51" rx="9"/>
+    <text class="name" x="332.5" y="53.5" text-anchor="middle">OrdersModule</text></g>
+  <path class="edge" d="M108 73 V102 H164 V141" marker-end="url(#tip)"/>
+  <path class="edge" d="M332 73 V102 H276 V141" marker-end="url(#tip)"/>
+  <text class="label" x="220" y="106" text-anchor="middle">import</text>
+  <g><rect class="focus" x="77" y="143" width="286" height="57" rx="9"/>
+    <text class="name" x="220" y="168.5" text-anchor="middle">DatabaseModule</text>
+    <text class="body" x="220" y="189.5" text-anchor="middle">Exports the database provider</text></g>
+</svg>

@@ -2,6 +2,12 @@
 
 Think of a library that receives shipments, serves its catalog over HTTP and prints shelf labels from a terminal. All three operations need a catalog. Only one needs to know what an HTTP request looks like. In chō, **providers implement the work, controllers translate inputs, and modules decide which dependencies those controllers can use**. An application connects those declarations to a particular way of invoking the work.
 
+![An HTTP @Get method, a CLI @Action and a message @Subscribe method each call Catalog.shelf through a declared dependency. Each independently created application owns its catalog instance.](/diagrams/catalog.svg)
+
+The catalog can answer “which shelf holds this book?” without knowing who asked. An HTTP controller can turn a missing book into a 404, a CLI action can return an exit code and a message subscriber can return a service reply. Reusing that service definition is independent of whether the three applications share a running instance.
+
+Read [modules, dependencies and dispatch](/guide/architecture) for the ownership model. Then follow the lifecycle for [an HTTP request](/web/), [a command invocation](/command/) or [a message delivery](/message/).
+
 ## Follow a book lookup from declaration to response
 
 <<< @/examples/web/app.ts
@@ -23,7 +29,7 @@ To connect this endpoint to a real catalog, move the lookup into an injectable c
 
 Follow [one catalog through all three entry points](/guide/three-entry-points) to see how a missing book becomes an HTTP status, a CLI exit code or a service reply.
 
-Try each entry point before connecting a host. Pass a `Request` to `web.handler`, an array such as `["label", "Odyssey"]` to `command.run`, or a topic and delivery to `messages.handle`. These calls go through chō's dispatch pipeline. For two application models in one process, create one injector and attach the second application with `from`. The [shared inventory guide](/message/with-web) shows a delivery changing the result of an HTTP request.
+Try each entry point before connecting a host. Pass a `Request` to `web.handler`, an array such as `["label", "Odyssey"]` to `command.run`, or a topic and delivery to `messages.handle`. These calls go through chō's dispatch pipeline. For HTTP and messages in one process, create the web application and attach the consumer with `ChoMessage.from(web.injector)`. The [shared inventory guide](/message/with-web) shows a delivery changing the result of an HTTP request.
 
 ## Choose where the input comes from
 

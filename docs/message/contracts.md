@@ -8,6 +8,8 @@ Put the contract and its validators in a file or package both services import. T
 
 <<< @/examples/message/contracts.ts#contract
 
+`nonemptyText.parse` accepts unknown input, rejects a blank value and returns trimmed text. Using it for both `request` and `reply` defines the wire format in both directions. The receiving handler and requesting client run their respective checks.
+
 A Standard Schema can describe different input and output types. For a parse-only validator, chō infers both from the awaited result. For an event, omit `reply` and use `client.publish`. If you only need compile-time types, use `contract<Request, Reply>({ topic })`. Type parameters alone perform no runtime checks.
 
 ## Implement the subscriber

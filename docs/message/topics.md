@@ -16,8 +16,15 @@ chō joins nonempty parts with a dot. A module that imports a feature contribute
 A [message contract](/message/contracts) names the whole application topic before the deployment prefix. For example, a contract for `library.books.received` can be handled under module `library` and controller `books`. A client and server configured with `prefix: "prod"` then address `prod.library.books.received`.
 
 ```ts
+import { printEndpoints } from "@chojs/dev";
+import { ChoMessage } from "@chojs/message";
+
 const app = await ChoMessage.create(Library, { prefix: "prod" });
-console.table(app.routes.map(({ topic, name }) => ({ topic, name })));
+try {
+  printEndpoints(app, { types: ["message"] });
+} finally {
+  await app.close();
+}
 ```
 
 Use the full topic from this table for `app.handle` or your producer. The delivery key can identify a book or shipment. It plays no part in selecting the method.
@@ -30,4 +37,4 @@ When several independent systems need the same events, configure their broker su
 
 ## Compare the published and subscribed names
 
-Log the full topic from `app.routes` and use that exact string with `app.handle`. Then change the application's prefix. A producer must address the new full topic too. For typed clients set the deployment prefix on the client while keeping the shared contract stable.
+Use the full topic printed by `printEndpoints(app)` with `app.handle`. Then change the application's prefix. A producer must address the new full topic too. For typed clients set the deployment prefix on the client while keeping the shared contract stable.

@@ -25,9 +25,9 @@ If initialization or linking fails, creation rejects and chō attempts to releas
 
 ## What the application exposes
 
-Use `app.handler` for serving and request tests. Use `app.routes` to inspect final method/path pairs and their diagnostic names. `app.graph` retains feature, controller and method metadata for tools such as [API documentation generators](/web/api-docs). `app.linked.instance` exposes the selected adapter's native application. `app.injector` can be shared with a [message consumer](/message/with-web).
+Use `app.handler` for serving and request tests. During development, `printEndpoints(app)` from `@chojs/dev` prints the effective paths and identifies their controller methods. `app.graph` retains feature, controller and method metadata for tools such as [API documentation generators](/web/api-docs). `app.linked.instance` exposes the selected adapter's native application. `app.injector` can be shared with a [message consumer](/message/with-web).
 
-After creation, call `app.mount` to register endpoints that depend on the initialized application. These join `app.routes` with their own names and full paths. Register them before a listener, test request or adapter readiness check. [Mount a route](/web/mounted-routes) · [Publish OpenAPI documentation](/web/openapi)
+Declare each HTTP operation on its owning controller. To add the development graph or publish the API description, call `devRoutes(app)` or `openApi(app, options)` during bootstrap, before serving. [Declare and inspect a route](/web/mounted-routes) · [Publish OpenAPI documentation](/web/openapi)
 
 ## Shut down the listener
 
@@ -35,6 +35,6 @@ Await `server.close()` to stop accepting requests and drain active connections. 
 
 ## Choose a readiness boundary
 
-Await creation and register dynamic routes before opening the listener. Report the port returned by [`serve`](/api/web-serve#symbol-serve), which may differ from the requested port if the host allocated it. At shutdown, stop the listener before closing the application that supplies its providers.
+Await creation and register any development or documentation tools before opening the listener. Report the port returned by [`serve`](/api/web-serve#symbol-serve), which may differ from the requested port if the host allocated it. At shutdown, stop the listener before closing the application that supplies its providers.
 
 For [WebSocket routes](/web/websockets), pass the whole application to `serve(app)` so the listener has access to `app.upgrade`. Closing the application closes its sockets before disposing controller dependencies.

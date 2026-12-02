@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 359" role="img" aria-labelledby="title desc">
+  <title id="title">Nest HTTP lifecycle</title>
+  <desc id="desc">Successful request path: middleware, guards, inbound interceptors, pipes and controller, outbound interceptors and response. Unhandled exceptions take the exception-filter path.</desc>
+  <style>
+    svg { --ink: #142139; --muted: #51637a; --brand: #153ca6; --paper: #f8fbff; --surface: #fff; --tint: #eef4fc; --border: #d9e3ef; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink: #ecf3ff; --muted: #aebed4; --brand: #92caff; --paper: #111a2a; --surface: #1c2a40; --tint: #182338; --border: #303e56; }
+    }
+    text { font-family: "IBM Plex Sans", system-ui, sans-serif; fill: var(--ink); }
+    .name { font-size: 17px; font-weight: 600; }
+    .body { font-size: 15px; fill: var(--muted); }
+    .label { font-size: 15px; font-weight: 600; fill: var(--brand); }
+    .sheet { fill: var(--paper); stroke: var(--border); }
+    .node { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+    .focus { fill: var(--tint); stroke: var(--brand); stroke-width: 1.5; }
+    .edge { fill: none; stroke: var(--brand); stroke-width: 1.8; stroke-linejoin: round; }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--brand)"/></marker></defs>
+  <rect class="sheet" x="1" y="1" width="438" height="357" rx="15"/>
+  <text class="label" x="220" y="31" text-anchor="middle">Successful HTTP request</text>
+  <g><rect class="node" x="34" y="49" width="372" height="58" rx="9"/>
+    <text class="name" x="220" y="75" text-anchor="middle">Middleware → guards</text>
+    <text class="body" x="220" y="96" text-anchor="middle">Guards decide whether processing continues</text></g>
+  <path class="edge" d="M220 107 v18" marker-end="url(#tip)"/>
+  <g><rect class="node" x="34" y="127" width="372" height="58" rx="9"/>
+    <text class="name" x="220" y="153" text-anchor="middle">Inbound interceptors</text>
+    <text class="body" x="220" y="174" text-anchor="middle">Wrap the downstream execution</text></g>
+  <path class="edge" d="M220 185 v18" marker-end="url(#tip)"/>
+  <g><rect class="node" x="34" y="205" width="372" height="58" rx="9"/>
+    <text class="name" x="220" y="231" text-anchor="middle">Pipes → controller method</text>
+    <text class="body" x="220" y="252" text-anchor="middle">Transform arguments, then invoke the handler</text></g>
+  <path class="edge" d="M220 263 v18" marker-end="url(#tip)"/>
+  <g><rect class="focus" x="34" y="283" width="372" height="58" rx="9"/>
+    <text class="name" x="220" y="309" text-anchor="middle">Outbound interceptors → response</text>
+    <text class="body" x="220" y="330" text-anchor="middle">Unwind from route to controller to global scope</text></g>
+</svg>

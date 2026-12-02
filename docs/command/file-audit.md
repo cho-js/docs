@@ -8,6 +8,11 @@ In a directory with `@chojs/command` installed, save the following as `app.ts`. 
 
 <<< @/examples/audit/app.ts
 
+1. `READ_CATALOG` names a function that returns an array of IDs asynchronously. The controller declares that token as its constructor dependency.
+2. `factory: () => async () => …` has two functions for a reason. The provider creates the reading function once. Each call to `this.read()` opens the current file and reads fresh contents.
+3. `@Main()` selects `check` when the executable runs. `seen` belongs to this invocation, so two runs of the same application start with independent sets.
+4. The duplicate branch writes a diagnostic and returns `1`. Reaching the end prints the count and returns `0`, which the launcher forwards to the shell.
+
 ## 2. Expose the status to the shell
 
 Copy the **Deno** version of `cli.ts` from the [shelf-label tutorial](/command/quick-start). Both examples export a `createApp` function. Run the following in a POSIX shell:

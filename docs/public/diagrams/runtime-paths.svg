@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 338" role="img" aria-labelledby="title desc">
+  <title id="title">Two HTTP deployment paths</title>
+  <desc id="desc">The Node API path uses a compatibility layer on an alternative host. A Fetch application on a Worker uses the host’s Request and Response APIs. Availability of runtime-specific adapters still depends on the host.</desc>
+  <style>
+    svg { --ink: #142139; --muted: #51637a; --brand: #153ca6; --paper: #f8fbff; --surface: #fff; --tint: #eef4fc; --border: #d9e3ef; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink: #ecf3ff; --muted: #aebed4; --brand: #92caff; --paper: #111a2a; --surface: #1c2a40; --tint: #182338; --border: #303e56; }
+    }
+    text { font-family: "IBM Plex Sans", system-ui, sans-serif; fill: var(--ink); }
+    .name { font-size: 17px; font-weight: 600; }
+    .body { font-size: 15px; fill: var(--muted); }
+    .label { font-size: 15px; font-weight: 600; fill: var(--brand); }
+    .sheet { fill: var(--paper); stroke: var(--border); }
+    .node { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+    .focus { fill: var(--tint); stroke: var(--brand); stroke-width: 1.5; }
+    .edge { fill: none; stroke: var(--brand); stroke-width: 1.8; stroke-linejoin: round; }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--brand)"/></marker></defs>
+  <rect class="sheet" x="1" y="1" width="438" height="336" rx="15"/>
+  <text class="label" x="112" y="30" text-anchor="middle">Node API path</text>
+  <text class="label" x="328" y="30" text-anchor="middle">Fetch path</text>
+  <g><rect class="node" x="12" y="48" width="200" height="56" rx="9"/>
+    <text class="name" x="112" y="73" text-anchor="middle">HTTP application</text>
+    <text class="body" x="112" y="94" text-anchor="middle">Node-based stack</text></g>
+  <g><rect class="node" x="228" y="48" width="200" height="56" rx="9"/>
+    <text class="name" x="328" y="73" text-anchor="middle">chō web application</text>
+    <text class="body" x="328" y="94" text-anchor="middle">Built-in router or Hono</text></g>
+  <path class="edge" d="M112 104 V125" marker-end="url(#tip)"/>
+  <path class="edge" d="M328 104 V125" marker-end="url(#tip)"/>
+  <g><rect class="node" x="12" y="127" width="200" height="56" rx="9"/>
+    <text class="name" x="112" y="161" text-anchor="middle">Node.js APIs</text></g>
+  <g><rect class="focus" x="228" y="127" width="200" height="56" rx="9"/>
+    <text class="name" x="328" y="152" text-anchor="middle">Web APIs</text>
+    <text class="body" x="328" y="173" text-anchor="middle">Request and Response</text></g>
+  <path class="edge" d="M112 183 V204" marker-end="url(#tip)"/>
+  <path class="edge" d="M328 183 V271" marker-end="url(#tip)"/>
+  <g><rect class="node" x="12" y="206" width="200" height="48" rx="9"/>
+    <text class="name" x="112" y="236" text-anchor="middle">Compatibility layer</text></g>
+  <path class="edge" d="M112 254 V271" marker-end="url(#tip)"/>
+  <g><rect class="node" x="12" y="273" width="200" height="47" rx="9"/>
+    <text class="name" x="112" y="302.5" text-anchor="middle">Alternative runtime</text></g>
+  <g><rect class="node" x="228" y="273" width="200" height="47" rx="9"/>
+    <text class="name" x="328" y="302.5" text-anchor="middle">Worker runtime</text></g>
+</svg>

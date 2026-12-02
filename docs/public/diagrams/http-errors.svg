@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" role="img" aria-labelledby="title desc">
+  <title id="title">Selection of a route error handler</title>
+  <desc id="desc">For an exception that escapes a matched route, chō invokes the first configured error handler in the order method, controller, declaring feature, application. An unhandled HttpError can produce its own response. Other unhandled errors reach the adapter.</desc>
+  <style>
+    svg { --ink: #142139; --muted: #51637a; --brand: #153ca6; --paper: #f8fbff; --surface: #fff; --tint: #eef4fc; --border: #d9e3ef; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink: #ecf3ff; --muted: #aebed4; --brand: #92caff; --paper: #111a2a; --surface: #1c2a40; --tint: #182338; --border: #303e56; }
+    }
+    text { font-family: "IBM Plex Sans", system-ui, sans-serif; fill: var(--ink); }
+    .name { font-size: 17px; font-weight: 600; }
+    .body { font-size: 15px; fill: var(--muted); }
+    .label { font-size: 15px; font-weight: 600; fill: var(--brand); }
+    .sheet { fill: var(--paper); stroke: var(--border); }
+    .node { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+    .focus { fill: var(--tint); stroke: var(--brand); stroke-width: 1.5; }
+    .edge { fill: none; stroke: var(--brand); stroke-width: 1.8; stroke-linejoin: round; }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--brand)"/></marker></defs>
+  <rect class="sheet" x="1" y="1" width="438" height="298" rx="15"/>
+  <text class="label" x="220" y="30" text-anchor="middle">When a matched route throws</text>
+  <g><rect class="focus" x="25" y="48" width="390" height="48" rx="9"/>
+    <text class="name" x="220" y="78" text-anchor="middle">Select the nearest configured handler</text></g>
+  <text class="label" x="39" y="125" text-anchor="start">First</text>
+  <text class="name" x="114" y="125" text-anchor="start">Method @Catch</text>
+  <text class="name" x="114" y="158" text-anchor="start">Controller @Catch</text>
+  <text class="name" x="114" y="191" text-anchor="start">Feature module @Catch</text>
+  <text class="label" x="39" y="224" text-anchor="start">Last</text>
+  <text class="name" x="114" y="224" text-anchor="start">Application onError</text>
+  <path class="edge" d="M70 139 V199" marker-end="url(#tip)"/>
+  <text class="body" x="220" y="270" text-anchor="middle">Only the selected policy receives the exception.</text>
+</svg>

@@ -14,6 +14,11 @@ Replace `app.ts` with the following. Both methods share the `Catalog` instance d
 
 <<< @/examples/catalog/app.ts
 
+1. `dependencies: [Catalog]` supplies the store owned by `Library`. A POST and a later GET can therefore find the same generated identifier.
+2. `Body("title", bookTitle)` picks the field. `validate()` calls `bookTitle.parse` and passes the trimmed string to `create`. Invalid input stops before the map changes.
+3. `this.catalog.add(title)` creates the record. `Response.json` sets the actual status and `Location` header. `@Doc` describes that response for OpenAPI.
+4. `Param("id")` reads the identifier on GET. The `??` fallback supplies a 404 only when the lookup finds no record.
+
 ## 3. Create and retrieve a record
 
 Use the `main.ts` and launch command from the [HTTP quick start](/web/quick-start). In another terminal, create a book:

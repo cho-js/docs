@@ -51,28 +51,18 @@ The constructor validates declarations and dependency edges synchronously. `reso
 
 Resolve a token in its declaring module and then from a consuming module. The consumer needs an import whose exports include that token. A diagnostic about an invisible provider usually points to this import/export boundary.
 
-## Inventory the services visible to a feature
+## See which feature owns a provider
 
-Use the root module from the injector example above. The scope exposes the provider tokens visible to each module, including imported exports. The dependency nodes identify the owner responsible for creating each controller.
+Pass the decorated root module from the example above to the development tools:
 
 ```ts
-const inspector = new Injector(Library);
-try {
-  for (const scope of inspector.modules()) {
-    console.log(scope.ctr.name, {
-      imports: scope.imports.map((entry) => entry.ctr.name),
-      visibleProviders: scope.visible.size,
-    });
-  }
-  for (const controller of inspector.controllers()) {
-    console.log(controller.owner.name, controller.deps.map((dep) => dep.token));
-  }
-} finally {
-  await inspector.dispose();
-}
+import { inspect, toMermaid } from "@chojs/dev";
+
+const graph = inspect(Library);
+console.log(toMermaid(graph));
 ```
 
-Inspecting the graph does not require calling the controllers. An extension that actually invokes a method resolves the instance with `inspector.resolve(controller.token, controller.owner)`. The owner matters when several modules contain their own local declarations. [Module scopes](/api/core#symbol-ModuleScope) · [Dependency nodes](/api/core#symbol-DependencyNode)
+`inspect(Library)` reads the provider declarations and dependency edges without running the `BRANCH` factory. `toMermaid(graph)` renders those relationships as diagram source. Follow the dependency from `Stamp` to the branch token inside `Library`. A custom dispatcher that actually invokes a controller can resolve it in its declaring scope using `injector.resolve(controller.token, controller.owner)`. [Inspect a dependency graph](/advanced/inspect-application) · [Module scopes](/api/core#symbol-ModuleScope)
 
 ## Give a custom dispatcher a result contract
 

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 281" role="img" aria-labelledby="title desc">
+  <title id="title">Three entry points to the catalog</title>
+  <desc id="desc">An HTTP route, CLI action and message subscription each invoke the same Catalog.shelf implementation through a controller dependency. Instances belong to the injector of each application.</desc>
+  <style>
+    svg { --ink: #142139; --muted: #51637a; --brand: #153ca6; --paper: #f8fbff; --surface: #fff; --tint: #eef4fc; --border: #d9e3ef; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink: #ecf3ff; --muted: #aebed4; --brand: #92caff; --paper: #111a2a; --surface: #1c2a40; --tint: #182338; --border: #303e56; }
+    }
+    text { font-family: "IBM Plex Sans", system-ui, sans-serif; fill: var(--ink); }
+    .name { font-size: 17px; font-weight: 600; }
+    .body { font-size: 15px; fill: var(--muted); }
+    .label { font-size: 15px; font-weight: 600; fill: var(--brand); }
+    .sheet { fill: var(--paper); stroke: var(--border); }
+    .node { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+    .focus { fill: var(--tint); stroke: var(--brand); stroke-width: 1.5; }
+    .edge { fill: none; stroke: var(--brand); stroke-width: 1.8; stroke-linejoin: round; }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--brand)"/></marker></defs>
+  <rect class="sheet" x="1" y="1" width="438" height="279" rx="15"/>
+  <text class="label" x="220" y="29" text-anchor="middle">Controller entry points</text>
+  <g><rect class="node" x="12" y="47" width="126" height="60" rx="9"/>
+    <text class="name" x="75" y="74" text-anchor="middle">HTTP</text>
+    <text class="body" x="75" y="95" text-anchor="middle">@Get</text></g>
+  <g><rect class="node" x="157" y="47" width="126" height="60" rx="9"/>
+    <text class="name" x="220" y="74" text-anchor="middle">Command</text>
+    <text class="body" x="220" y="95" text-anchor="middle">@Action</text></g>
+  <g><rect class="node" x="302" y="47" width="126" height="60" rx="9"/>
+    <text class="name" x="365" y="74" text-anchor="middle">Message</text>
+    <text class="body" x="365" y="95" text-anchor="middle">@Subscribe</text></g>
+  <path class="edge" d="M75 107 V142 H168 V181" marker-end="url(#tip)"/>
+  <path class="edge" d="M220 107 V181" marker-end="url(#tip)"/>
+  <path class="edge" d="M365 107 V142 H272 V181" marker-end="url(#tip)"/>
+  <g><rect class="focus" x="98" y="183" width="244" height="62" rx="9"/>
+    <text class="name" x="220" y="211" text-anchor="middle">Catalog.shelf(id)</text>
+    <text class="body" x="220" y="232" text-anchor="middle">Injected catalog service</text></g>
+</svg>

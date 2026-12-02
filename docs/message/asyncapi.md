@@ -39,6 +39,11 @@ asyncApi(web, messages, { info: { title: "Library events", version: "1.0" } });
 await serve(web.handler, { port: 3000 });
 ```
 
+1. `@Subscribe("returned")` establishes a channel under `books`. `@Args` declares the payload field and header the generator can describe.
+2. `@Doc` on the controller groups operations by tag. The method-level `operationId` gives this operation a stable identifier independent of the TypeScript method name.
+3. `ChoMessage.from(web.injector)` builds the message graph. `asyncApi(web, messages, …)` reads that graph and mounts the catalog on the HTTP application.
+4. `serve` exposes the mounted pages. Generating this catalog needs the declarations and a web endpoint, so this example can run with the broker offline.
+
 Open `http://localhost:3000/asyncapi` and find **Record a returned copy**. The operation receives on `books.returned`. Its message describes an object with a `copyId` property and a `branch` header. The JSON document is at `/asyncapi/asyncapi.json`. For an application that also consumes live messages, give `ChoMessage.from` its broker linker and start the consumer as in [sharing an injector](/message/with-web).
 
 ## Describe the wire format

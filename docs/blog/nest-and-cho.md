@@ -63,25 +63,9 @@ The most significant problem with this separation is the loss of composability.
 
 ### Execution order should be an application decision
 
-In NestJS, the standard request lifecycle follows a predefined sequence:
+On a successful NestJS HTTP request, guards run before inbound interceptors. The return path unwinds the interceptors in reverse order. An uncaught exception takes the exception-filter path. [NestJS request lifecycle](https://docs.nestjs.com/faq/request-lifecycle)
 
-```text
-Request
-  ↓
-Middleware
-  ↓
-Guards
-  ↓
-Interceptors
-  ↓
-Pipes
-  ↓
-Controller
-  ↓
-Interceptors
-  ↓
-Response
-```
+![Successful Nest HTTP requests pass through middleware, guards, inbound interceptors, pipes, the controller and outbound interceptors before the response.](/diagrams/nest-http.svg)
 
 Developers can control the ordering of multiple guards or interceptors within the same scope, but they cannot freely compose these different types of operations into an arbitrary execution chain.
 
@@ -93,16 +77,9 @@ Similarly, an interceptor cannot perform an operation that must occur before a g
 
 The developer is forced to design around the framework's lifecycle instead of defining a lifecycle that reflects the application's requirements.
 
-A general-purpose middleware mechanism allows the developer to express the execution order directly:
+In a chō application, the developer can assign policies to the feature module, controller and method. Here is one possible arrangement.
 
-```text
-Tracing
-  → Authentication
-    → Authorization
-      → Transaction
-        → Validation
-          → Handler
-```
+![An example chō feature traces the request, its controller authenticates and authorizes it, and its method wraps the validated handler call in a transaction.](/diagrams/middleware-example.svg)
 
 Each operation can execute logic before and after delegating to the next operation.
 
@@ -128,10 +105,7 @@ This is convenient, but convenience comes at an architectural cost.
 
 Consider the following dependency graph:
 
-```text
-UsersModule  ──→ DatabaseModule
-OrdersModule ──→ DatabaseModule
-```
+![UsersModule and OrdersModule each import DatabaseModule to use its exported provider.](/diagrams/module-imports.svg)
 
 The relationship is explicit. Anyone examining these modules can understand their dependencies.
 
@@ -236,31 +210,9 @@ NestJS, however, remains fundamentally a Node.js-oriented framework.
 
 It is possible to run certain NestJS applications on alternative runtimes through Node.js compatibility mechanisms, but compatibility with Node.js is not the same as being designed for runtime independence.
 
-There is a fundamental architectural difference between:
+Consider two HTTP deployments on an alternative runtime. The paths differ in which APIs the host must provide.
 
-```text
-Application
-    ↓
-Framework
-    ↓
-Node.js APIs
-    ↓
-Compatibility Layer
-    ↓
-Alternative Runtime
-```
-
-And:
-
-```text
-Application
-    ↓
-Runtime-independent Framework
-    ↓
-Standard JavaScript and Web APIs
-    ↓
-Runtime of Choice
-```
+![A Node-oriented application on an alternative runtime uses a Node compatibility layer. A chō application using Fetch on a Worker uses the Web APIs provided by its host.](/diagrams/runtime-paths.svg)
 
 Runtime independence should not be an afterthought implemented through emulation or compatibility layers. It should be a design consideration from the very beginning.
 

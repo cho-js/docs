@@ -30,6 +30,19 @@ Controllers can group actions such as inventory and reporting. Give each control
 
 A subclass inherits decorated commands from its base class. An override can keep the command mapping or declare another one. Check global help after moving commands between controllers to verify the public names and grouping.
 
+## Find the module behind a command
+
+In the [file audit example](/command/file-audit), the root module is exported as `AuditModule`. Inspect the decorated commands in a development script beside its `app.ts`:
+
+```ts
+import { printEndpoints } from "@chojs/dev";
+import { AuditModule } from "./app.ts";
+
+printEndpoints(AuditModule, { types: ["command"] });
+```
+
+The table identifies `Audit.check` and its owning module. Pass the module class for CLI inspection. The file reader and action do not run when chō reads their declarations. [Development tools](/advanced/inspect-application)
+
 ## Decide whether to name the operation
 
 For a single-purpose executable, put the work in `@Main` and try an empty argument list. For a multi-command executable, declare named actions and pass the action name as its own argument. Give each action's positional arguments an example in help.

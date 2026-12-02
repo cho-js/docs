@@ -2,6 +2,16 @@
 
 Start with one public operation. Keep its URL, input, successful response and failure behavior fixed while moving the implementation. A domain service that already accepts ordinary values and returns ordinary values is a good first candidate. The controller, dependency declarations and process entry point are where most of the translation happens.
 
+## Inventory the feature before the first port
+
+Work in slices that can be routed independently. For a library, the first slice can be one read endpoint. Moving the entire `BooksModule` at once would also move writes, permissions and every consumer that depends on its providers.
+
+- <label><input type="checkbox"> Pick the first operation, its owner and a routing switch that can send it back to the Nest application.</label>
+- <label><input type="checkbox"> Capture a real success and each public failure. For HTTP record method, path, prefix, version, status, headers and body. For a message record the subject, exact bytes, headers, key, reply envelope and timeout.</label>
+- <label><input type="checkbox"> Follow the handler's constructor dependencies to their declaring modules. Mark resources that must be shared, per-request data, dynamic configuration and initialization hooks.</label>
+- <label><input type="checkbox"> List behavior attached outside the feature. Include global pipes, filters, guards, interceptors, serialization, middleware and host plugins.</label>
+- <label><input type="checkbox"> Choose the runtime and adapter for this slice. Keep the existing store and upstream contracts accessible to both deployments during cutover.</label> [Project setup](/guide/getting-started) · [Adapter choices](/adapters/)
+
 ## Port a lookup without changing the caller
 
 Suppose clients depend on `GET /books/42` returning `{"id":"42","shelf":"B2"}`. A missing book must return a specific JSON body with status 404. Here is the original NestJS feature.
@@ -61,6 +71,13 @@ export class Library {}
 export const createApp = () => ChoWeb.create(Library);
 ```
 
+Read the changed declarations in the order a lookup uses them.
+
+1. `providers: [Catalog]` gives the module a catalog to construct. `dependencies: [Catalog]` supplies the controller's first constructor argument. TypeScript erases the parameter type at runtime.
+2. `route: "books"` and `@Get(":id")` preserve the public path. `@Args(Param("id"))` moves the parameter reader onto the method. With several readers, list them in parameter order.
+3. `shelf(id)` stays in the domain service. Returning an object from `find` yields the successful JSON response. The explicit `Response.json` supplies both the legacy failure body and status.
+4. `createApp` exports a factory so the launcher and a local contract check can each create and close their own instance.
+
 `ChoWeb.create` prepares a Fetch handler. Pass it a `Request` directly, pass it to `serve` in a server process, or export a Worker fetch entry point. If the old bootstrap sets a global prefix, supply `{ prefix: "api" }` at creation. For write endpoints, set a required `201` explicitly with `Response.json(value, { status: 201 })`. Nest's default POST status and chō's ordinary JSON result differ. [HTTP responses](/web/responses) · [Runtime entry points](/guide/runtimes)
 
 ## Move dependency bindings and lifetimes
@@ -78,6 +95,17 @@ Both frameworks organize features into modules with imports, providers and expor
 
 A chō provider caches its result per declaration in an injector. Move Nest request-scoped data, such as the current user, into the invocation's `ctx.state` and pass it to the service method. For a fresh object per operation, inject a factory function and call it at that boundary. Keep pools and shared clients injector-owned. [NestJS custom providers](https://docs.nestjs.com/fundamentals/custom-providers) · [chō binding recipes](/di/recipes/bindings) · [Lifetimes](/di/recipes/lifetimes) · [Configured modules](/di/configured-modules)
 
+### Port configuration and startup hooks
+
+For a Nest `ConfigService` resolved in a database factory, introduce a settings token in the module that owns the connection. Read and validate the environment in its provider. List that token in the connection provider's `deps`. Its asynchronous factory can await the connection before returning it. Consumers now receive a ready connection. For a library configured by several callers, create the configured module once and import that same module constant wherever the instance must be shared. [Environment access](/guide/environment) · [Configured modules](/di/configured-modules)
+
+Move the work of `onModuleInit` or `onApplicationBootstrap` to the boundary it depends on. Resource acquisition belongs in the owning provider's factory. A task that needs the whole initialized application belongs in the launcher after creation. A message consumer becomes ready after its `start()` resolves. Move cleanup into a disposable provider or the launcher that owns the resource. [Nest lifecycle events](https://docs.nestjs.com/fundamentals/lifecycle-events) · [Provider initialization and disposal](/di/lifecycle)
+
+- <label><input type="checkbox"> Give interface and configuration values stable, shared token objects. Verify the order of `deps` and constructor dependencies.</label>
+- <label><input type="checkbox"> Replace implicit or global provider visibility with explicit imports and exports. If two modules depend on each other, extract the shared dependency into a third module with one owner.</label>
+- <label><input type="checkbox"> Move request-scoped fields into context or explicit arguments. Preserve any intentional transient behavior with a factory that creates a fresh value at the call site.</label> [Nest injection scopes](https://docs.nestjs.com/fundamentals/injection-scopes) · [chō lifetimes](/di/recipes/lifetimes)
+- <label><input type="checkbox"> Identify who drains intake and who releases each pool, client or background job on startup failure and on shutdown.</label>
+
 ## Translate the request pipeline by behavior
 
 | NestJS feature in the existing route | Where that behavior goes in chō |
@@ -91,12 +119,99 @@ A chō provider caches its result per declaration in an injector. Move Nest requ
 
 For example, replace a numeric query pipe with a schema on `Query("page", schema)`. Decide what an absent field means, whether `"02"` is valid, and what error body callers receive. chō's default validation response includes the argument source and normalized issues. Use `onInvalid` to preserve an existing response envelope. [Request validation](/web/validation) · [Middleware ordering](/web/middlewares) · [Error handling](/web/error-handling)
 
+### Carry a validation failure through the new pipeline
+
+Suppose an existing pipe accepts positive integer copy counts and rejects invalid input with HTTP 422 and a fixed JSON body. This chō endpoint preserves that behavior and the 201 creation status. Add the controller to the feature's `controllers` list.
+
+```ts
+import { Args, Body, Controller, Middlewares, Post, validate } from "@chojs/web";
+
+const copies = {
+  parse(value: unknown): number {
+    if (typeof value !== "number" || !Number.isSafeInteger(value) || value < 1) {
+      throw new Error("Expected a positive copy count");
+    }
+    return value;
+  },
+};
+
+@Controller({ route: "shipments" })
+class Shipments {
+  @Post("")
+  @Middlewares(validate({
+    onInvalid: () => Response.json({ error: "Invalid copies" }, { status: 422 }),
+  }))
+  @Args(Body("copies", copies))
+  receive(count: number) {
+    return Response.json({ accepted: count }, { status: 201 });
+  }
+}
+```
+
+`@Args` selects the `copies` property of the JSON body. `validate()` applies the parser before calling `receive`. A string such as `"2"` fails the numeric check. The `onInvalid` response keeps the legacy error envelope. For `{"copies":2}`, the method receives the number and sets the success status explicitly. If the old DTO also rejected unknown properties, attach the validator to `Body(schema)` so it sees the whole object. [Reader validation](/web/validation)
+
+- <label><input type="checkbox"> Reproduce the ordering of authentication, authorization and input parsing. Check which response wins when a request is both unauthorized and malformed.</label>
+- <label><input type="checkbox"> Review automatic serialization, redirects, cookies, status codes and headers for each route. Set them explicitly wherever the old clients depend on them.</label>
+- <label><input type="checkbox"> Place middleware needed for unmatched requests and preflight at the router level. A root module that only imports features does not wrap their routes.</label> [Router middleware](/adapters/middlewares)
+
 ## Move the host and transport last
 
 A Nest HTTP application typically boots through `NestFactory` on Node.js. chō offers Web, Command and Message entry points with a common module and DI model. Its four official runtimes are Node.js, Deno, Bun and Cloudflare Workers. Choose a compatible host per entry point. Fastify uses Node.js, while the Fetch-based built-in and Hono routers also serve Workers. At shutdown, drain the listener, then close the chō application and its providers. [HTTP adapters](/adapters/) · [Shutdown](/recipes/shutdown)
 
 For a Nest event handler, port the domain work first and declare the new subscription with `@Subscribe`. For request/reply, define a shared contract and choose a transport that supports replies, such as Core NATS. Preserve the producer's actual subject, encoding, headers, acknowledgment policy and retry expectations. A chō typed contract uses JSON and does not imply compatibility with an existing Nest transport envelope. Kafka targets Node.js, with broker-tested compatibility on Deno and Bun. [Message contracts](/message/contracts) · [NATS](/message/nats) · [Kafka](/message/kafka)
 
+### Translate Nest microservice patterns
+
+| Existing boundary | chō equivalent | Compatibility decision |
+| --- | --- | --- |
+| `@EventPattern` and `ClientProxy.emit` | `@Subscribe` plus a publisher | Choose a literal topic. If the Nest pattern was an object, define how existing producers address it. Retain the event ID, key and payload format |
+| `@MessagePattern` and `ClientProxy.send` | A shared `contract`, `@Subscribe(contract)` and `client.request` on Core NATS | Agree on a single JSON reply and public error codes. If the old handler streamed multiple Observable values, keep the old endpoint until the callers adopt another protocol |
+| Native context or custom serializer | Read `ctx.native` in an adapter-specific boundary, or translate with a custom linker | Capture a real old request and reply. Map headers, payload, correlation and status explicitly |
+| Kafka request/reply or a transport without a bundled chō adapter | Keep a bridge, implement a linker or move the caller and service together | chō's Kafka sender publishes events. A service needing a direct answer can use Core NATS |
+
+Nest pairs event publication and request/response with different client APIs. A chō event handler may return a value even on a transport that discards it. Make the caller's expectation explicit before porting either side. [Nest microservices](https://docs.nestjs.com/microservices/basics) · [chō transport comparison](/message/transports)
+
+- <label><input type="checkbox"> Set the topic and deployment prefix on both ends. For a contract subscription enable `validate()` where the request schema must run.</label>
+- <label><input type="checkbox"> Pick the group or durable name, replay position, concurrency and retry destination. Reusing a group can split work between old and new consumers. A new group can repeat side effects from retained history.</label>
+- <label><input type="checkbox"> Exercise an old producer against the new consumer and, for requests, the old caller against both a successful and failed reply. Include no responder, timeout, duplicate and redelivery cases where the transport supports them.</label>
+- <label><input type="checkbox"> Assign one owner to each side effect during cutover. For a hybrid HTTP and message application, share the injector with `ChoMessage.from(web.injector)` and drain the consumer before closing the web owner.</label> [Shared inventory](/message/with-web)
+
+### Move scheduled work, CLI jobs and generated documentation
+
+For an application that used a Nest standalone context for batch work, put argument parsing and exit status in a chō command controller. Keep its domain service callable from HTTP or messages. Register timers, cron or queue consumers with their actual scheduler and assign shutdown to that resource's owner. For existing Swagger clients, compare OpenAPI paths, operation IDs, request schemas and response schemas before publishing the replacement document. Use AsyncAPI for contracts on the message side. [Command lifecycle](/command/) · [OpenAPI](/web/openapi) · [AsyncAPI](/message/asyncapi)
+
 ## Hand off one route at a time
 
 For the catalog example, compare the status, content type and JSON body for both `/books/42` and a missing ID. Include an unauthorized request and invalid input if the original route handles them. For writes, also compare side effects and headers such as `Location`. Route traffic to the migrated feature once its observable behavior matches, then move the next feature that imports the catalog. [Exercise an HTTP application in memory](/web/testing)
+
+Save the chō lookup above as `library.ts`. This script checks the public result without opening a port. The same two expectations can be applied to responses from the running Nest endpoint.
+
+```ts
+import assert from "node:assert/strict";
+import { createApp } from "./library.ts";
+
+const app = await createApp();
+try {
+  for (const [id, status, body] of [
+    ["42", 200, { id: "42", shelf: "B2" }],
+    ["99", 404, { error: "Unknown book" }],
+  ] as const) {
+    const res = await app.handler(new Request("http://library/books/" + id));
+    assert.equal(res.status, status);
+    assert.match(res.headers.get("content-type") ?? "", /^application\/json\b/);
+    assert.deepEqual(await res.json(), body);
+  }
+} finally {
+  await app.close();
+}
+```
+
+Each row represents a promise made to an existing client. Passing a Fetch request exercises routing and serialization. Checking the status before parsing the body distinguishes a missing book from a successful JSON error payload. Closing in `finally` also releases providers when a check fails.
+
+### Cutover checklist
+
+- <label><input type="checkbox"> Replace Nest testing-module overrides with `overrides` on the owning chō application's `create`. Compare public outputs and writes for the same fixtures.</label>
+- <label><input type="checkbox"> Run the slice through its actual listener or broker. Confirm readiness, graceful shutdown and the behavior of an in-flight request or delivery.</label>
+- <label><input type="checkbox"> Shift the selected route or consumer deliberately. Compare response codes, latency, retry counts and stored results with the baseline captured before the port.</label>
+- <label><input type="checkbox"> Keep the Nest route or worker available for rollback. For a consumer, drain the active worker before restoring the old one and use a compatible checkpoint and payload format.</label>
+- <label><input type="checkbox"> Remove the old registration, global hooks and unused Nest packages only after all callers have moved and the rollback window has closed. Retain decorator metadata settings while any remaining Nest code depends on them.</label>

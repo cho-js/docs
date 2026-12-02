@@ -2,7 +2,23 @@
 
 Use `@chojs/dev` to answer two questions during development: which operations does the application expose, and which modules and providers implement them? Starting from a root module reads the decorator metadata without opening a listener, connecting to a broker or running provider factories.
 
-Add the package to the project you want to inspect: `deno add jsr:@chojs/dev`, `npx jsr add @chojs/dev` (Node.js), or `bunx jsr add @chojs/dev`.
+Add the development tools to the project you want to inspect.
+
+::: code-group
+
+```sh [Deno]
+deno add jsr:@chojs/dev
+```
+
+```sh [Node.js]
+npx jsr add @chojs/dev
+```
+
+```sh [Bun]
+bunx jsr add @chojs/dev
+```
+
+:::
 
 ## Find the handler for an endpoint
 
@@ -53,7 +69,7 @@ console.log(toDot(graph, { kinds: ["module"] }));
 
 ## Open the graph in a browser
 
-Mount the developer routes after creating the web application and adding the routes you want to inspect. This example uses the generated web project's `AppModule` and is intended for local development.
+Create the web application from its decorated root module, then call `devRoutes` in the development launcher. If the snapshot should include an OpenAPI UI, call `openApi` first. This example uses the generated web project's `AppModule` and is intended for local development.
 
 ```ts
 import { devRoutes } from "@chojs/dev";
@@ -66,6 +82,6 @@ devRoutes(app, { title: "Library application" });
 await serve(app, { port: 3000 });
 ```
 
-Open `http://localhost:3000/__cho` for the interactive diagram or `/__cho/graph.json` for the snapshot. Both routes sit outside the application's global prefix. The snapshot captures routes registered before `devRoutes`. To restrict access, supply authentication middleware in `DevRoutesOptions.middlewares` for both endpoints. Application-wide middleware does not run on these mounted routes. Set `route` to change their common base. The accepted web application interface is `ChoDevWebApplication`.
+Open `http://localhost:3000/__cho` for the interactive diagram or `/__cho/graph.json` for the snapshot. Both routes sit outside the application's global prefix. The snapshot captures routes registered before `devRoutes`. To restrict access, supply authentication middleware in `DevRoutesOptions.middlewares` for both endpoints. Feature and controller middleware cover their declared endpoints. Router middleware can still wrap the developer routes. Set `route` to change their common base. The accepted web application interface is `ChoDevWebApplication`.
 
 For a standalone report, save the HTML string returned by `graphPage(AppModule, { title: "Library" })`. The page embeds the model and loads the viewer libraries from a CDN. To host them yourself, set `assets` in `GraphPageOptions` or `DevRoutesOptions` to a directory containing `cytoscape.min.js`, `elk.bundled.js` and `cytoscape-elk.js`. The exported `PAGE_VERSIONS` lists the versions used by the viewer.

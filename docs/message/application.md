@@ -16,7 +16,6 @@ import { createApp } from "./app.ts"; // inventory quick start
 
 const app = await createApp();
 try {
-  console.table(app.routes.map(({ name, topic }) => ({ name, topic })));
   await app.handle("books.received", { value: '{"isbn":"9780140268867"}' });
 } finally {
   await app.close();
@@ -29,9 +28,9 @@ try {
 
 Create the application and await `start()` before reporting that the consumer is ready. Repeated starts share the first start promise, including its failure. Close a failed instance before creating one for another connection attempt.
 
-`close()` waits for a pending start, stops the linked consumer if started, drains tracked deliveries and disposes the injector if the application owns it. Repeated closes share the shutdown promise. New manual deliveries are refused once closing begins.
+`close()` waits for a pending start and calls the linker’s `stop()` even if the consumer never started. A Kafka producer, for example, may already have opened a connection on its first publish. Once the linker stops, the application refuses new deliveries, waits for tracked work to settle and disposes the injector if it owns it. Repeated closes share the shutdown promise.
 
-Use `app.linked.instance` for the adapter's client, `app.graph` for the feature tree, and `app.routes` for complete topics and handler names. If another application already owns the providers, use [`ChoMessage.from`](/message/with-web).
+Use `app.linked.instance` for the adapter's client and `printEndpoints(app, { types: ["message"] })` from `@chojs/dev` to list the active topic names and their handlers. If another application already owns the providers, use [`ChoMessage.from`](/message/with-web).
 
 ## Start only when the transport is ready
 

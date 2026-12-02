@@ -4,7 +4,17 @@ outline: 2
 
 # @chojs/message/graph
 
-Walk the feature tree to find controller methods, argument readers and contracts. Use app.routes to look up the final topic for manual delivery. [Inspect compiled subscriptions](/message/application) · [Browse all packages](/api/)
+Walk the feature tree to find controller methods, argument readers and contracts. Use `printEndpoints(app, { types: ["message"] })` from `@chojs/dev` to look up a final topic. [Inspect message subscriptions](/message/graph) · [Browse all packages](/api/)
+
+## Graph nodes
+
+| Export | How to read it |
+| --- | --- |
+| `AppRef` | Global prefix in `topic`, fallback `errorHandler` and the list of `features` |
+| `NodeRef` | Relative topic, local middleware, local error handler and local `doc` metadata shared by the three node types below |
+| `FeatureRef` | The declaring module’s subscribed controllers |
+| `ControllerRef` | Its resolved `instance` and subscribed `methods` |
+| `MethodRef` | Method name, bound handler, argument readers, validation coverage and optional contract |
 
 ## Also exported here
 

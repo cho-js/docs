@@ -186,15 +186,19 @@ Deno.exit(await app.run(Deno.args));
 ```ts
 const app = ChoCommand.create(AppModule, { name: "fs", version: "1.0.0" });
 ```
-Deno
-```ts
+
+::: code-group
+
+```ts [Deno]
 Deno.exit(await app.run(Deno.args));
 ```
 
-Node.js and Bun
-```ts
+```ts [Node.js and Bun]
 process.exit(await app.run(process.argv.slice(2)));
 ```
+
+:::
+
 ```ts
 const app = ChoCommand.create(AppModule);
 const code = await app.run(Deno.args);

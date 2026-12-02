@@ -43,10 +43,12 @@ async function dispatch(route: Route, record: BrokerRecord) {
 }
 ```
 
+In `dispatch`, `route.handle(record.delivery, record)` passes portable data to the route and the broker record as `ctx.native`. The optional reply is already encoded. Awaiting `sendReply` inside the `try` includes a send failure in this adapter's retry policy. The early `return` after `retry` keeps that attempt from also being acknowledged. The final `ack` runs only after processing succeeds.
+
 For a request with a reply address, bind `sendReply` to that address, send `reply.value`, copy `reply.headers` when supported and carry over the broker's correlation ID. Event-only adapters can ignore the result. This example treats failure to send the reply as retryable, so delivery can run again. The [Core NATS adapter](/message/nats) has its own policy, including an empty response when a request handler returns nothing.
 
 An acknowledgment failure happens after the handler may have written data. Account for redelivery when designing that write. Specify ordering, concurrency, retry limits and what happens when retries are exhausted. The [Kafka adapter](/message/kafka) documents these decisions for a concrete broker.
 
-## Specify what success promises
+## Choose the public entry point
 
-Before implementing the linker's start and stop operations, decide when the broker acknowledges a successful handler. Describe what happens if acknowledgment fails after the handler has completed. The same delivery may reach the handler again, even when its first side effect succeeded.
+Import `Linker` and `Sender` from `@chojs/message/linker` to write the adapter. Tooling that describes the subscriptions can import graph types from `@chojs/message/graph`, while an application using your adapter declares its controllers through `@chojs/message`. [Linker exports](/api/message-linker) · [Inspect a subscription graph](/message/graph) · [Compare existing adapters](/message/transports)

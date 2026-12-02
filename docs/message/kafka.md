@@ -10,11 +10,24 @@ To save CI time, the dedicated Kafka integration job uses Node.js. To run the sa
 
 Start with `app.ts` from the [inventory tutorial](/message/quick-start) and provision the topics `books.received` and `books.received.failed`. Install the adapter and run the same `worker.ts` with the commands for your runtime.
 
-| Runtime | Install | Start |
-| --- | --- | --- |
-| Node.js | `npx jsr add @chojs/vendor-kafka` | `npx tsx worker.ts` |
-| Deno | `deno add jsr:@chojs/vendor-kafka` | `deno run --allow-read --allow-net --allow-env worker.ts` |
-| Bun | `bunx jsr add @chojs/vendor-kafka` | `bun run worker.ts` |
+::: code-group
+
+```sh [Deno]
+deno add jsr:@chojs/vendor-kafka
+deno run --allow-read --allow-net --allow-env worker.ts
+```
+
+```sh [Node.js]
+npx jsr add @chojs/vendor-kafka
+npx tsx worker.ts
+```
+
+```sh [Bun]
+bunx jsr add @chojs/vendor-kafka
+bun run worker.ts
+```
+
+:::
 
 On Deno the client reads a file during import, before it opens its network connection. Include read access as well as network and environment access.
 
@@ -43,6 +56,11 @@ try {
 process.once("SIGINT", () => void app.close());
 process.once("SIGTERM", () => void app.close());
 ```
+
+1. `brokers` lists bootstrap addresses. `groupId: "inventory"` tells Kafka which offsets and partition assignments these workers share.
+2. `from: "earliest"` selects the first retained offset when the group has no saved position. A restart normally resumes at its committed position.
+3. `retries: 2` and `retryDelay: 500` keep a failed record in its partition for up to two further attempts. `deadLetter` names the topic that receives an exhausted record.
+4. `await app.start()` joins the group. The catch block releases resources if startup fails, and the signal handlers close the worker during normal process shutdown.
 
 Publish `{"isbn":"9780140268867"}` to `books.received` using your Kafka producer. The consumer prints the ISBN. To exercise the failure policy, publish `{"isbn":17}`. With this configuration the adapter attempts it three times in total, then publishes to `books.received.failed` before committing the original offset.
 

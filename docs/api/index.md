@@ -44,5 +44,5 @@ Choose a guide to build a feature, or open the import path from your source file
 | [`@chojs/web/linker`](/api/web-linker) | [Connect an HTTP router](/adapters/custom) | 3 |
 | [`@chojs/web/graph`](/api/web-graph) | [Inspect compiled HTTP operations](/web/api-docs) | 21 |
 | [`@chojs/message/linker`](/api/message-linker) | [Connect a broker](/message/adapters) | 12 |
-| [`@chojs/message/graph`](/api/message-graph) | [Inspect compiled subscriptions](/message/application) | 20 |
+| [`@chojs/message/graph`](/api/message-graph) | [Inspect compiled subscriptions](/message/graph) | 20 |
 

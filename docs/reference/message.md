@@ -42,6 +42,8 @@ Both factories accept `prefix`, `linker` and `onError`. Only `create` accepts `o
 | `localSender(app)` | Send through the local route pipeline for an in-process client test |
 | `ReplyError`, `isReplyError(error, code?)` | Report or match a public service failure. [Contracts and client errors](/message/contracts) |
 
+See the [message package map](/message/#find-the-right-package-or-submodule) for the three public entry points and the [transport comparison](/message/transports) for support by broker.
+
 ## Linkers and senders
 
 A `Linker<T>` has `link(routes): Linked<T>`. A `Linked<T>` exposes `instance`, `start()` and `stop()`. A `Route` has `topic`, `name` and `handle(delivery, native?)`. Its `handle` method returns the same `Promise<Reply | undefined>` as manual delivery. The adapter decides how to forward a reply and when to acknowledge a record. See [reply formats](/message/replies) and [framework error codes](/reference/errors). For concrete retry and offset behavior, see [Kafka](/message/kafka).

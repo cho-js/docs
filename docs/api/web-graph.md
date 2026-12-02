@@ -4,7 +4,7 @@ outline: 2
 
 # @chojs/web/graph
 
-Start at app.graph and visit features, controllers and methods to discover operation metadata. For a flat list of final paths and methods read app.routes. [Inspect compiled HTTP operations](/web/api-docs) · [Browse all packages](/api/)
+The graph exposes the compiled feature, controller and method nodes used by extensions. For a route inventory, use `printEndpoints(app)` from `@chojs/dev`. [Inspect a route](/web/mounted-routes) [Inspect compiled HTTP operations](/web/api-docs) · [Browse all packages](/api/)
 
 ## Also exported here
 

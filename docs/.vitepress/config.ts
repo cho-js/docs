@@ -94,15 +94,14 @@ gtag('js', new Date());`,
     search: { provider: "local" },
     nav: [
       { text: "Guide", link: "/guide/introduction", activeMatch: "^/(guide|di)/" },
-      { text: "Web", link: "/web/quick-start", activeMatch: "^/(web|adapters|recipes)/" },
-      { text: "Command", link: "/command/quick-start", activeMatch: "^/command/" },
-      { text: "Message", link: "/message/quick-start", activeMatch: "^/message/" },
+      { text: "Web", link: "/web/", activeMatch: "^/(web|adapters|recipes)/" },
+      { text: "Command", link: "/command/", activeMatch: "^/command/" },
+      { text: "Message", link: "/message/", activeMatch: "^/message/" },
       { text: "API", link: "/api/", activeMatch: "^/(api|reference|advanced)/" },
       { text: "Blog", link: "/blog/", activeMatch: "^/blog/" },
       {
         text: "v3",
         items: [
-          { text: "Documentation status", link: "/reference/status" },
           { text: "Packages on JSR", link: "https://jsr.io/@chojs" },
           { text: "Releases", link: "https://github.com/cho-js/cho/releases" },
           { text: "Contributing", link: "https://github.com/cho-js/cho/blob/main/CONTRIBUTING.md" },

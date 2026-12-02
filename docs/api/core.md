@@ -369,14 +369,15 @@ export type Ctr<T = Any> = new (...args: Any[]) => T;
 ### Usage {#Ctr-usage}
 
 ```ts
-return command_graph(new Injector(app)).actions.map(([node, method]) => [
-    (node.token as Ctr).name,
-    method.name,
-    command_record(method.meta)[ALIAS],
-  ]);
+import { printEndpoints } from "@chojs/dev";
+import type { Ctr } from "@chojs/core";
+
+function printCommands(root: Ctr) {
+  printEndpoints(root, { types: ["command"] });
+}
 ```
 
-[Usage in command/graph_test.ts](https://github.com/cho-js/cho/blob/30ad35bc87200c47e829d909c582887fc2c055aa/command/graph_test.ts#L17)
+The root module class satisfies `Ctr`. Passing the class to the inspector reads the command declarations. [Inspect a CLI](/command/commands#find-the-module-behind-a-command)
 
 ## Dependency {#symbol-Dependency}
 

@@ -72,7 +72,7 @@ Use `isChoError(error)` to read the code when several failures share one reporti
 | A validated argument arrives as raw text | Ensure `validate()` covers the route. Inspect `method.validated` or enable `cho:web` |
 | Middleware returned no response | Return a `Response` or call `next()` exactly once |
 | A `@Catch` logs an error but the client receives `500` | Return an explicit `Response` to handle the error. Logging alone leaves it unhandled |
-| A `404` has the adapter's default body | The route was never selected. Compare the requested verb and full path with `app.routes` |
+| A `404` has the adapter's default body | The route was never selected. Compare the requested verb and full path with the table from `printEndpoints(app, { types: ["http"] })` in `@chojs/dev` |
 | An event stream ends with status `200` after a producer error | Headers were already sent. Handle expected failures before returning the iterator and trace producer failures separately |
 
 [Routing](/web/routing) · [Validation](/web/validation) · [Route errors](/web/error-handling)
@@ -83,7 +83,7 @@ Use `isChoError(error)` to read the code when several failures share one reporti
 | --- | --- |
 | Empty or duplicate topic | Inspect the assembled topic and declaring module. Register each subscription once |
 | `start` reports no linker | For manual delivery call `handle` directly. For a broker attach a linker during creation |
-| `no handler for the topic` | Compare the full literal topic with `app.routes`, including the deployment prefix |
+| `no handler for the topic` | Use `printEndpoints(app, { types: ["message"] })` from `@chojs/dev` to compare the full topic, including its deployment prefix |
 | The consumer acknowledges a record you expected to retry | Look for a normally returning handler, a middleware that skips `next()`, or `@Catch` returning `true` or a fallback reply |
 | `CHO_MESSAGE_INVALID_REPLY` | Check the payload's encoding. If you returned a `ChoMessageReply`, check for nested replies, empty header names or non-string header values. [Reply formats](/message/replies) |
 | Retries stop intake | Check retry exhaustion, dead-letter setup, producer errors and `onFatal`. The failed offset can remain uncommitted |

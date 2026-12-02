@@ -37,7 +37,7 @@ This reads `GET /42?edition=second` as the pair `"42"` and `"second"`. [Handler 
 
 ## Order and inheritance
 
-Use a single `@Middlewares(first, second)` when execution order matters. Put routing and input declarations together on public instance methods. A derived controller can reuse a decorated base method. An override can keep the inherited route or supply a new route decorator. Check the final method and path in `app.routes` after refactoring a base class.
+Use a single `@Middlewares(first, second)` when execution order matters. Put routing and input declarations together on public instance methods. A derived controller can reuse a decorated base method. An override can keep the inherited route or supply a new route decorator. After refactoring a base class, use `printEndpoints(app)` from `@chojs/dev` to see the effective method, path and controller. [Inspect the declarations](/advanced/inspect-application)
 
 ## Move a controller between runtimes
 

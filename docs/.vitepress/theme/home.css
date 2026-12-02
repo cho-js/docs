@@ -742,93 +742,13 @@
   font-weight: 600;
 }
 
-/* Architecture diagram */
-.cho-stack {
-  display: grid;
-  gap: 8px;
-  padding: 24px;
-  border: 1px solid var(--cho-line);
-  border-radius: 16px;
-  background:
-    radial-gradient(ellipse at 50% 0%, var(--cho-glow), transparent 75%),
-    var(--cho-card);
-}
-
-.cho-layer {
-  padding: 16px 18px;
-  border: 1px solid var(--cho-line);
-  border-radius: 9px;
-  background: var(--cho-surface);
-}
-
-.cho-layer small {
+.cho-home-diagram img {
   display: block;
-  margin-bottom: 4px;
-  color: var(--cho-muted);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
 }
-
-.cho-layer strong {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.cho-layer.yours {
-  border-color: var(--cho-a);
-  box-shadow: inset 3px 0 0 var(--cho-a);
-}
-
-.cho-layer.yours small {
-  color: var(--vp-c-brand-1);
-}
-
-.cho-layer.yours em {
-  display: block;
-  margin-top: 6px;
-  color: var(--cho-muted);
-  font-family: var(--vp-font-family-mono);
-  font-size: 11px;
-  font-style: normal;
-}
-
-.cho-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.cho-chips span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 8px;
-  border: 1px solid var(--cho-line);
-  border-radius: 6px;
-  background: var(--cho-card);
-  font-size: 11px;
-}
-
-.cho-chips .cho-logo {
-  width: 20px;
-  height: 20px;
-  border-radius: 4px;
-}
-
-.cho-chips .cho-logo img {
-  width: 14px;
-  height: 14px;
-}
-
-.cho-join {
-  justify-self: center;
-  width: 1px;
-  height: 16px;
-  background: var(--cho-a);
-}
+.cho-term + .cho-home-diagram { margin-top: 14px; }
 
 /* Startup diagnostics */
 .cho-term {
@@ -881,45 +801,6 @@
 .cho-term .gap {
   display: inline-block;
   margin-top: 14px;
-}
-
-.cho-flow {
-  display: grid;
-  gap: 10px;
-  margin-top: 14px;
-  padding: 16px;
-  border: 1px solid var(--cho-line);
-  border-radius: 10px;
-  background: var(--cho-surface);
-}
-
-.cho-flow div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  font-size: 10px;
-}
-
-.cho-flow b {
-  flex: 0 0 44px;
-  color: var(--cho-muted);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.cho-flow span {
-  padding: 3px 6px;
-  border-radius: 4px;
-  background: var(--cho-card);
-  font-family: var(--vp-font-family-mono);
-}
-
-.cho-flow i {
-  color: var(--cho-a);
-  font-style: normal;
 }
 
 /* Feature grid */
@@ -1069,9 +950,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .cho-stack {
-    padding: 32px;
-  }
 }
 
 @media (min-width: 960px) {
@@ -1196,9 +1074,6 @@
     column-gap: 18px;
   }
 
-  .cho-stack {
-    padding: 16px;
-  }
 }
 
 /* Gentle enhancement; the hero is visible immediately, including during SSR. */

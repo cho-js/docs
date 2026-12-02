@@ -4,9 +4,14 @@ The command `library label "The Odyssey" --shelf classics` will print a label. I
 
 ## 1. Declare the command
 
-Save as `app.ts`. The action name selects the method, `args._` contains the positional title, and `args.shelf` contains the named option. chō also uses the flag declaration to generate help.
+Save as `app.ts`.
 
 <<< @/examples/command/app.ts
+
+1. `@Help` describes the tool and its action. `@Action("label", …)` makes the first argument `label` select this method.
+2. `string: ["shelf"]` keeps the shelf value as text. `alias` lets the caller write `-s`. `default` supplies `general` when the option is absent, and `describe` explains it in help.
+3. `const [title] = args._` reads the first positional argument. If it is missing, the action writes to stderr and returns status `2`. On success it prints the label and falls through, which yields status `0`.
+4. `@Module` registers the controller. `ChoCommand.create` gives the parser a program name and version to display.
 
 ## 2. Connect the process
 
@@ -39,6 +44,8 @@ try {
 ```
 
 :::
+
+`Deno.args` and `process.argv.slice(2)` supply the same logical input. `run` returns an exit code, and `finally` releases initialized providers. The Deno launcher exits after cleanup. The Node.js and Bun launcher sets the eventual process exit status.
 
 ## 3. Try success, help and failure
 

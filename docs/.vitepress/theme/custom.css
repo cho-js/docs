@@ -18,3 +18,16 @@
   --vp-button-brand-hover-bg: #2053ab;
   --vp-button-brand-active-bg: #194493;
 }
+
+/* Embedded SVGs receive their host element's color scheme, including when
+   the reader overrides the OS preference with the VitePress theme switch. */
+img[src*="/diagrams/"] { color-scheme: light; }
+.dark img[src*="/diagrams/"] { color-scheme: dark; }
+
+.vp-doc img[src*="/diagrams/"] {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+  margin: 1.5rem auto;
+}

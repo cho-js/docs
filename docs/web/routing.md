@@ -11,9 +11,9 @@ A route identifies a public instance method by HTTP verb and path. Use [`@Get`](
 | Controller's `route` | `"books"` | `/api/v1/books` |
 | Method route | `":id"` | `/api/v1/books/:id` |
 
-Only the module that declares the controller contributes a path. Importing `BooksModule` from `AdminModule` does not give its routes an `admin` prefix. Use the application prefix to mount every feature together.
+Only the module that declares the controller contributes a path. Importing `BooksModule` from `AdminModule` does not give its routes an `admin` prefix. Use the application prefix for a path segment shared by all features.
 
-Programmatic routes registered after creation supply their entire path, independent of these four levels. [Mount a route](/web/mounted-routes)
+Follow a route from its controller declaration to its entry in the developer tools. [Declare and inspect a route](/web/mounted-routes)
 
 ## Matching order
 
@@ -40,12 +40,14 @@ Declare fixed paths before parameterized siblings. The built-in router and Hono 
 - On a `404`, inspect the registered method and complete path before debugging the handler. The adapter handles unmatched requests.
 
 ```ts
-console.table(app.routes.map(({ method, path, name }) => ({ method, path, name })));
+import { printEndpoints } from "@chojs/dev";
+
+printEndpoints(app, { types: ["http"] });
 ```
 
 ## Find a route that never runs
 
-Print `app.routes.map(({ method, path }) => [method, path])` immediately after creation. If the expected method and path are present, send the same request through `app.handler` and inspect the response. With an overlapping literal and parameter route, try the literal first. The selected linker determines matching precedence.
+Read the full path and controller method on the same row of the printed table. If the expected method and path are present, send the same request through `app.handler` and inspect the response. With an overlapping literal and parameter route, try the literal first. The selected linker determines matching precedence.
 
 ## Percent-encoded path parameters
 

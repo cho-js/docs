@@ -2,7 +2,25 @@
 
 Use `@chojs/prompt` when a command needs a decision from the person running it. Terminal input works on Deno, Node.js and Bun. A Worker can import the package, but has no interactive terminal. For commands that also run in automation, accept flags and use `isInteractive()` before asking for missing input.
 
-Add the package to the command project: `deno add jsr:@chojs/prompt`, `npx jsr add @chojs/prompt` (Node.js), or `bunx jsr add @chojs/prompt`. The same package includes the scripted terminal used below.
+Add the prompt package to the command project.
+
+::: code-group
+
+```sh [Deno]
+deno add jsr:@chojs/prompt
+```
+
+```sh [Node.js]
+npx jsr add @chojs/prompt
+```
+
+```sh [Bun]
+bunx jsr add @chojs/prompt
+```
+
+:::
+
+The same package includes the scripted terminal used below.
 
 ## Collect and validate answers
 

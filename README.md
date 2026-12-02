@@ -10,12 +10,11 @@ npm run build    # static site in docs/.vitepress/dist
 npm run preview  # serve the built site
 ```
 
-The pages are the Markdown files of `docs/`; the navigation is in
-`docs/.vitepress/config.ts`.
-
-The [documentation status page](docs/reference/status.md) records the chō
-framework revision covered by the guides. Follow the [update procedure](AGENTS.md)
-whenever you change the documentation.
+The guides start with [the application model](docs/guide/introduction.md).
+Each application section has its own overview for [HTTP](docs/web/index.md),
+[commands](docs/command/index.md) and [messaging](docs/message/index.md).
+Edit the section navigation in `docs/.vitepress/sidebar.ts` and the top-level
+menu in `docs/.vitepress/config.ts`.
 
 ## Deployment
 

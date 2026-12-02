@@ -18,7 +18,25 @@ The generator puts the library in `libs/shared` and the CLI application in `apps
 "@library/shared": "*"
 ```
 
-Run the workspace installer again at the root (`deno install`, `npm install` or `bun install`). A command handler in the labels project can now use the generated function:
+Run the workspace installer again at the root.
+
+::: code-group
+
+```sh [Deno]
+deno install
+```
+
+```sh [Node.js]
+npm install
+```
+
+```sh [Bun]
+bun install
+```
+
+:::
+
+A command handler in the labels project can now use the generated function:
 
 ```ts
 import { greet } from "@library/shared";

@@ -4,15 +4,21 @@ Deliver a shipment notice to a handler, inspect its JSON payload and close the a
 
 ## 1. Subscribe to a topic
 
-Save the following as `app.ts`. The controller and method names in the decorators combine into the literal topic `books.received`. The handler checks the incoming data before using it.
+Save the following as `app.ts`. The topic segments in the decorators combine into the literal topic `books.received`. The handler checks the incoming data before using it.
 
 <<< @/examples/message/app.ts
+
+1. `@Controller({ topic: "books" })` and `@Subscribe("received")` join to form `books.received`. The method can be renamed without changing that public address.
+2. `ctx.json<unknown>()` decodes the body. The type check narrows it to an object with a string ISBN before the handler logs it. A thrown exception makes this delivery fail.
+3. `@Module({ controllers: [Inventory] })` makes the subscription discoverable. Calling the exported factory builds its route table.
 
 ## 2. Deliver a message
 
 Save the entry point as `main.ts`. The key identifies the delivery in this example. The topic selects the handler.
 
 <<< @/examples/message/main.ts
+
+`key` identifies the copy and `value` carries the shipment as JSON text. `await app.handle(...)` waits for the handler to finish. The `finally` block releases the application even when delivery rejects.
 
 ::: code-group
 

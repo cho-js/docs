@@ -8,14 +8,21 @@ chō CLI 3.8.0 includes `cho new`, `cho add`, `cho serve` and [`cho generate`](/
 
 Install the `cho` executable with the runtime you use for development. Choose one command.
 
-```sh
-# Deno
+::: code-group
+
+```sh [Deno]
 deno install --global --allow-env --allow-read --allow-write --allow-run --name cho jsr:@chojs/cli
-# Node.js
+```
+
+```sh [Node.js]
 npm install --global @chojs/cli
-# Bun
+```
+
+```sh [Bun]
 bun add --global @chojs/cli
 ```
+
+:::
 
 From the parent directory of your new workspace, run `cho new library`. Select **web**, choose your runtime, and accept the project and folder defaults. The generator writes the application under `library/apps/api`. Enter the workspace and run the application by name:
 
@@ -24,7 +31,23 @@ cd library
 cho serve api
 ```
 
-Deno, Node.js and Bun share the same `package.json` workspace and JSR registry configuration. The runtime in `cho.json` selects the installer and default launcher. Use `cho serve api --runtime bun` to switch for one run. To launch the generated web entry directly from `apps/api`, use `deno run --allow-net --allow-env main.ts`, `npx tsx main.ts` or `bun main.ts`.
+Deno, Node.js and Bun share the same `package.json` workspace and JSR registry configuration. The runtime in `cho.json` selects the installer and default launcher. Use `cho serve api --runtime bun` to switch for one run. To launch the generated web entry directly, run the command from `apps/api`.
+
+::: code-group
+
+```sh [Deno]
+deno run --allow-net --allow-env main.ts
+```
+
+```sh [Node.js]
+npx tsx main.ts
+```
+
+```sh [Bun]
+bun main.ts
+```
+
+:::
 
 Open `http://localhost:3000/` to reach the generated controller. Edit the handler in `app.ts` to change the JSON response. The separate `main.ts` creates the application and starts its listener. For a CLI starter, select **cli** instead. Its default project directory is `apps/cli` and its first command is `hello`.
 

@@ -6,6 +6,14 @@ outline: 2
 
 Implement delivery and shutdown first. Expose a sender when clients also need to publish or request replies through the connection. [Connect a broker](/message/adapters) · [Browse all packages](/api/)
 
+| Direction | What to implement | What crosses the boundary |
+| --- | --- | --- |
+| Incoming | `Linker.link(routes)` returns a `Linked` with `instance`, `start` and `stop` | One compiled `Route` per topic. The adapter calls `route.handle(delivery, native)` and awaits an optional `Reply` |
+| Outgoing | Supply a `Sender` to `ChoMessageClient` | `publish` sends a delivery. A sender with request/reply also implements `request`, honoring `RequestOptions.timeout` |
+| Remote failure | Read service-error metadata and construct `ReplyError` | A requester can match the public code using `isReplyError`. Transport failures with no answer use `request_error` below |
+
+The application invokes `link` during creation. Open the broker connection in `start`. When stopping a live consumer, stop intake, finish active deliveries and release the connection. [Lifecycle and dispatch example](/message/adapters) · [Broker-specific behavior](/message/transports)
+
 ## request_error {#symbol-request_error}
 
 Make the error of a request that got no answer. It is for the senders of
@@ -18,14 +26,15 @@ export function request_error(code: "CHO_MESSAGE_NO_RESPONDERS" | "CHO_MESSAGE_R
 ### Usage {#request_error-usage}
 
 ```ts
-await assert.rejects(
-        new ChoMessageClient(recording(request_error(code, "ping")).sender)
-          .request(Ping),
-        { code },
-      );
+import { request_error } from "@chojs/message/linker";
+
+function noAnswer(topic: string, timedOut: boolean, cause: unknown) {
+  const code = timedOut ? "CHO_MESSAGE_REQUEST_TIMEOUT" : "CHO_MESSAGE_NO_RESPONDERS";
+  return request_error(code, topic, { cause });
+}
 ```
 
-[Usage in message/client_test.ts](https://github.com/cho-js/cho/blob/30ad35bc87200c47e829d909c582887fc2c055aa/message/client_test.ts#L306)
+In the sender’s request implementation, throw the returned error when the broker reports a timeout or explicitly reports zero responders. The code distinguishes a slow or silent service from a subject with no listeners. The cause retains the original transport diagnostic.
 
 ## Also exported here
 

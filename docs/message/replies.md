@@ -2,13 +2,29 @@
 
 A caller can ask which shelf holds a book and read the answer from the same delivery. Return a value from the subscription, then await `app.handle(topic, delivery)` to receive its bytes. An event consumer that only updates inventory can keep returning nothing.
 
-Message replies are available in 3.5.0. To try it from the chō checkout, follow the [development setup](/guide/getting-started#run-examples-against-the-development-version).
-
 ## Run a shelf lookup
 
-In a project configured for `@chojs/message`, save the example as `replies.ts` and run `deno run replies.ts` or `npx tsx replies.ts`. The request carries a copy ID as plain text. The reply contract is JSON. A missing copy is an expected outcome, so the error handler supplies a fallback answer. Unexpected errors still reject the lookup.
+In a project configured for `@chojs/message`, save the example as `replies.ts`. The request carries a copy ID as plain text. The reply contract is JSON. A missing copy is an expected outcome, so the error handler supplies a fallback answer. Unexpected errors still reject the lookup.
 
 <<< @/examples/message/replies.ts
+
+`ctx.text()` reads the unquoted copy ID. The success path returns an object that chō encodes as JSON. The method’s `@Catch` turns only `UnknownCopy` into a fallback object. Returning `false` there leaves any other failure visible to the caller. The caller checks for a reply before decoding its bytes.
+
+::: code-group
+
+```sh [Deno]
+deno run replies.ts
+```
+
+```sh [Node.js]
+npx tsx replies.ts
+```
+
+```sh [Bun]
+bun run replies.ts
+```
+
+:::
 
 ```text
 copy-17 B2

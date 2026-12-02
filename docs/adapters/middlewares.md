@@ -1,6 +1,22 @@
 # Configure HTTP middleware
 
-`@chojs/vendor-cho` supplies Fetch-based middleware for the built-in router. Install it alongside `@chojs/web` with `deno add jsr:@chojs/vendor-cho`, `npx jsr add @chojs/vendor-cho` or `bunx jsr add @chojs/vendor-cho`.
+`@chojs/vendor-cho` supplies Fetch-based middleware for the built-in router. Install it alongside `@chojs/web`.
+
+::: code-group
+
+```sh [Deno]
+deno add jsr:@chojs/vendor-cho
+```
+
+```sh [Node.js]
+npx jsr add @chojs/vendor-cho
+```
+
+```sh [Bun]
+bunx jsr add @chojs/vendor-cho
+```
+
+:::
 
 ## Set the scope and order
 

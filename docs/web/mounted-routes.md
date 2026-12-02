@@ -1,40 +1,72 @@
-# Mount a route on an initialized application
+# Declare a route and inspect it with chō dev
 
-Use `app.mount` when an endpoint needs the initialized application itself. For example, a route inventory can read `app.routes` only after chō has compiled the controllers. Register it between `ChoWeb.create` and the first request.
+A health check is an application endpoint. Put it on a controller so chō can apply the application and feature path prefixes, inject dependencies, run middleware and include the method in the application graph. The same declaration also gives the development tools everything they need to find the handler.
 
-## List the routes in a local application
+## Declare the endpoint
 
-Using `app.ts` from the [HTTP quick start](/web/quick-start), replace `main.ts` with the following:
+Save this as `health.ts` alongside the `app.ts` from the HTTP quick start. [Catalog application](/web/quick-start)
 
 ```ts
+import { Controller, Get, Module } from "@chojs/web";
+
+@Controller({ route: "health" })
+class Health {
+  @Get("")
+  status() {
+    return { status: "ok" };
+  }
+}
+
+@Module({ controllers: [Health] })
+export class HealthModule {}
+```
+
+`@Controller` declares the shared path. `@Get("")` handles a GET at that path. The returned object becomes the response body. `HealthModule` owns the controller. In the catalog's `app.ts`, import the feature into the existing root module alongside its books controller:
+
+```ts
+import { HealthModule } from "./health.ts";
+
+@Module({ imports: [HealthModule], controllers: [Books] })
+export class Library {}
+```
+
+The catalog's `createApp()` sets `prefix: "api"`, so `GET /api/health` returns `{"status":"ok"}`. A check that also needs a storage client can declare its provider in the controller's `dependencies`. [Controller dependencies](/di/overview)
+
+## See the routes in the terminal and browser
+
+Install `@chojs/dev` in the catalog project.
+
+::: code-group
+
+```sh [Deno]
+deno add jsr:@chojs/dev
+```
+
+```sh [Node.js]
+npx jsr add @chojs/dev
+```
+
+```sh [Bun]
+bunx jsr add @chojs/dev
+```
+
+:::
+
+Use this local development entry point beside `app.ts`.
+
+```ts
+import { devRoutes, printEndpoints } from "@chojs/dev";
 import { serve } from "@chojs/web/serve";
 import { createApp } from "./app.ts";
 
 const app = await createApp();
-app.mount(
-  "GET",
-  "internal/routes",
-  () => app.routes.map(({ method, path }) => ({ method, path })),
-  { name: "routeInventory" },
-);
-await serve(app.handler, { hostname: "127.0.0.1", port: 3000 });
+printEndpoints(app, { types: ["http"] });
+devRoutes(app);
+await serve(app, { hostname: "127.0.0.1", port: 3000 });
 ```
 
-Run the application and request `http://127.0.0.1:3000/internal/routes`. The list includes `GET /api/books/:id` and `GET /internal/routes`. The mounted path is complete as written. To place it under `/api`, explicitly mount `"api/internal/routes"`.
+1. `printEndpoints(app, …)` prints each HTTP method and its complete path, controller method, owning module and middleware. Look for `GET /api/health` next to `Health.status` and `HealthModule`.
+2. `devRoutes(app)` takes a snapshot of the application and supplies the development UI at `/__cho` and its JSON model at `/__cho/graph.json`. Open the UI and select `Health` to see which module declares it.
+3. `serve` opens the local listener after the tools have been registered. To inspect declarations offline, run `printEndpoints(Library)` with the exported root module. That prints `/health` because the `api` prefix is supplied at application creation.
 
-## Match and handle a request
-
-- Supply an uppercase `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD` or `OPTIONS`. Paths accept the same segments as controller routes, including `":id"` and `""` for the root.
-- The handler receives [`ChoWebContext`](/api/web#symbol-ChoWebContext). Read decoded captures from `ctx.params` and return any [supported response value](/web/responses).
-- Pass route-specific middleware **functions** in `{ middlewares: [guard, audit] }`. Feature and controller decorators belong to declared routes. Router-wide middleware still wraps mounted requests. An uncaught error in a mounted route goes to the application's `onError`, when configured.
-- `name` identifies the route in diagnostics. It defaults to the function's name, or `"mounted"` for an anonymous handler.
-
-## Choose the registration time
-
-A successful mount appends to `app.routes`. `app.graph` continues to describe controller declarations. Reusing a method and equivalent path throws, including paths differing only in parameter names. Distinct routes can still compete: on the built-in router and Hono an earlier root `GET /:slug` can receive `GET /docs` before a later mounted page. Fastify gives static routes precedence.
-
-Mount before serving for portability. The built-in router can accept further mounts after requests. Hono closes registration after its first request, and Fastify closes it when ready, including after `ready()`, `listen()` or the first injected request. A closed chō application rejects new mounts.
-
-## Mount an operational endpoint
-
-Add `app.mount("GET", "health", () => ({ ready: true }))` immediately after creation. Request `/health` and inspect `app.routes`. To protect this endpoint, pass its middleware in the mount options. A route added here has no declaring controller.
+For a machine-readable list use `endpoints`. To produce a diagram file from the same declarations use `graphPage` or `toMermaid`. [Development tools and examples](/advanced/inspect-application)

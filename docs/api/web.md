@@ -439,8 +439,10 @@ const app = await ChoWeb.create(AppModule);
 Deno.serve(app.handler);
 ```
 ```ts
+import { devRoutes } from "@chojs/dev";
+
 const app = await ChoWeb.create(AppModule, { prefix: "api" });
-app.mount("GET", "health", () => ({ status: "ok" })); // GET /health
+devRoutes(app); // GET /__cho and /__cho/graph.json
 Deno.serve(app.handler);
 ```
 ```ts
@@ -451,15 +453,19 @@ Deno.addSignalListener("SIGTERM", async () => {
   await app.close();
 });
 ```
-Deno
-```ts
+
+::: code-group
+
+```ts [Deno]
 Deno.serve(app.handler);
 ```
 
-Bun
-```ts
+```ts [Bun]
 Bun.serve({ fetch: app.handler });
 ```
+
+:::
+
 
 On a host and TypeScript toolchain with explicit resource management, scope the application to the block that owns it. Leaving the block awaits its async disposer. [Application lifecycle](/web/application)
 
@@ -830,8 +836,14 @@ export type ChoWebHandler = (ctx: ChoWebContext) => unknown;
 ### Usage {#ChoWebHandler-usage}
 
 ```ts
-const health: ChoWebHandler = () => ({ ready: true });
-app.mount("GET", "health", health);
+@Controller({ route: "health" })
+class Health {
+  @Get("")
+  status() { return { status: "ok" }; }
+}
+
+@Module({ controllers: [Health] })
+class HealthModule {}
 ```
 
 ## ChoWebInvalid {#symbol-ChoWebInvalid}
@@ -923,8 +935,7 @@ export type ChoWebMountMethod = typeof MOUNT_METHODS[number];
 ### Usage {#ChoWebMountMethod-usage}
 
 ```ts
-const method: ChoWebMountMethod = "GET";
-app.mount(method, "health", () => ({ ready: true }));
+const viewerMethod: ChoWebMountMethod = "GET";
 ```
 
 ## ChoWebMountOptions {#symbol-ChoWebMountOptions}
@@ -948,9 +959,10 @@ handler function, or `mounted`.
 ### Usage {#ChoWebMountOptions-usage}
 
 ```ts
-const options: ChoWebMountOptions = { name: "readiness" };
-app.mount("GET", "health", () => ({ ready: true }), options);
+const viewerRoute = { name: "documentation" } satisfies ChoWebMountOptions;
 ```
+
+Application code can install the standard viewer with `devRoutes(app, options)`. Its public `DevRoutesOptions` configures both the viewer and the JSON endpoint. [Developer routes](/web/mounted-routes)
 
 ## ChoWebNext {#symbol-ChoWebNext}
 
@@ -1313,10 +1325,9 @@ export class FeatureRef extends NodeRef {
 ### Usage {#FeatureRef-usage}
 
 ```ts
-function countControllers(feature: FeatureRef) {
-  return feature.controllers.length;
+function featureMetadata(feature: FeatureRef) {
+  return { route: feature.route, doc: feature.doc };
 }
-console.log(app.graph.features.map(countControllers));
 ```
 
 ## Form {#symbol-Form}

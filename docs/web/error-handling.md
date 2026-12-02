@@ -27,6 +27,8 @@ Using 3.4.0? See the [development setup](/guide/getting-started#run-examples-aga
 
 ## Set a policy for a route or application
 
+![For a matched route, select the first configured handler in order: method @Catch, controller @Catch, feature module @Catch, then application onError. Exactly one receives the error.](/diagrams/http-errors.svg)
+
 For a controller route, chō selects the closest [`@Catch`](/api/web#symbol-Catch) on the method, controller or declaring feature module, falling back to the application's `onError`. A mounted route uses the application's `onError`. Exactly one handler receives the exception, including an `HttpError`. A handler class with `handle(error, ctx)` must be a visible provider.
 
 ```ts

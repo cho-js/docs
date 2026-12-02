@@ -4,6 +4,11 @@ Use [`@Args`](/api/message#symbol-Args) when a handler needs specific delivery f
 
 <<< @/examples/message/arguments.ts
 
+1. `Value("isbn", isbn)` selects a JSON property. The first `isbn` is the field name, and the second is the parser that trims a valid string.
+2. `Key()` and `Header("branch")` fill the second and third parameters. Either can yield `undefined` if the producer omitted it.
+3. `@Middlewares(validate())` activates the parser on this controller. The numeric ISBN in the second call fails before `receive` runs.
+4. `isChoError(error, "CHO_MESSAGE_INVALID_MESSAGE")` checks the reason for that rejection. Other failures propagate to the caller.
+
 Save the file as `examples/arguments.ts` in the [development checkout](/guide/getting-started#run-examples-against-the-development-version) and run `deno run examples/arguments.ts`. The valid delivery prints `9780140268867 copy-17 central`. The second prints `CHO_MESSAGE_INVALID_MESSAGE`.
 
 | Reader from `@chojs/message` | Value passed to the method |

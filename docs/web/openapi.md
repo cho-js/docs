@@ -6,7 +6,7 @@ OpenAPI generation is tested in Cloudflare's `workerd` alongside the server runt
 
 ## 1. Add the package
 
-Start with `app.ts` and `catalog.ts` from the catalog tutorial. Install the OpenAPI extra alongside a version of `@chojs/web` that supports `app.mount`.
+Start with `app.ts` and `catalog.ts` from the catalog tutorial. Install the OpenAPI extra alongside the web package.
 
 ::: code-group
 
@@ -32,7 +32,25 @@ Save this entry point as `openapi.ts` beside `app.ts`. Call [`openApi`](/api/ope
 
 <<< @/examples/catalog/openapi.ts
 
-Run `deno run --allow-net openapi.ts`, `npx tsx openapi.ts` or `bun run openapi.ts` in the configured project. Open `http://127.0.0.1:3000/docs` for Swagger UI. The catalog prefix places its operations under `/api/books`. The documentation page and JSON have their own [mounted paths](/web/mounted-routes).
+Start the catalog in your configured project.
+
+::: code-group
+
+```sh [Deno]
+deno run --allow-net openapi.ts
+```
+
+```sh [Node.js]
+npx tsx openapi.ts
+```
+
+```sh [Bun]
+bun run openapi.ts
+```
+
+:::
+
+Open `http://127.0.0.1:3000/docs` for Swagger UI. The catalog prefix places its operations under `/api/books`. The extension serves the documentation at `/docs` and its document at `/docs/openapi.json`.
 
 ## 3. Check what clients receive
 

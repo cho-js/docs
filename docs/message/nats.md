@@ -10,7 +10,7 @@ Start a local Core NATS server in a separate terminal. If you use Docker, this c
 docker run --rm -p 127.0.0.1:4222:4222 nats:2
 ```
 
-The adapter and reply headers ship in 3.5.0. To follow the example with Deno, save the example below as `examples/library-nats.ts` in the [chō checkout](/guide/getting-started#run-examples-against-the-development-version). The workspace already declares the Deno transport. Run this command from the repository root.
+To follow the example with Deno, save the example below as `examples/library-nats.ts` in the [chō checkout](/guide/getting-started#run-examples-against-the-development-version). The workspace already declares the Deno transport. Run this command from the repository root.
 
 ```sh
 deno run --allow-net=127.0.0.1:4222 examples/library-nats.ts
@@ -18,7 +18,12 @@ deno run --allow-net=127.0.0.1:4222 examples/library-nats.ts
 
 <<< @/examples/message/nats.ts
 
-The service subscribes to `books.locate`. Once `start()` resolves, its subscriptions are ready and the example uses the active connection to ask about two copies. A separate application can make the same `request` using its own connection. Expect these lines on stdout.
+1. `@Subscribe("locate")` combines with the controller topic to subscribe to `books.locate`. `ctx.text()` reads the plain-text copy ID sent by the native NATS requester.
+2. Returning `new ChoMessageReply(...)` supplies both the shelf data and its content type. A missing copy throws `UnknownCopy`, which the linker's `errorReply` translates to a public 404.
+3. `connect` supplies the connection factory. `queue: "library"` makes replicas share requests. `await app.start()` establishes the subscriptions before the example sends its first request.
+4. `nc.request` sends each ID with a two-second deadline. Reading `ERROR_HEADERS.code` first lets the caller distinguish a service failure from a JSON success. A separate process can use the same protocol over its own connection.
+
+Expect these lines on stdout.
 
 ```text
 copy-17 B2 application/json

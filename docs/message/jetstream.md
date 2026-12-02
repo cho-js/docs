@@ -46,6 +46,11 @@ const linker = new NatsLinker({
 });
 ```
 
+1. `connect` opens the transport. `queue` identifies the group of replicas that share durable consumers.
+2. `client` creates a JetStream client from that connection. `streams: ["INVENTORY"]` tells the linker which provisioned stream to inspect for matching subjects.
+3. `retries: 2` permits two further attempts after an ordinary failure. `retryDelay: 200` sets the delay in milliseconds.
+4. `deadLetter` computes the subject for an exhausted event. Provision the destination stream so JetStream can confirm storage before the adapter terminates the original.
+
 The Deno import above uses the alias in chō's workspace for `jsr:@nats-io/jetstream`. On Node.js and Bun, import `jetstream` from `@nats-io/jetstream` and `connect` from `@nats-io/transport-node`. Pass `linker` to `ChoMessage.create` and await `app.start()`. Use the JetStream client when the publisher needs confirmation that the stream stored an event.
 
 ```ts
@@ -69,4 +74,4 @@ Each queue group shares one durable consumer per matching route across replicas.
 
 ## Choose what a restart should recover
 
-Publish an event to the configured stream, stop the consumer and restart it with the same durable name. Observe which messages remain pending. Configure the delivery limit and dead-letter destination before using the consumer with data that can repeatedly fail validation.
+A new durable consumer reads the retained history of its matching subject. Restarting with the same queue and topic resumes that consumer. Changing the queue or adding a route can start a new consumer over old events. Use a stable event ID and record it with the inventory update so replaying a shipment cannot increment stock twice.

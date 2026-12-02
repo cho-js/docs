@@ -4,7 +4,7 @@ outline: 2
 
 # @chojs/message
 
-Use manual delivery to develop a subscription locally. Introduce a shared contract and sender when a second service needs to call it. [Publish, subscribe and request a reply](/message/contracts) · [Browse all packages](/api/)
+Use manual delivery to develop a subscription locally. Introduce a shared contract and sender when a second service needs to call it. [Message package map](/message/) · [Publish, subscribe and request a reply](/message/contracts) · [Compare transport support](/message/transports)
 
 ## Environment and runtime
 
@@ -95,9 +95,7 @@ class OrdersController {
 Declare the error handler of a feature module, a controller or a handler.
 
 An error thrown by a handler or a middleware goes to the nearest one: the
-handler's, else the controller's, else the feature's. It settles the
-message as handled by returning `true`; when it returns anything else, or
-nothing, the message failed. A class or method has at most one `@Catch`.
+handler's, else the controller's, else the feature's. Returning `true` settles the delivery without a reply. An encodable fallback value supplies a reply. Returning `false` or `undefined` preserves the original failure. A class or method has at most one `@Catch`.
 
 ```ts
 export function Catch(handler: ChoMessageErrorHandler): ChoClassOrMethodDecorator;
@@ -855,9 +853,7 @@ name of an environment (`"staging"`). Default: `""`, no prefix.
 handler that no `@Catch` handler covers (the handler's, the controller's
 and the feature's come first). Like `@Catch`, it takes a function
 `(error, ctx)`, or a class with a `handle(error, ctx)` method, created by
-the injector in the scope of the root module. It settles the message as
-handled by returning `true`; when it returns anything else, or nothing
-(it only logs, say), the message failed. Default: none.
+the injector in the scope of the root module. Returning `true` settles without a reply and an encodable fallback value supplies a reply. Returning `false` or `undefined` preserves the failure. The default is no application handler.
 
 **`overrides`** Providers that replace the declared providers of the same token, for
 tests (see `InjectorOptions.overrides` of `@chojs/core`). Default: none.
@@ -1179,10 +1175,9 @@ export class FeatureRef extends NodeRef {
 ### Usage {#FeatureRef-usage}
 
 ```ts
-function countControllers(feature: FeatureRef) {
-  return feature.controllers.length;
+function featureMetadata(feature: FeatureRef) {
+  return { topic: feature.topic, doc: feature.doc };
 }
-console.log(app.graph.features.map(countControllers));
 ```
 
 ## Header {#symbol-Header}

@@ -4,9 +4,30 @@ A shipment arrives as a message and a client asks for its status over HTTP. Both
 
 ## Run both entry points in one process
 
-Install `@chojs/web` and `@chojs/message`. Save the following as `main.ts` and run `deno run main.ts`, `npx tsx main.ts` or `bun run main.ts` in your [configured project](/guide/getting-started).
+Install `@chojs/web` and `@chojs/message`. Save the following as `main.ts` in your [configured project](/guide/getting-started).
 
 <<< @/examples/shared/app.ts
+
+1. `providers: [Inventory]` registers one inventory in `Library`. Both controllers name it in their constructor dependencies.
+2. `ChoWeb.create(Library)` initializes that inventory. `ChoMessage.from(web.injector)` resolves the message controller against the same declaration.
+3. `messages.handle` awaits the insertion of `copy-17`. The subsequent `web.handler` call reads that key from the shared set.
+4. The inner `finally` closes message intake. The outer `finally` closes the web application that owns the shared instances.
+
+::: code-group
+
+```sh [Deno]
+deno run main.ts
+```
+
+```sh [Node.js]
+npx tsx main.ts
+```
+
+```sh [Bun]
+bun run main.ts
+```
+
+:::
 
 Expect `{"received":true}`. Repeating the same shipment key leaves the set unchanged. Using `ChoMessage.create(Library)` here would allocate another store. The web endpoint would then report `false`.
 

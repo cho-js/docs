@@ -36,8 +36,9 @@ export class LabelPrinter {
 
 At the edge of the application, a provider decides where the string comes from. Here are two ways to register the same token in the owning module's `providers` list, alongside `LabelPrinter`.
 
-```ts
-// Node.js deployment
+::: code-group
+
+```ts [Node.js]
 import { provider } from "@chojs/web";
 import { BRANCH_CODE } from "./labels.ts";
 
@@ -47,8 +48,7 @@ export const branchCode = provider({
 });
 ```
 
-```ts
-// Cloudflare Workers deployment
+```ts [Cloudflare Workers]
 import { provider } from "@chojs/web";
 import { env } from "cloudflare:workers";
 import { BRANCH_CODE } from "./labels.ts";
@@ -58,6 +58,8 @@ export const branchCode = provider({
   factory: () => (env as { BRANCH_CODE?: string }).BRANCH_CODE ?? "CENTRAL",
 });
 ```
+
+:::
 
 Set `BRANCH_CODE` to `EAST` in either deployment and the same call to `print("The Odyssey")` produces the same label. Even the fallback policy is visible in one place per deployment. If a branch code later comes from a configuration service, the change belongs in the provider. The label printer and the controllers that use it can travel together. [Configure a module for a deployment](/di/configured-modules)
 

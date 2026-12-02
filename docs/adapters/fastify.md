@@ -67,7 +67,7 @@ Register `Imports` with the module and test it through Fastify. A `text/plain` r
 
 ## Register before the instance becomes ready
 
-Register native plugins and hooks and mount dynamic routes before calling `ready`, `listen` or `inject`. Send the first request through Fastify's injection interface. When serving a streaming endpoint, use the native network listener so clients receive the stream as it is produced.
+Register native plugins, hooks and any chō documentation tools before calling `ready`, `listen` or `inject`. Send the first request through Fastify's injection interface. When serving a streaming endpoint, use the native network listener so clients receive the stream as it is produced.
 
 ## Read native Fastify request metadata
 

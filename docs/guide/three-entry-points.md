@@ -22,6 +22,8 @@ export class Catalog {
 export class CatalogModule {}
 ```
 
+`@Injectable()` declares a catalog with no constructor dependencies. Registering and exporting it under the same class token lets each importing feature ask for a catalog in its own controller. The lookup returns either a shelf or `undefined`, so each controller can express a missing book in its caller’s vocabulary.
+
 Each root below imports the module and declares its own controller. You can deploy them independently. Each application you create this way owns its instances. To share mutable state across processes, use an external store. For two entry points inside one process, see [sharing an injector](/message/with-web).
 
 ## Return a resource to a browser
@@ -56,6 +58,8 @@ try {
   await web.close();
 }
 ```
+
+`@Args(Param("id"))` extracts the ID from the URL. `catalog.shelf(id)` performs the shared lookup. Throwing `HttpError` gives a missing result an HTTP status, while a successful object becomes a JSON response.
 
 Replace `42` in the URL with `99` to receive a 404. To expose the same handler over a socket or Fetch event, continue with [runtime setup](/guide/runtimes).
 
@@ -93,6 +97,8 @@ try {
   await cli.close();
 }
 ```
+
+`string: ["id"]` tells the parser how to read the flag. The action passes its string value to the same lookup. A missing shelf writes a diagnostic to stderr and returns status `1`. On success the action prints the shelf and returns `0`.
 
 Pass `["locate", "--help"]` to see the interface built from the declaration. For a distributed executable, the launcher passes the process arguments to `run` and forwards the exit status. [Connect the launcher](/command/quick-start)
 
@@ -132,5 +138,7 @@ try {
   await messages.close();
 }
 ```
+
+`@Subscribe(Locate)` binds the method to the shared topic and supplies the decoded JSON string. The method returns a shelf for a successful request or throws a public `ReplyError`. The local client performs the same JSON conversions that the typed caller uses over NATS.
 
 Run each file with your [TypeScript runner](/guide/runtimes). Change the client request to `"99"` and observe the rejected reply. When the caller becomes a separate process, use a [NATS sender](/message/nats). For an event with no reply, define an event contract and publish it through [Kafka](/message/kafka) or [JetStream](/message/jetstream). To accept untrusted payloads, add runtime validators to the [shared contract](/message/contracts).

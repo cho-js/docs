@@ -8,13 +8,18 @@ Save this file as `app.ts`.
 
 <<< @/examples/web/app.ts
 
-The path has three pieces here. The application contributes `api`, the controller contributes `books` and the method captures one segment as `id`. chō passes its decoded value to `find` and serializes the returned object as JSON. The fixed title keeps the example focused on routing.
+1. `@Controller({ route: "books" })` supplies the path segment shared by the controller's methods.
+2. `@Get(":id")` matches one more segment. `@Args(Param("id"))` reads its decoded value into the first parameter of `find`. The URL `/api/books/42` therefore supplies the string `"42"`.
+3. `return { id, title: "The Odyssey" }` supplies the response body. chō serializes the object and sets the JSON content type.
+4. `@Module` registers the controller. `ChoWeb.create(Library, { prefix: "api" })` compiles its routes under the common prefix.
 
 ## 2. Start a local server
 
 Save this file beside it as `main.ts`. Keeping the listener in a separate file lets a test import `app.ts` directly.
 
 <<< @/examples/web/main.ts
+
+`await createApp()` finishes initialization before the process opens a port. `serve(app.handler, …)` forwards incoming requests to the same handler used below. The returned server exposes the listening port.
 
 ::: code-group
 

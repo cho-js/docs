@@ -135,9 +135,9 @@ await serve(app.handler, { port: 3000 });
 <h2>Learn the pattern.<br><span class="cho-grad">Build your thing.</span></h2>
 <p>Modules, providers, controllers. The same three building blocks for an API, a CLI or a message consumer. Just change the decorator on the method.</p>
 <div class="cho-packages">
-<a :href="withBase('/web/quick-start')"><span class="cho-package-icon" aria-hidden="true">↗</span><span><b>HTTP applications</b><code>@chojs/web</code></span><span class="cho-package-arrow" aria-hidden="true">→</span></a>
-<a :href="withBase('/command/quick-start')"><span class="cho-package-icon" aria-hidden="true">&gt;_</span><span><b>Command-line tools</b><code>@chojs/command</code></span><span class="cho-package-arrow" aria-hidden="true">→</span></a>
-<a :href="withBase('/message/quick-start')"><span class="cho-package-icon" aria-hidden="true">⇄</span><span><b>Message consumers</b><code>@chojs/message</code></span><span class="cho-package-arrow" aria-hidden="true">→</span></a>
+<a :href="withBase('/web/')"><span class="cho-package-icon" aria-hidden="true">↗</span><span><b>HTTP applications</b><code>@chojs/web</code></span><span class="cho-package-arrow" aria-hidden="true">→</span></a>
+<a :href="withBase('/command/')"><span class="cho-package-icon" aria-hidden="true">&gt;_</span><span><b>Command-line tools</b><code>@chojs/command</code></span><span class="cho-package-arrow" aria-hidden="true">→</span></a>
+<a :href="withBase('/message/')"><span class="cho-package-icon" aria-hidden="true">⇄</span><span><b>Message consumers</b><code>@chojs/message</code></span><span class="cho-package-arrow" aria-hidden="true">→</span></a>
 </div>
 <a class="cho-more" :href="withBase('/guide/introduction')">How chō is organized <span>→</span></a>
 </div>
@@ -249,23 +249,8 @@ await app.close();
 </ul>
 <a class="cho-more" :href="withBase('/guide/runtimes')">Runtimes and adapters <span>→</span></a>
 </div>
-<div class="cho-stack" role="group" aria-label="Application architecture, from your code to the runtime">
-<div class="cho-layer yours" data-r style="--d: 0"><small>Yours</small><strong>Modules, controllers, providers</strong><em>(req: Request) =&gt; Response</em></div>
-<span class="cho-join" data-r style="--d: 1"></span>
-<div class="cho-layer" data-r style="--d: 1"><small>The framework</small><strong>@chojs/web</strong></div>
-<span class="cho-join" data-r style="--d: 2"></span>
-<div class="cho-layer" data-r style="--d: 2"><small>An adapter, swapped with one option</small>
-<div class="cho-chips"><span>Built-in router</span><span>Hono</span><span>Fastify</span></div>
-</div>
-<span class="cho-join" data-r style="--d: 3"></span>
-<div class="cho-layer" data-r style="--d: 3"><small>A runtime</small>
-<div class="cho-chips">
-<span><i class="cho-logo"><img :src="withBase('/runtimes/deno.svg')" alt=""></i>Deno</span>
-<span><i class="cho-logo"><img :src="withBase('/runtimes/node.svg')" alt=""></i>Node.js</span>
-<span><i class="cho-logo"><img :src="withBase('/runtimes/bun.svg')" alt=""></i>Bun</span>
-<span><i class="cho-logo"><img :src="withBase('/runtimes/cloudflare-workers.svg')" alt=""></i>Workers</span>
-</div>
-</div>
+<div class="cho-home-diagram" data-r="left">
+<img :src="withBase('/diagrams/web-hosts.svg')" alt="ChoWeb compiles decorated routes. The built-in router and Hono serve Deno, Node.js, Bun and Workers. Fastify targets a Node.js server.">
 </div>
 </div>
 </section>
@@ -334,9 +319,8 @@ UsersController.get and AdminController.find</span>
 <span class="p">$</span> deno run --allow-net main.ts
 <span class="ok">listening on http://localhost:3000</span></pre>
 </div>
-<div class="cho-flow" data-r="left" style="--d: 2">
-<div><b>create</b><span>Config</span><i>→</i><span>Database</span><i>→</i><span>UserStore</span><i>→</i><span>UsersController</span></div>
-<div><b>close</b><span>UsersController</span><i>→</i><span>UserStore</span><i>→</i><span>Database</span><i>→</i><span>Config</span></div>
+<div class="cho-home-diagram" data-r="left" style="--d: 2">
+<img :src="withBase('/diagrams/provider-lifecycle.svg')" alt="The injector creates Config, Database, UserStore and UsersController in dependency order. On close it visits created values in reverse order and invokes their disposers.">
 </div>
 </div>
 </div>
@@ -353,7 +337,7 @@ UsersController.get and AdminController.find</span>
 <a class="wide" :href="withBase('/web/testing')" data-r style="--d: 1"><small>app.handler(new Request(…))</small><h3>Tests with no server, and no broker</h3><p>A request is a function call, and so is a message. Replace any provider with a fake, anywhere in the graph, with <code>overrides</code>.</p></a>
 <a :href="withBase('/web/arguments')" data-r style="--d: 0"><small>@Args · validate()</small><h3>Typed arguments, validated</h3><p>Declare what a handler reads from the request. Validate and transform inputs with Standard Schema libraries such as Zod, Valibot or ArkType.</p></a>
 <a :href="withBase('/web/sse')" data-r style="--d: 1"><small>@Sse</small><h3>Server-sent events</h3><p>A handler is an async generator. Each <code>yield</code> is an event, and a client that leaves ends the loop.</p></a>
-<a :href="withBase('/command/quick-start')" data-r style="--d: 2"><small>@Main · @Action</small><h3>Command lines that explain themselves</h3><p><code>--help</code> is generated from the flags each command declares. <code>run()</code> returns the exit code.</p></a>
+<a :href="withBase('/command/')" data-r style="--d: 2"><small>@Main · @Action</small><h3>Command lines that explain themselves</h3><p><code>--help</code> is generated from the flags each command declares. <code>run()</code> returns the exit code.</p></a>
 <a :href="withBase('/message/jetstream')" data-r style="--d: 0"><small>NATS JetStream</small><h3>Resume event processing after downtime</h3><p>A durable consumer picks up stored events, retries failed deliveries and can send exhausted messages to a dead-letter stream.</p></a>
 <a :href="withBase('/message/with-web')" data-r style="--d: 1"><small>ChoMessage.from(web.injector)</small><h3>HTTP and messages, one set of instances</h3><p>One database pool, one cache, for the requests and for the messages of the same process.</p></a>
 <a :href="withBase('/message/kafka')" data-r style="--d: 2"><small>Apache Kafka</small><h3>Consume Kafka events on three runtimes</h3><p>Run the same consumer on Node.js, Deno or Bun. Broker tests cover offset commits, retries and partition ordering.</p></a>
@@ -388,9 +372,9 @@ bunx jsr add @chojs/web
 </div>
 <div class="cho-actions" data-r style="--d: 4">
 <a class="cho-btn primary" :href="withBase('/guide/getting-started')">Get started <span>→</span></a>
-<a class="cho-btn" :href="withBase('/web/quick-start')">Web</a>
-<a class="cho-btn" :href="withBase('/command/quick-start')">Command</a>
-<a class="cho-btn" :href="withBase('/message/quick-start')">Message</a>
+<a class="cho-btn" :href="withBase('/web/')">Web</a>
+<a class="cho-btn" :href="withBase('/command/')">Command</a>
+<a class="cho-btn" :href="withBase('/message/')">Message</a>
 </div>
 </div>
 </section>

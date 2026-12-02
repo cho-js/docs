@@ -1,6 +1,6 @@
 # Describe an HTTP API for tooling
 
-[`@Doc`](/api/web#symbol-Doc) records what clients need to know beyond the route and its argument readers. The [OpenAPI extra](/web/openapi) combines these declarations into a document, and can serve it with a browser UI. You can also read the metadata directly from `app.graph`.
+[`@Doc`](/api/web#symbol-Doc) records what clients need to know beyond the route and its argument readers. The [OpenAPI extra](/web/openapi) combines these declarations into a document, and can serve it with a browser UI.
 
 ## Document one operation
 
@@ -46,23 +46,18 @@ For an ordinary handler without a declared `2xx` response, the generator supplie
 
 The generator asks validators implementing Standard JSON Schema for their input schema on arguments and output schema on responses. For other validators, pass `toJsonSchema(validator, io)` to the generator. Return a JSON Schema for the validators you recognize and `undefined` for the rest. Reusable definitions are moved into `components.schemas` and their references are rewritten. If a conversion is unavailable, the operation is still documented. Enable `CHO_DEBUGLOG=cho:openapi` to locate the missing schema.
 
-## Inspect the declarations
-
-```ts
-for (const feature of app.graph.features) {
-  for (const controller of feature.controllers) {
-    for (const method of controller.methods) {
-      console.log(method.method, method.name, method.doc.summary);
-      for (const arg of method.args) {
-        console.log(arg.info?.source, arg.info?.key, method.validated);
-      }
-    }
-  }
-}
-```
-
-A custom argument reader may have no `info`. `method.validated` indicates whether chō's validation middleware covers the method. Use `app.routes` for a complete runtime inventory, including endpoints added with [`app.mount`](/web/mounted-routes).
-
 ## Inspect the operation a client will see
 
-Describe a route with a path parameter and a creation response. Inspect the resulting OpenAPI operation for its parameter name and response status. A descriptive tag groups operations in a viewer, while the runtime status still comes from the handler's response.
+With the writable catalog's `app` already created, ask the OpenAPI package for the generated operation:
+
+```ts
+import { openApiDocument } from "@chojs/openapi";
+
+const document = openApiDocument(app, {
+  info: { title: "Library catalog", version: "1.0.0" },
+});
+const lookup = document.paths["/api/books/{id}"]?.get;
+console.log(lookup?.operationId, lookup?.parameters);
+```
+
+The generator uses `@Get(":id")` to produce the required OpenAPI path parameter. The catalog's `@Doc` supplies the operation ID `findBook`. To find the controller, module and middleware for that same URL during development, use `printEndpoints(app)` or open the viewer supplied by `devRoutes(app)`. [Inspect a route](/web/mounted-routes) · [Writable catalog](/web/example)

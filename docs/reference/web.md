@@ -8,7 +8,7 @@ Import application classes, decorators and argument readers from `@chojs/web`. S
 | --- | --- |
 | `await ChoWeb.create(Root, options?)` | Initializes the injector and returns a linked application. Options are `prefix`, `linker`, `onError` and `overrides` |
 | `app.handler(request)` | Promise of a Fetch `Response` |
-| `app.mount(method, route, handler, options?)` | Registers a full path on the linked router. Accepts `ChoWebMountMethod` and `ChoWebMountOptions` (`name`, `middlewares`). Returns `void` |
+| `app.mount(method, route, handler, options?)` | Extension API for installing endpoints generated from an initialized application, such as the development viewer. Accepts `ChoWebMountMethod` and `ChoWebMountOptions` (`name`, `middlewares`). Returns `void` |
 | `app.routes` | Declared and mounted routes with `method`, `path`, `name` and `handle` |
 | `app.graph` | Feature, controller and method nodes, including declared inputs and documentation |
 | `app.linked.instance` | Native router. Defaults to `ChoRouter` |
