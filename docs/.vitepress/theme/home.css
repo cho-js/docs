@@ -1140,3 +1140,16 @@
     display: none;
   }
 }
+
+/* --- Right-to-left languages ---------------------------------------------
+   Code, a command and the output of a terminal read from left to right in
+   every language. The "ignore" keeps postcss-rtlcss from turning the "ltr"
+   of these rules into "rtl". */
+/*rtl:begin:ignore*/
+[dir="rtl"] .cho-install,
+[dir="rtl"] .cho-response,
+[dir="rtl"] .cho-term,
+[dir="rtl"] .cho-code {
+  direction: ltr;
+}
+/*rtl:end:ignore*/
