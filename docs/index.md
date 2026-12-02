@@ -10,7 +10,13 @@ titleTemplate: Modular applications, on every runtime
 import { onMounted, onUnmounted, ref } from "vue";
 import { withBase } from "vitepress";
 
-const installCommand = "deno add jsr:@chojs/web";
+// The same package, with the command of each runtime.
+const installs = [
+  { runtime: "Deno", command: "deno add jsr:@chojs/web" },
+  { runtime: "Node.js", command: "npx jsr add @chojs/web" },
+  { runtime: "Bun", command: "bunx jsr add @chojs/web" },
+];
+const selected = ref(0);
 const copyStatus = ref("");
 const canCopy = ref(false);
 let observer;
@@ -19,7 +25,7 @@ let copyTimer;
 async function copyInstall() {
   clearTimeout(copyTimer);
   try {
-    await navigator.clipboard.writeText(installCommand);
+    await navigator.clipboard.writeText(installs[selected.value].command);
     copyStatus.value = "Copied!";
   } catch {
     copyStatus.value = "Select the command to copy it.";
@@ -63,14 +69,17 @@ onUnmounted(() => {
 <div class="cho-wrap cho-hero-grid">
 <div class="cho-hero-copy">
 <a class="cho-badge" :href="withBase('/guide/cloudflare-workers')"><b>New</b> Cloudflare Workers support <span aria-hidden="true">↗</span></a>
-<h1 id="hero-title">One framework.<br><span class="cho-grad">Every runtime.</span></h1>
+<h1 id="hero-title">One framework. <br><span class="cho-grad">Every runtime.</span></h1>
 <p class="cho-lead">Build enterprise applications in TypeScript. Share business logic across HTTP APIs, command-line tools and message workers, with explicit module boundaries and dependency checks at startup.</p>
 <div class="cho-actions">
-<a class="cho-btn primary" :href="withBase('/guide/introduction')">How chō works <span>→</span></a>
+<a class="cho-btn primary" :href="withBase('/guide/create-workspace')">Get started <span aria-hidden="true">→</span></a>
 <a class="cho-btn" href="https://github.com/cho-js/cho" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
 </div>
+<div class="cho-install-runtimes" role="group" aria-label="Runtime of the install command">
+<button v-for="(item, index) in installs" :key="item.runtime" type="button" :aria-pressed="selected === index" @click="selected = index">{{ item.runtime }}</button>
+</div>
 <div class="cho-install">
-<span aria-hidden="true">$</span><code>{{ installCommand }}</code>
+<span aria-hidden="true">$</span><code>{{ installs[selected].command }}</code>
 <button v-if="canCopy" type="button" class="cho-copy-install" aria-label="Copy install command" @click="copyInstall">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
 </button>
@@ -100,7 +109,7 @@ class HelloController {
 class App {}
 
 const app = await ChoWeb.create(App);
-await serve(app.handler, { port: 3000 });
+await serve(app, { port: 3000 });
 ```
 
 </div>
@@ -113,7 +122,7 @@ await serve(app.handler, { port: 3000 });
 
 <section class="cho-runs" aria-label="Supported runtimes">
 <div class="cho-wrap">
-<p>At home on<br> <strong>your runtime.</strong></p>
+<p>At home on <br> <strong>your runtime.</strong></p>
 <ul>
 <li><span class="cho-logo"><img :src="withBase('/runtimes/deno.svg')" alt=""></span>Deno</li>
 <li><span class="cho-logo"><img :src="withBase('/runtimes/node.svg')" alt=""></span>Node.js</li>
@@ -132,7 +141,7 @@ await serve(app.handler, { port: 3000 });
 <div class="cho-wrap cho-split">
 <div class="cho-copy" data-r="left">
 <span class="cho-eyebrow">01 · One shape</span>
-<h2>Learn the pattern.<br><span class="cho-grad">Build your thing.</span></h2>
+<h2>Learn the pattern. <br><span class="cho-grad">Build your thing.</span></h2>
 <p>HTTP, command and message applications use the same module and dependency injection model. Each entry point has its own handler decorators and input types.</p>
 <div class="cho-packages">
 <a :href="withBase('/web/')"><span class="cho-package-icon" aria-hidden="true">↗</span><span><b>HTTP applications</b><code>@chojs/web</code></span><span class="cho-package-arrow" aria-hidden="true">→</span></a>
@@ -179,6 +188,7 @@ const app = await ChoWeb.create(App);
 ```
 
 ```ts [Command line]
+import process from "node:process";
 import {
   Action,
   ChoCommand,
@@ -201,7 +211,7 @@ class Greeter {
 class App {}
 
 const app = ChoCommand.create(App, { name: "greet" });
-const code = await app.run(Deno.args); // the exit code
+const code = await app.run(process.argv.slice(2)); // the exit code
 ```
 
 ```ts [Messages]
@@ -240,12 +250,12 @@ await app.close();
 <div class="cho-wrap cho-split flip">
 <div class="cho-copy" data-r="right">
 <span class="cho-eyebrow">02 · Portable</span>
-<h2>Your application.<br><span class="cho-grad">Your stack.</span></h2>
+<h2>Your application. <br><span class="cho-grad">Your stack.</span></h2>
 <p>chō tests HTTP applications on four runtimes: Deno, Node.js, Bun and Cloudflare Workers. A dedicated CI job runs the Workers tests in <code>workerd</code>, including requests that use bindings and background tasks.</p>
 <ul class="cho-ticks">
 <li>A router is built in, on the standard <code>URLPattern</code>.</li>
 <li>Use Hono on all four runtimes or Fastify on Node.js.</li>
-<li>Call <code>serve(app.handler)</code> in a server process or export <code>fetch: app.handler</code> on Workers.</li>
+<li>Call <code>serve(app)</code> in a server process or export <code>fetch: app.handler</code> on Workers.</li>
 </ul>
 <a class="cho-more" :href="withBase('/guide/runtimes')">Runtimes and adapters <span>→</span></a>
 </div>
@@ -259,7 +269,7 @@ await app.close();
 <div class="cho-wrap cho-split">
 <div class="cho-copy" data-r="left">
 <span class="cho-eyebrow">03 · Standard decorators</span>
-<h2>Less magic.<br><span class="cho-grad">More confidence.</span></h2>
+<h2>Less magic. <br><span class="cho-grad">More confidence.</span></h2>
 <p>chō runs with TC39 decorators, and with the legacy ones of TypeScript and Bun. Dependencies are declared, not guessed from emitted types, and the compiler checks them against the constructor.</p>
 <ul class="cho-ticks">
 <li>No <code>reflect-metadata</code>, no <code>emitDecoratorMetadata</code>.</li>
@@ -295,7 +305,7 @@ class Broken {
 <div class="cho-wrap cho-split flip">
 <div class="cho-copy" data-r="right">
 <span class="cho-eyebrow">04 · Dependency injection</span>
-<h2>Catch wiring errors.<br><span class="cho-grad">Before the first request.</span></h2>
+<h2>Catch wiring errors. <br><span class="cho-grad">Before the first request.</span></h2>
 <p>The whole module graph is validated and linked once, when the application is created. A missing provider, a circular import or a duplicate route never waits for the first request.</p>
 <ul class="cho-ticks">
 <li>A factory can open a connection asynchronously. The injector waits for the connection before passing it to a consumer.</li>
@@ -307,16 +317,16 @@ class Broken {
 <div>
 <div class="cho-term" data-r="left" style="--d: 1">
 <header><i></i><i></i><i></i><span>deno run main.ts</span></header>
-<pre v-pre><span class="p">$</span> deno run --allow-net main.ts
+<pre v-pre><span class="p">$</span> deno run --allow-net --allow-env main.ts
 <span class="e">Error: Cannot resolve Database (argument #0) of UserStore
 in module UsersModule. Provide it there or import a module
 that exports it.</span>
 <span class="d gap"># fixed, and run again</span>
-<span class="p">$</span> deno run --allow-net main.ts
+<span class="p">$</span> deno run --allow-net --allow-env main.ts
 <span class="e">Error: Duplicate route "GET /users/:id": declared by
 UsersController.get and AdminController.find</span>
 <span class="d gap"># fixed</span>
-<span class="p">$</span> deno run --allow-net main.ts
+<span class="p">$</span> deno run --allow-net --allow-env main.ts
 <span class="ok">listening on http://localhost:3000</span></pre>
 </div>
 <div class="cho-home-diagram" data-r="left" style="--d: 2">
@@ -329,7 +339,7 @@ UsersController.get and AdminController.find</span>
 <section id="batteries-included" class="cho-sec tint">
 <div class="cho-wrap">
 <div class="cho-head" data-r>
-<h2>Testing and running<br><span class="cho-grad">production services.</span></h2>
+<h2>Testing and running <br><span class="cho-grad">production services.</span></h2>
 <p>Test handlers in memory, validate incoming data and resume event processing after downtime with a durable consumer.</p>
 </div>
 <div class="cho-bento">
@@ -349,7 +359,7 @@ UsersController.get and AdminController.find</span>
 <div class="cho-wrap">
 <img :src="withBase('/cho.svg')" alt="" width="64" height="64" data-r="zoom">
 <span class="cho-eyebrow" data-r>Less setup. More building.</span>
-<h2 data-r style="--d: 1">Your next application<br>starts with <span class="cho-grad">one package.</span></h2>
+<h2 data-r style="--d: 1">Your next application <br>starts with <span class="cho-grad">one package.</span></h2>
 <p data-r style="--d: 2">Start with a single file. Grow into modules. Take it to the runtime that works for you.</p>
 <div class="cho-code vp-doc" data-r style="--d: 3">
 

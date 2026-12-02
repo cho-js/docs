@@ -1,3 +1,7 @@
+---
+description: "Where to write about chō: framework issues, documentation feedback, security reports and professional support."
+---
+
 # Contact
 
 For general inquiries or professional support, email [info@chojs.io](mailto:info@chojs.io).

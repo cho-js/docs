@@ -1,5 +1,6 @@
 ---
 outline: 2
+description: "API reference of @chojs/web/graph: every export of the entry point, each with a usage example."
 ---
 
 # @chojs/web/graph

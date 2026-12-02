@@ -1,8 +1,13 @@
 ---
 outline: 2
+description: "API reference of @chojs/core/utils/test_utils: every export of the entry point, each with a usage example."
 ---
 
 # @chojs/core/utils/test_utils
+
+::: warning Internal package
+`@chojs/core` is internal: it is the foundation the chō packages are built on. An application does not import it. It imports from [`@chojs/web`](/api/web), [`@chojs/command`](/api/command) or [`@chojs/message`](/api/message), which re-export everything an application needs from the core. This page is for authors of extensions and adapters. The functions of the core are named in `snake_case`, which in chō marks an internal API: they carry no compatibility promise, and can change in any release, without a major version.
+:::
 
 These helpers capture output, supply environment values and simulate decorator calling conventions for extension tests. [Exercise a framework extension](/advanced/cho-module) · [Browse all packages](/api/)
 
@@ -89,6 +94,42 @@ const problems = await check_codes(CODES, "CHO_WEB_", import.meta.url, "specs.md
 assert.deepEqual(problems ?? [], []);
 ```
 
+## json_schema_only {#symbol-json_schema_only}
+
+A Standard Schema with no `parse` method, as a schema of Valibot or
+ArkType: it validates, and it says its own JSON Schema.
+
+```ts
+export function json_schema_only(schema: JsonSchema, valid?: (value: unknown) => boolean): ChoValidator;
+```
+
+### Usage {#json_schema_only-usage}
+
+```ts
+const name = json_schema_only({ type: "string" }, (value) => typeof value === "string");
+const schemas = new Schemas("draft-07", undefined, debuglog("test"));
+assert.deepEqual(schemas.of(name, "input", "the value"), { type: "string" });
+```
+
+## json_schema_validator {#symbol-json_schema_validator}
+
+A validator that implements Standard JSON Schema, as a Zod schema does: it
+has a `parse` method, and it says its own JSON Schema.
+
+```ts
+export function json_schema_validator(input: JsonSchema, output?: JsonSchema, calls?: string[]): ChoValidator;
+```
+
+### Usage {#json_schema_validator-usage}
+
+```ts
+const calls: string[] = [];
+const amount = json_schema_validator({ type: "string" }, { type: "number" }, calls);
+const schemas = new Schemas("draft-07", undefined, debuglog("test"));
+assert.deepEqual(schemas.of(amount, "output", "the reply"), { type: "number" });
+assert.deepEqual(calls, ["output draft-07"]);
+```
+
 ## legacy {#symbol-legacy}
 
 Apply a method decorator the legacy / Bun way.
@@ -150,6 +191,22 @@ decorator(fn, method_context(name, flags, metadata));
 ```
 
 [Usage in core/utils/test_utils.ts](https://github.com/cho-js/cho/blob/30ad35bc87200c47e829d909c582887fc2c055aa/core/utils/test_utils.ts#L98)
+
+## parse_validator {#symbol-parse_validator}
+
+A validator with no schema: an object with a `parse` method, which gives
+every value as it is.
+
+```ts
+export function parse_validator(): ChoValidator;
+```
+
+### Usage {#parse_validator-usage}
+
+```ts
+const schemas = new Schemas("draft-07", undefined, debuglog("test"));
+assert.equal(schemas.of(parse_validator(), "input", "the value"), undefined);
+```
 
 ## tc39 {#symbol-tc39}
 

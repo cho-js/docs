@@ -1,3 +1,7 @@
+---
+description: "How to get help with a chō application, what to include in an issue, and how to support the project."
+---
+
 # Support
 
 ## Professional support

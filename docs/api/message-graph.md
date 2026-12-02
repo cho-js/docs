@@ -1,10 +1,11 @@
 ---
 outline: 2
+description: "API reference of @chojs/message/graph: every export of the entry point, each with a usage example."
 ---
 
 # @chojs/message/graph
 
-Walk the feature tree to find controller methods, argument readers and contracts. Use `printEndpoints(app, { types: ["message"] })` from `@chojs/dev` to look up a final topic. [Inspect message subscriptions](/message/graph) · [Browse all packages](/api/)
+Walk the feature tree to find controller methods, argument readers and contracts. Use `printEndpoints(app, { types: ["message"] })` from [`@chojs/dev`](/api/dev) to look up a final topic. [Inspect message subscriptions](/message/graph) · [Browse all packages](/api/)
 
 ## Graph nodes
 
@@ -16,20 +17,33 @@ Walk the feature tree to find controller methods, argument readers and contracts
 | `ControllerRef` | Its resolved `instance` and subscribed `methods` |
 | `MethodRef` | Method name, bound handler, argument readers, validation coverage and optional contract |
 
-## Also exported here
+## is_contract {#symbol-is_contract}
 
-These declarations share their implementation with another entry point. Each link opens the full declaration.
+Whether a value is a contract made by `contract`, of any copy of the
+package.
 
-[`AppRef`](/api/message#symbol-AppRef), [`ChoMessageArg`](/api/message#symbol-ChoMessageArg), [`ChoMessageArgInfo`](/api/message#symbol-ChoMessageArgInfo), [`ChoMessageArgSource`](/api/message#symbol-ChoMessageArgSource), [`ChoMessageContext`](/api/message#symbol-ChoMessageContext), [`ChoMessageErrorHandlerFn`](/api/message#symbol-ChoMessageErrorHandlerFn), [`ChoMessageHandler`](/api/message#symbol-ChoMessageHandler), [`ChoMessageMiddlewareFn`](/api/message#symbol-ChoMessageMiddlewareFn), [`ChoMessageNext`](/api/message#symbol-ChoMessageNext), [`ChoIssue`](/api/core#symbol-ChoIssue), [`ChoValidator`](/api/core#symbol-ChoValidator), [`Contract`](/api/message#symbol-Contract), [`ControllerRef`](/api/message#symbol-ControllerRef), [`ErrorHandlerRef`](/api/message#symbol-ErrorHandlerRef), [`FeatureRef`](/api/message#symbol-FeatureRef), [`MethodRef`](/api/message#symbol-MethodRef), [`NodeRef`](/api/message#symbol-NodeRef)
+The name is in `snake_case`: in chō that marks an internal function, which carries no compatibility promise.
 
-## Read documentation metadata
+```ts
+export function is_contract(value: unknown): value is Contract;
+```
 
-Feature, controller and handler nodes expose their local `doc: ChoMessageDoc`, defaulting to an empty object. `ChoMessageDocReply` describes a documented reply. Use the [message decorator](/api/message#symbol-Doc) to supply metadata. For utilities that accept unknown inputs, `is_contract(value)` narrows a value to a chō contract:
+### Usage {#is_contract-usage}
 
 ```ts
 import { is_contract } from "@chojs/message/graph";
 
-function topicOf(value: unknown) {
-  if (is_contract(value)) return value.topic;
+function topicOf(value: unknown): string | undefined {
+  return is_contract(value) ? value.topic : undefined;
 }
 ```
+
+## Also exported here
+
+These declarations share their implementation with another entry point. Each link opens the full declaration.
+
+[`AppRef`](/api/message#symbol-AppRef), [`ChoMessageArg`](/api/message#symbol-ChoMessageArg), [`ChoMessageArgInfo`](/api/message#symbol-ChoMessageArgInfo), [`ChoMessageArgSource`](/api/message#symbol-ChoMessageArgSource), [`ChoMessageContext`](/api/message#symbol-ChoMessageContext), [`ChoMessageDoc`](/api/message#symbol-ChoMessageDoc), [`ChoMessageDocReply`](/api/message#symbol-ChoMessageDocReply), [`ChoMessageErrorHandlerFn`](/api/message#symbol-ChoMessageErrorHandlerFn), [`ChoMessageHandler`](/api/message#symbol-ChoMessageHandler), [`ChoMessageMiddlewareFn`](/api/message#symbol-ChoMessageMiddlewareFn), [`ChoMessageNext`](/api/message#symbol-ChoMessageNext), [`ChoIssue`](/api/core#symbol-ChoIssue), [`ChoValidator`](/api/core#symbol-ChoValidator), [`Contract`](/api/message#symbol-Contract), [`ControllerRef`](/api/message#symbol-ControllerRef), [`ErrorHandlerRef`](/api/message#symbol-ErrorHandlerRef), [`FeatureRef`](/api/message#symbol-FeatureRef), [`MethodRef`](/api/message#symbol-MethodRef), [`NodeRef`](/api/message#symbol-NodeRef)
+
+## Read documentation metadata
+
+Feature, controller and handler nodes expose their local `doc: ChoMessageDoc`, defaulting to an empty object. `ChoMessageDocReply` describes a documented reply. The `@Doc` decorator of [`@chojs/message`](/api/message) supplies the metadata: see [Publish a message catalog with AsyncAPI](/message/asyncapi).

@@ -1,26 +1,20 @@
+---
+description: Check on a local Kafka broker what the chō adapter does with a failing record, read its dead letter and inspect the committed offsets of the group.
+---
+
 # Verify Kafka delivery and retries
 
-Use a disposable local broker to check the parts an in-memory subscription test cannot cover. This walkthrough sends one valid inventory event, then a bad record, and inspects what the adapter committed. It uses the worker and options from [Consume inventory events from Kafka](/message/kafka).
+Use a local broker to check the parts an in-memory subscription test cannot cover: retries, the dead letter and the committed offsets. This walkthrough continues [Consume inventory events from Kafka](/message/kafka). It sends a record the handler accepts and one it refuses, and inspects what the adapter committed.
 
-## 1. Create two local topics
+## 1. Start from the Kafka page
 
-With Docker installed and port 9092 available, start the single-node broker used in chō's Kafka integration tests. Bind it to the local interface.
+Do steps 1 to 4 of the Kafka page. They leave three things running or in place:
 
-```sh
-docker run -d --rm --name cho-docs-kafka -p 127.0.0.1:9092:9092 apache/kafka:4.1.0
-```
+- the broker `cho-docs-kafka` on `127.0.0.1:9092`, whose log has the line `Kafka Server started`;
+- the topics `books.received` and `books.received.failed`, each with one partition, so the offsets below are easy to follow;
+- `worker.ts`, running with the group `inventory`, `retries: 2` and `deadLetter: (topic) => topic + ".failed"`, after it printed `Reading books.received`.
 
-Wait for Kafka to finish startup. From a POSIX shell, run:
-
-```sh
-for topic in books.received books.received.failed; do
-  docker exec cho-docs-kafka /opt/kafka/bin/kafka-topics.sh \
-    --bootstrap-server localhost:9092 --create --if-not-exists \
-    --topic "$topic" --partitions 1 --replication-factor 1
-done
-```
-
-Each topic has one partition so the offset changes below are easy to follow. Start `worker.ts` using the [command for your runtime](/message/kafka#start-the-consumer) and leave it running.
+The numbers on this page are those of a fresh topic. If you published in step 5 of the Kafka page, each offset below is higher by the records already sent.
 
 ## 2. Publish a valid and an invalid shipment
 
@@ -30,7 +24,13 @@ printf '%s\n' '{"isbn":"9780140268867"}' '{"isbn":17}' | \
     --bootstrap-server localhost:9092 --topic books.received
 ```
 
-The worker prints the valid ISBN. The second record fails its input check. With `retries: 2` it gets an initial attempt and two retries. Read the dead letter:
+The worker prints one line, for the first record.
+
+```text
+Received 9780140268867 on books.received
+```
+
+The second record fails the handler's check. With `retries: 2` it gets a first attempt and two retries, 500 ms apart, and prints nothing. The adapter then publishes it to `books.received.failed`. Read that dead letter:
 
 ```sh
 docker exec cho-docs-kafka /opt/kafka/bin/kafka-console-consumer.sh \
@@ -38,7 +38,7 @@ docker exec cho-docs-kafka /opt/kafka/bin/kafka-console-consumer.sh \
   --from-beginning --max-messages 1 --property print.headers=true
 ```
 
-Expect the original `{"isbn":17}` payload and diagnostic headers including `cho-topic:books.received`, `cho-group:inventory` and `cho-attempts:3`. The adapter commits the source record after dead-letter publication succeeds.
+Expect the original `{"isbn":17}` payload and the diagnostic headers, among them `cho-topic:books.received`, `cho-group:inventory`, `cho-attempts:3` and `cho-error:Expected a string isbn`. The adapter commits the source record after the dead letter is published.
 
 ## 3. Inspect the group's progress
 
@@ -47,24 +47,59 @@ docker exec cho-docs-kafka /opt/kafka/bin/kafka-consumer-groups.sh \
   --bootstrap-server localhost:9092 --describe --group inventory
 ```
 
-For a fresh topic containing just these two records, wait for `CURRENT-OFFSET` to reach `2` and `LAG` to reach `0`. Stop the worker with Ctrl+C, then start it again with the same group. A new valid record should be handled once it arrives. The two earlier records already have committed offsets.
+For a fresh topic that holds these two records, wait for `CURRENT-OFFSET` to reach `2` and `LAG` to reach `0`. Stop the worker with Ctrl+C, then start it again with the same group. It prints `Reading books.received` and no `Received` line: the two records have committed offsets, and `from: "earliest"` applies only to a group with none. A new valid record is handled once it arrives.
 
-If the dead-letter consumer waits indefinitely, check the worker's broker address, group membership and selected [`@Catch`](/api/message#symbol-Catch) policy. A handler that settles an error with `true` or a fallback reply bypasses the adapter's retries and dead-letter publication. Enable `CHO_DEBUGLOG=cho:message,cho:kafka` before starting the worker to inspect that distinction.
+A moving offset tells you that a record was settled, as handled or as a dead letter. It cannot tell you whether the write of the handler succeeded. Check the side effect, or the dead-letter topic, as well as the committed position.
 
-Stop the worker and run `docker stop cho-docs-kafka` to discard the local broker and its temporary data.
+## 4. When the dead letter does not arrive
 
-## Check the adapter on your runtime
+If the dead-letter consumer waits without printing, check these in order:
 
-From the chō checkout with dependencies installed, run `tools/brokers.sh start kafka` on a machine with Docker and port 9092 free. Choose one command below to exercise the real-broker tests, including committed offsets, retries, partition ordering and consumer group rebalancing. Setting `KAFKA_BROKERS` enables the integration suite.
+- The worker's `brokers` address and its `groupId`.
+- An error handler. A [`@Catch`](/api/message#symbol-Catch) or `onError` that settles the error with `true` or a fallback reply bypasses the retries and the dead letter: the record is committed as handled.
+- The worker's terminal. Without a `deadLetter` option, or when the dead letter cannot be sent, the consumer stops with [`CHO_KAFKA_NO_DEAD_LETTER`](/reference/error-codes#CHO_KAFKA_NO_DEAD_LETTER) or [`CHO_KAFKA_DEAD_LETTER_FAILED`](/reference/error-codes#CHO_KAFKA_DEAD_LETTER_FAILED), and the process ends with that error.
+
+To see each attempt, start the worker with the debug log on. [Trace routing, injection and delivery](/reference/debugging) has the variable.
 
 ::: code-group
 
-```sh [Node.js]
-KAFKA_BROKERS=localhost:9092 npx tsx --test vendor/kafka/kafka_test.ts
+```sh [Deno]
+CHO_DEBUGLOG=cho:message,cho:kafka deno run --allow-read --allow-net --allow-env worker.ts
 ```
 
+```sh [Node.js]
+CHO_DEBUGLOG=cho:message,cho:kafka npx tsx worker.ts
+```
+
+```sh [Bun]
+CHO_DEBUGLOG=cho:message,cho:kafka bun run worker.ts
+```
+
+:::
+
+Stop the worker and run `docker stop cho-docs-kafka` to discard the local broker and its data.
+
+## Check the adapter on your runtime
+
+This section is optional and needs the chō repository, because the tests of the adapter are not part of the published package. They cover committed offsets, retries, the order of a partition and the rebalancing of a group, against a real broker. chō's CI runs them on Node.js. Run them yourself before you rely on the adapter on Deno or Bun, or after you upgrade the client library.
+
+```sh
+git clone https://github.com/cho-js/cho.git
+cd cho
+deno install
+tools/brokers.sh start kafka
+```
+
+`tools/brokers.sh` needs Docker and port 9092 free. It starts a broker named `cho-kafka` and waits until it is ready. Setting `KAFKA_BROKERS` turns the broker tests on. The Node.js command needs `tsx` on the path.
+
+::: code-group
+
 ```sh [Deno]
-KAFKA_BROKERS=localhost:9092 deno test --allow-read --allow-net --allow-env vendor/kafka/kafka_test.ts
+KAFKA_BROKERS=localhost:9092 deno test --allow-all vendor/kafka/kafka_test.ts
+```
+
+```sh [Node.js]
+KAFKA_BROKERS=localhost:9092 npx tsx --test vendor/kafka/kafka_test.ts
 ```
 
 ```sh [Bun]
@@ -73,8 +108,4 @@ KAFKA_BROKERS=localhost:9092 bun test --timeout 120000 vendor/kafka/kafka_test.t
 
 :::
 
-Run `docker stop cho-kafka` to remove the test broker started by the helper. To save CI time, the project runs the Kafka integration suite against a real broker on Node.js only. The same suite runs locally on all three server runtimes. CI runs the broker-independent Kafka tests and the real NATS/JetStream suite on Node.js, Deno and Bun. Cloudflare Workers has its own [workerd test job](/guide/cloudflare-workers#what-runs-in-workerd).
-
-## Interpret group progress
-
-Compare the topic's last offset with the group's committed offset after the valid delivery. For a failed delivery, inspect the dead-letter record as well as the committed position. A moving offset alone cannot tell you whether the business write succeeded.
+Run `tools/brokers.sh stop` to remove the test broker. The tests that need no broker, and the NATS and JetStream tests against a real server, run in CI on Node.js, Deno and Bun. Cloudflare Workers has its own [workerd test job](/guide/cloudflare-workers#what-runs-in-workerd).

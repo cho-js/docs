@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
+import { test } from "node:test";
 import { createApp } from "./app.ts";
 
-Deno.test("a created book is readable at its Location", async () => {
+test("a created book is readable at its Location", async () => {
   const app = await createApp();
   try {
     const url = "http://library/api/books";

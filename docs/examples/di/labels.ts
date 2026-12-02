@@ -1,4 +1,4 @@
-import { Injectable, Injector, Module, provider, token } from "@chojs/core";
+import { ChoWeb, Controller, Get, Module, provider, token } from "@chojs/web";
 
 // #region value
 const BRANCH = token<string>("library branch");
@@ -45,23 +45,39 @@ const batchProvider = provider({
 // #endregion factory
 
 // #region consumer
-@Injectable([PRINT_BATCH])
+@Controller({
+  route: "returns",
+  dependencies: [PRINT_BATCH, PRINTER, RETURNS_PRINTER],
+})
 class ReturnsDesk {
-  constructor(readonly labelsFor: (titles: readonly string[]) => string[]) {}
+  constructor(
+    readonly labelsFor: (titles: readonly string[]) => string[],
+    readonly printer: LabelPrinter,
+    readonly returnsPrinter: LabelPrinter,
+  ) {}
+
+  @Get("label")
+  label() {
+    return {
+      label: this.labelsFor(["The Odyssey"])[0],
+      samePrinter: this.printer === this.returnsPrinter,
+    };
+  }
 }
 
 @Module({
-  providers: [branchProvider, printerProvider, returnsPrinterProvider, batchProvider, ReturnsDesk],
+  providers: [branchProvider, printerProvider, returnsPrinterProvider, batchProvider],
+  controllers: [ReturnsDesk],
 })
 class Library {}
 
-const injector = new Injector(Library);
+const app = await ChoWeb.create(Library);
 try {
-  const desk = await injector.resolve(ReturnsDesk);
-  console.log(desk.labelsFor(["The Odyssey"])[0]);
-  const printer = await injector.resolve(PRINTER);
-  console.log(printer === await injector.resolve(RETURNS_PRINTER));
+  const response = await app.handler(new Request("http://library/returns/label"));
+  const { label, samePrinter } = await response.json();
+  console.log(label);
+  console.log(samePrinter);
 } finally {
-  await injector.dispose();
+  await app.close();
 }
 // #endregion consumer

@@ -1,8 +1,13 @@
 ---
 outline: 2
+description: "API reference of @chojs/core: every export of the entry point, each with a usage example."
 ---
 
 # @chojs/core
+
+::: warning Internal package
+`@chojs/core` is internal: it is the foundation the chō packages are built on. An application does not import it. It imports from [`@chojs/web`](/api/web), [`@chojs/command`](/api/command) or [`@chojs/message`](/api/message), which re-export everything an application needs from the core. This page is for authors of extensions and adapters. The functions of the core are named in `snake_case`, which in chō marks an internal API: they carry no compatibility promise, and can change in any release, without a major version.
+:::
 
 Start with a class provider, then introduce a token when a consumer needs a configuration value or a replaceable dependency. [Construct and share services](/di/overview) · [Browse all packages](/api/)
 

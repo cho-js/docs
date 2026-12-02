@@ -1,5 +1,6 @@
 ---
 outline: 2
+description: "API reference of @chojs/message: every export of the entry point, each with a usage example."
 ---
 
 # @chojs/message
@@ -585,6 +586,89 @@ export type ChoMessageContractDecorator<Request, Reply> = {
 ```
 
 [Usage in message/contract.ts](https://github.com/cho-js/cho/blob/30ad35bc87200c47e829d909c582887fc2c055aa/message/contract.ts#L67)
+
+## ChoMessageDoc {#symbol-ChoMessageDoc}
+
+The options of `@Doc`: what the code cannot tell about a handler, a
+controller or a feature module, for the documentation of the application.
+
+```ts
+export type ChoMessageDoc = {
+    readonly summary?: string;
+    readonly description?: string;
+    readonly reply?: ChoMessageDocReply;
+    readonly operationId?: string;
+    readonly tags?: readonly string[];
+    readonly hidden?: boolean;
+};
+```
+
+**`summary`** One line about what the handler does with the message. On a handler only.
+
+**`description`** A longer text. On a handler only.
+
+**`reply`** What the handler replies. On a handler only.
+
+**`operationId`** The id of the operation. On a handler only. Default, for what generates
+the documentation: the controller and the method,
+`OrdersController.created`.
+
+**`tags`** The tags of the handlers under it.
+
+**`hidden`** Whether it is left out of the documentation.
+
+### Usage {#ChoMessageDoc-usage}
+
+```ts
+const created: ChoMessageDoc = {
+  operationId: "orderCreated",
+  summary: "Reserve the stock of a new order",
+  tags: ["orders"],
+};
+
+@Controller({ topic: "orders" })
+class OrdersController {
+  @Doc(created)
+  @Subscribe("created")
+  reserve(ctx: ChoMessageContext) {
+    console.log(ctx.topic);
+  }
+}
+```
+
+## ChoMessageDocReply {#symbol-ChoMessageDocReply}
+
+What a handler replies, as documented with `@Doc`.
+
+```ts
+export type ChoMessageDocReply = {
+    readonly description?: string;
+    readonly schema?: ChoValidator;
+};
+```
+
+**`description`** What the reply means.
+
+**`schema`** The schema of the reply: a validator. It only documents: it is not run.
+A handler of a contract takes it from the contract.
+
+### Usage {#ChoMessageDocReply-usage}
+
+```ts
+const reply: ChoMessageDocReply = {
+  description: "The price, in cents",
+  schema: z.object({ price: z.number() }),
+};
+
+@Controller({ topic: "prices" })
+class PricesController {
+  @Doc({ summary: "The price of an order", reply })
+  @Subscribe("get")
+  get(ctx: ChoMessageContext) {
+    console.log(ctx.topic);
+  }
+}
+```
 
 ## ChoMessageErrorCode {#symbol-ChoMessageErrorCode}
 

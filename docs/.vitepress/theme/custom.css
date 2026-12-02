@@ -31,3 +31,12 @@ img[src*="/diagrams/"] { color-scheme: light; }
   height: auto;
   margin: 1.5rem auto;
 }
+
+/* Code is read too: the comments, the keywords of the light theme and the
+   name of the language keep a contrast of 4.5:1 with their background. The
+   themes of the highlighter give them less. */
+:root { --vp-code-lang-color: #59636e; }
+.dark { --vp-code-lang-color: #9aa4b2; }
+.shiki [style*="--shiki-light:#6A737D"] { --shiki-light: #57606a !important; }
+.shiki [style*="--shiki-dark:#6A737D"] { --shiki-dark: #8b949e !important; }
+.shiki [style*="--shiki-light:#D73A49"] { --shiki-light: #cf222e !important; }

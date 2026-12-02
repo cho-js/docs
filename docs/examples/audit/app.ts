@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import {
   ChoCommand, Controller, Main, Module, provider, token,
 } from "@chojs/command";
@@ -28,7 +29,7 @@ class Audit {
   providers: [
     provider({
       provide: READ_CATALOG,
-      factory: () => async () => (await Deno.readTextFile("catalog.txt"))
+      factory: () => async () => (await readFile("catalog.txt", "utf8"))
         .split(/\r?\n/).map((line) => line.trim()).filter(Boolean),
     }),
   ],
