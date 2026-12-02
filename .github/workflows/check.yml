@@ -20,6 +20,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # A translated page keeps the code, the heading ids and the links of the
+      # English one: only the prose differs.
+      - run: python3 scripts/check-locale.py zh
+      - run: python3 scripts/check-locale.py ja
 
   examples:
     # The pages include these files: one that no longer compiles is a page

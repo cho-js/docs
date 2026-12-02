@@ -192,26 +192,7 @@ More to know:
 - Register development and documentation routes (`devRoutes`, `openApi`) before calling `serve`, and report the `port` it returns, which differs from the requested one when you asked for `0`.
 - On Deno, `serve` needs `--allow-net`.
 - On Node.js, the URL of the `Request` is built from the `Host` header. A `Host` that is not a host with an optional port, such as `localhost/admin?`, is answered `400 Bad Request` before the application sees the request.
-- A `closeTimeout` that is not a whole number of milliseconds, or a `maxPayload` that is not a positive whole number, rejects with `CHO_WEB_INVALID_OPTION`. On a runtime other than the three, `serve` rejects with `CHO_WEB_NO_import { serve } from "@chojs/web/serve";
-import { createApp } from "./app.ts";
-
-const app = await createApp();
-const stop = new AbortController();
-const server = await serve(app, {
-  hostname: "127.0.0.1",
-  port: 0, // a free port
-  signal: stop.signal,
-  closeTimeout: 5_000,
-});
-console.log(server.runtime, server.hostname, server.port > 0);
-
-const response = await fetch(`http://${server.hostname}:${server.port}/api/books/42`);
-console.log(response.status, await response.text());
-
-await server.close(); // or stop.abort()
-await app.close();
-const late = await app.handler(new Request("http://library/api/books/42"));
-console.log(late.status, await late.text());R`.
+- A `closeTimeout` that is not a whole number of milliseconds, or a `maxPayload` that is not a positive whole number, rejects with `CHO_WEB_INVALID_OPTION`. On a runtime other than the three, `serve` rejects with `CHO_WEB_NO_SERVER`.
 - `serve` is a separate entry point so that an application that does not call it loads none of it. On Cloudflare Workers there is no listener to open: the entry module is `export default { fetch: app.handler }`. [Serve an HTTP application on Cloudflare Workers](/guide/cloudflare-workers)
 - You can still call the runtime's own server: `Deno.serve(app.handler)` or `Bun.serve({ fetch: app.handler })`. For WebSocket routes on your own Bun or Node.js server, `@chojs/web/serve` exports `bunOptions(app)` and `nodeUpgrade(app)`. [`@chojs/web/serve`](/api/web-serve)
 

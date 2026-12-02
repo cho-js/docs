@@ -1,4 +1,7 @@
+import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import type { DefaultTheme } from "vitepress";
+import { type LocaleKey, locales } from "./i18n";
 
 // The text of an entry is the title of its page, or a shorter form of it.
 // A page has one name: a link in a page uses the title too.
@@ -339,3 +342,56 @@ export const sidebar: DefaultTheme.Sidebar = {
   "/reference/": reference,
   "/advanced/": reference,
 };
+
+// --- The sidebars of a translated language ---------------------------------
+
+/** The file of a page of a language, when the page is translated. */
+function page_file(locale: LocaleKey, link: string): string | undefined {
+  const path = link.endsWith("/") ? `${link}index` : link;
+  const file = fileURLToPath(new URL(`../${locale}${path}.md`, import.meta.url));
+  return existsSync(file) ? file : undefined;
+}
+
+/** The title of a page: its first heading, without its id and its backticks. */
+function page_title(file: string): string | undefined {
+  const heading = /^# (.+)$/m.exec(readFileSync(file, "utf8"))?.[1];
+  return heading?.replace(/\s*\{#[^}]*\}\s*$/, "").replaceAll("`", "").trim();
+}
+
+/**
+ * A sidebar in a language. An entry of a translated page takes the title of
+ * that page and leads to it. Any other entry (the API pages) stays as it is,
+ * and leads to the English page.
+ */
+function translate(
+  items: DefaultTheme.SidebarItem[],
+  locale: LocaleKey,
+): DefaultTheme.SidebarItem[] {
+  return items.map((item) => {
+    if (item.items) {
+      return {
+        ...item,
+        text: locales[locale].groups[item.text ?? ""] ?? item.text,
+        items: translate(item.items, locale),
+      };
+    }
+    const file = item.link ? page_file(locale, item.link) : undefined;
+    return file
+      ? { ...item, text: page_title(file) ?? item.text, link: `/${locale}${item.link}` }
+      // A page in English only: its entry is translated, its link is kept.
+      : { ...item, text: locales[locale].groups[item.text ?? ""] ?? item.text };
+  });
+}
+
+/** The sidebars of a language, by the folders of its pages. */
+export function localized_sidebar(locale: LocaleKey): DefaultTheme.Sidebar {
+  const translated = new Map<unknown, DefaultTheme.SidebarItem[]>();
+  const result: DefaultTheme.Sidebar = {};
+  for (const [key, items] of Object.entries(sidebar)) {
+    if (key === "/api/") continue; // the API pages are in English only
+    const list = items as DefaultTheme.SidebarItem[];
+    if (!translated.has(list)) translated.set(list, translate(list, locale));
+    result[`/${locale}${key}`] = translated.get(list)!;
+  }
+  return result;
+}

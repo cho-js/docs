@@ -1,0 +1,290 @@
+{
+ "/about": [
+  "关于 chō"
+ ],
+ "/adapters/": [
+  "选择 HTTP 适配器"
+ ],
+ "/adapters/cho": [
+  "配置内置路由器"
+ ],
+ "/adapters/custom": [
+  "实现 HTTP 链接器"
+ ],
+ "/adapters/fastify": [
+  "用 Fastify 提供 chō 路由"
+ ],
+ "/adapters/hono": [
+  "用 Hono 提供 chō 路由"
+ ],
+ "/adapters/middlewares": [
+  "内置中间件（`@chojs/vendor-cho`）"
+ ],
+ "/advanced/cho-module": [
+  "为带装饰器的方法构建运行器"
+ ],
+ "/advanced/core": [
+  "直接使用注入器"
+ ],
+ "/advanced/inspect-application": [
+  "检查应用"
+ ],
+ "/advanced/internals": [
+  "追踪入口从声明到分发的过程"
+ ],
+ "/command/": [
+  "命令如何运行"
+ ],
+ "/command/application": [
+  "嵌入或启动命令应用"
+ ],
+ "/command/commands": [
+  "选择命令布局"
+ ],
+ "/command/errors": [
+  "报告失败和退出码"
+ ],
+ "/command/file-audit": [
+  "构建目录审计命令"
+ ],
+ "/command/flags": [
+  "解析标志和位置参数"
+ ],
+ "/command/help": [
+  "编写与 CLI 一致的帮助"
+ ],
+ "/command/middlewares": [
+  "包裹一次命令调用"
+ ],
+ "/command/prompts": [
+  "在终端中提问"
+ ],
+ "/command/quick-start": [
+  "构建一个书架标签 CLI"
+ ],
+ "/command/shipping": [
+  "发布 CLI"
+ ],
+ "/command/testing": [
+  "测试 CLI 契约"
+ ],
+ "/contact": [
+  "联系"
+ ],
+ "/di/configured-modules": [
+  "为应用配置库模块"
+ ],
+ "/di/lifecycle": [
+  "依赖的初始化与释放"
+ ],
+ "/di/modules": [
+  "跨模块共享提供者"
+ ],
+ "/di/overview": [
+  "把服务注入控制器"
+ ],
+ "/di/providers": [
+  "用令牌和工厂提供值"
+ ],
+ "/di/recipes/bindings": [
+  "提供值、类、别名或工厂"
+ ],
+ "/di/recipes/lifetimes": [
+  "共享实例或每次操作创建一个"
+ ],
+ "/guide/architecture": [
+  "模块、依赖与分发"
+ ],
+ "/guide/cloudflare-workers": [
+  "在 Cloudflare Workers 上提供 HTTP 应用"
+ ],
+ "/guide/create-workspace": [
+  "用 chō CLI 创建工作区"
+ ],
+ "/guide/decorators": [
+  "配置装饰器"
+ ],
+ "/guide/environment": [
+  "跨运行时读取配置"
+ ],
+ "/guide/generate": [
+  "生成控制器、服务或模块"
+ ],
+ "/guide/getting-started": [
+  "搭建 chō 项目"
+ ],
+ "/guide/introduction": [
+  "chō 应用的组成方式"
+ ],
+ "/guide/migration-from-nestjs": [
+  "从 NestJS 迁移到 chō"
+ ],
+ "/guide/runtimes": [
+  "在你的平台上运行 chō"
+ ],
+ "/guide/standard-schema": [
+  "在应用边界使用同一个模式（schema）"
+ ],
+ "/guide/three-entry-points": [
+  "通过 HTTP、CLI 和消息公开同一个 catalog"
+ ],
+ "/guide/upgrade-notes": [
+  "升级说明"
+ ],
+ "/guide/workspace-projects": [
+  "添加并运行工作区项目"
+ ],
+ "/message/": [
+  "消息如何在 chō 中流转"
+ ],
+ "/message/adapters": [
+  "把消息代理连接到已编译的订阅"
+ ],
+ "/message/application": [
+  "启动消费者、向它投递并关闭它"
+ ],
+ "/message/arguments": [
+  "读取并校验消息参数"
+ ],
+ "/message/asyncapi": [
+  "为消息消费者发布 AsyncAPI 文档"
+ ],
+ "/message/contracts": [
+  "在服务之间共享消息契约"
+ ],
+ "/message/error-handling": [
+  "决定失败的投递是否已结算"
+ ],
+ "/message/graph": [
+  "检查消息订阅"
+ ],
+ "/message/handlers": [
+  "读取并处理一次投递"
+ ],
+ "/message/jetstream": [
+  "用 NATS JetStream 投递库存事件"
+ ],
+ "/message/kafka": [
+  "从 Kafka 消费库存事件"
+ ],
+ "/message/kafka-check": [
+  "验证 Kafka 的投递与重试"
+ ],
+ "/message/middlewares": [
+  "包装消息处理"
+ ],
+ "/message/nats": [
+  "通过 NATS 向服务请求回复"
+ ],
+ "/message/quick-start": [
+  "接收一条库存消息"
+ ],
+ "/message/replies": [
+  "从订阅返回回复"
+ ],
+ "/message/testing": [
+  "不经消息代理测试订阅"
+ ],
+ "/message/topics": [
+  "为主题命名"
+ ],
+ "/message/transports": [
+  "比较投递和回复的支持情况"
+ ],
+ "/message/with-web": [
+  "在 HTTP 和消息之间共享存储"
+ ],
+ "/recipes/": [
+  "HTTP 实例"
+ ],
+ "/recipes/downloads": [
+  "发送文件供下载"
+ ],
+ "/recipes/proxy": [
+  "把目录查询转发到上游服务"
+ ],
+ "/recipes/shutdown": [
+  "在释放资源之前排空 HTTP 请求"
+ ],
+ "/recipes/streaming": [
+  "在记录可用时流式传输响应"
+ ],
+ "/recipes/uploads": [
+  "接收 multipart 文件上传"
+ ],
+ "/reference/command": [
+  "命令 API 参考"
+ ],
+ "/reference/compatibility": [
+  "运行时兼容性"
+ ],
+ "/reference/debugging": [
+  "跟踪路由、注入和投递"
+ ],
+ "/reference/error-codes": [
+  "错误代码"
+ ],
+ "/reference/errors": [
+  "诊断应用故障"
+ ],
+ "/reference/message": [
+  "消息 API 参考"
+ ],
+ "/reference/web": [
+  "HTTP API 参考"
+ ],
+ "/support": [
+  "支持"
+ ],
+ "/web/": [
+  "HTTP 请求的生命周期"
+ ],
+ "/web/api-docs": [
+  "为工具描述 HTTP API"
+ ],
+ "/web/application": [
+  "创建并运行 HTTP 应用"
+ ],
+ "/web/arguments": [
+  "把请求数据绑定到方法参数"
+ ],
+ "/web/context": [
+  "读取请求上下文"
+ ],
+ "/web/error-handling": [
+  "把路由失败转换为 HTTP 响应"
+ ],
+ "/web/example": [
+  "构建可写入的图书目录"
+ ],
+ "/web/middlewares": [
+  "围绕路由运行中间件"
+ ],
+ "/web/mounted-routes": [
+  "使用 `@chojs/dev` 检查路由"
+ ],
+ "/web/openapi": [
+  "发布 OpenAPI 文档"
+ ],
+ "/web/quick-start": [
+  "以 JSON 返回一本书"
+ ],
+ "/web/responses": [
+  "设置响应状态、响应体和响应头"
+ ],
+ "/web/routing": [
+  "将方法映射到 URL"
+ ],
+ "/web/sse": [
+  "发送服务器发送事件"
+ ],
+ "/web/testing": [
+  "在内存中测试 HTTP 应用"
+ ],
+ "/web/validation": [
+  "校验并转换输入"
+ ],
+ "/web/websockets": [
+  "添加 WebSocket 端点"
+ ]
+}
