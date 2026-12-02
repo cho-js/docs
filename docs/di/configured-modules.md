@@ -1,6 +1,6 @@
 # Configure a library module for an application
 
-A label printer used by several libraries needs a branch name. Let the library own the printer and its default settings, and let each application supply the settings for its deployment. The [`configure`](/api/core#symbol-configure) helper is included in chō 3.6.0.
+Use [`configure`](/api/core#symbol-configure) to supply application-specific settings to a module. In this example, `LabelsModule` registers a printer and a default branch name. The application overrides the branch and reuses the printer class.
 
 ## Publish a default
 
@@ -59,7 +59,7 @@ try {
 }
 ```
 
-The replacement matches the original provider by token. The configured class inherits the module's controllers, exports, middleware and options. If the replacement factory needs a settings service, include its module in `imports` on the same `configure` call and put the service in the provider's `deps`. Its module must export that service.
+The replacement matches the original provider by token. The configured class inherits the module's controllers, exports, middleware and options. If the replacement factory needs a settings service, include its module in `imports` on the same `configure` call and list the service’s token in the provider’s `deps`. The imported module must export that token.
 
 ## Decide which consumers share the instance
 

@@ -1,6 +1,6 @@
 # Inspect an application
 
-Use `@chojs/dev` to answer two questions during development: which operations does the application expose, and which modules and providers implement them? Starting from a root module reads the decorator metadata without opening a listener, connecting to a broker or running provider factories.
+`@chojs/dev` lists the handlers an application exposes and shows how their modules and dependencies are connected. Pass the root module to inspect its decorator metadata without starting the application or invoking provider factories.
 
 Add the development tools to the project you want to inspect.
 

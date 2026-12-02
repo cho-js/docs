@@ -1,8 +1,8 @@
-# Initialize and release providers
+# Dependency initialization and disposal
 
-A provider declaration has one cached result per injector. Concurrent resolutions share its creation. Dependencies finish before the factory or constructor that consumes them. A failed creation is cached as well, so build a fresh application when retrying failed initialization.
+The injector caches one result per provider declaration. Concurrent lookups share the same initialization. The injector resolves the declared dependencies before calling a factory or constructor. It also caches initialization failures. To retry initialization after a failure, create a fresh application.
 
-| Entry point | When chō checks the graph | When provider code runs |
+| Entry point | When chō checks the graph | When the injector constructs values |
 | --- | --- | --- |
 | `await ChoWeb.create(App)` | During creation | During initialization, before serving |
 | `ChoCommand.create(App)` | During creation | On demand for the selected command |
@@ -11,7 +11,7 @@ A provider declaration has one cached result per injector. Concurrent resolution
 
 ## Give resources a disposer
 
-Wrap acquired resources in values with `[Symbol.asyncDispose]()` or `[Symbol.dispose]()`. For example, a factory can return an open file along with the behavior that uses it. This Deno provider releases the handle when the injector closes.
+The injector calls `[Symbol.asyncDispose]()` or `[Symbol.dispose]()` on resolved values that implement either method. Here the factory returns the promise from `Deno.open`. A consumer of `AUDIT` receives the open file. When the injector closes, it calls the file’s disposer to release the handle.
 
 ```ts
 import { provider, token } from "@chojs/web";

@@ -1,6 +1,6 @@
 # Share providers across modules
 
-Split the application where ownership changes. A catalog module can own a store and its connection settings. A reporting module that imports the catalog only needs the store's public API.
+A module controls which dependency tokens other modules can resolve. In this example, the catalog module exports the `Catalog` token and keeps its branch setting private. The reporting module imports the catalog module to use the store.
 
 ## Scope rules
 
@@ -41,7 +41,7 @@ Importing the same module through two paths shares its declarations. Registering
 
 ## Add a controller
 
-Register a controller in the `controllers` list of the module that owns its entry points. Register its services in `providers` or import them from another module. A module's own constructor can request its visible providers with `dependencies`.
+Register a controller in the `controllers` list of the module that owns its entry points. Register its services in `providers` or import them from another module. A module can list visible tokens in `dependencies` to receive their resolved values in its own constructor.
 
 Module imports control visibility. For a URL segment shared across independently imported features use the web application's `prefix`. For a common topic namespace use the message application's `prefix`. [HTTP routing](/web/routing) · [Message topics](/message/topics)
 

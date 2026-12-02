@@ -41,7 +41,7 @@ class Books {
 
 - Request `/books/42?edition=second`. The upstream receives `/v1/books/42?edition=second`.
 - Return a `404` from the upstream. The client receives its status and body. A connection failure or an unexpected redirect produces `502`.
-- Only the selected query field and the configured `Accept` header are forwarded. If the upstream expects service credentials, obtain them from an injected configuration provider.
+- Only the selected query field and the configured `Accept` header are forwarded. If the upstream expects service credentials, obtain them from the configuration object passed to the controller.
 - The body passes through as a stream. The proxy owns the outgoing headers. Omitting upstream `Content-Length` and `Content-Encoding` avoids describing a representation that Fetch may already have decoded.
 
 For a route that also accepts a large request body, decide which media types, methods and size limits it supports before forwarding the stream. [Request bodies](/web/arguments) · [HTTP middleware](/adapters/middlewares)

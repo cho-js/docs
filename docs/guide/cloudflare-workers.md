@@ -11,7 +11,7 @@ cd examples/worker
 npx wrangler dev
 ```
 
-In a second terminal, request the greeting. The controller reads the `name` query parameter and an injected provider supplies the greeting from a Worker binding.
+In a second terminal, request the greeting. The controller reads the `name` query parameter and uses the greeting from its injected `Config` instance.
 
 ```console
 $ curl 'http://localhost:8787/hello?name=Ada'
@@ -38,7 +38,7 @@ keep_names = true
 BRANCH = "central"
 ```
 
-The provider reads a binding at module initialization. If creating a provider opens a connection or performs other I/O, [create the application on the first request](/guide/runtimes#cloudflare-workers) and reuse its promise for that isolate. For work that should continue after returning a response, import `waitUntil` from `cloudflare:workers` and pass it the promise while handling the request. With Hono, the [native context](/adapters/hono#forward-worker-bindings) can also expose the bindings and execution context.
+During `ChoWeb.create(Library)`, the injector constructs `BranchConfig`. Its `name` field reads the `BRANCH` binding, and the controller uses that value for each response. If a constructor or factory needs request-time I/O, [create the application on the first request](/guide/runtimes#cloudflare-workers) and reuse its promise for that isolate. For work that should continue after returning a response, import `waitUntil` from `cloudflare:workers` and pass it the promise while handling the request. With Hono, the [native context](/adapters/hono#forward-worker-bindings) can also expose the bindings and execution context.
 
 Keeping class and function names during bundling preserves controller names in logs, diagnostics and generated OpenAPI tags. For chō debug configuration, pass the relevant environment values to [`setEnv`](/guide/environment#supply-worker-bindings-before-startup) from `@chojs/web` before creating the application. [Debug logging](/reference/debugging)
 

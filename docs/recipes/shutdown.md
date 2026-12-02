@@ -1,6 +1,6 @@
-# Drain requests before closing providers
+# Drain HTTP requests before releasing resources
 
-A running HTTP service has two owners. The listener owns connections and the chō application owns provider instances. Stop the listener first so a request still using a store can complete before the store closes.
+The HTTP listener manages client connections. The application’s injector manages the lifetime of resolved services and resources such as database pools. Stop the listener first so a request still using a store can complete before the store closes.
 
 ## Install a shutdown handler
 
@@ -39,8 +39,8 @@ process.once("SIGTERM", stop);
 
 Start a request, send the process `SIGTERM` and watch the client. Work that completes within the deadline can return normally. For long-lived connections, have the handler observe `ctx.req.signal` and release subscriptions or cursors when the client disconnects.
 
-With Fastify, await `app.linked.instance.close()` to stop its native listener. If a message consumer borrows the web injector, close it and wait for its active deliveries before calling `app.close()`. [Provider disposal](/di/lifecycle) · [Sharing HTTP and message services](/message/with-web)
+With Fastify, await `app.linked.instance.close()` to stop its native listener. If a message consumer borrows the web injector, close it and wait for its active deliveries before calling `app.close()`. [Disposal of resolved values](/di/lifecycle) · [Sharing HTTP and message services](/message/with-web)
 
 ## Choose a drain timeout
 
-Start a request that takes longer than an ordinary catalog lookup, then initiate shutdown. Record whether it finishes before the configured timeout. Set the process supervisor's shutdown allowance to leave time for listener draining and provider disposal.
+Start a request that takes longer than an ordinary catalog lookup, then initiate shutdown. Record whether it finishes before the configured timeout. Set the process supervisor's shutdown allowance to leave time for active connections to drain and application resources to close.

@@ -1,6 +1,8 @@
 # Supply values with tokens and factories
 
-A class can serve as its own lookup key. For a configuration value, an interface or two separately configured instances of one class, create a typed token. Export the token from one file and import that same object everywhere you use it. Creating another token with the same description produces a different key.
+A **provider** declares how the injector obtains a value for a token. Register a class directly to use it as both token and constructor. Use `provider({ provide, deps, factory })` to supply a value from a factory. Calling `provider()` creates the declaration. The injector calls the factory when it resolves that declaration.
+
+Use a typed token for values such as configuration strings, interface implementations or two separately configured clients of the same class. Export and reuse the same token object. Two calls to `token()` produce different keys, even with identical descriptions.
 
 ## Build a provider from dependencies
 
@@ -33,7 +35,11 @@ class Printer {
 export class LabelsModule {}
 ```
 
-When chō creates `Printer` it resolves `LABEL_PREFIX` first. That factory receives the branch string and returns `"[CENTRAL]"`. A factory may return a promise. chō waits for it before constructing the consumer.
+1. `provide: BRANCH` binds the branch token to a factory that returns `"central"`. This factory needs no dependencies, so the declaration omits `deps`.
+2. `provide: LABEL_PREFIX` declares a second binding. Its `deps: [BRANCH]` tells the injector to resolve the branch and pass that string as the first argument to the factory. The result is `"[CENTRAL]"`.
+3. `Printer` in the module’s `providers` list registers the class under its own token. `@Injectable([LABEL_PREFIX])` declares its constructor argument. The resulting instance uses the prefix each time its `label(title)` method runs.
+
+A factory can also return a promise. The injector waits for the resolved value before passing it to a dependent factory or constructor.
 
 ## Match the declaration to the consumer
 

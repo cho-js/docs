@@ -30,7 +30,7 @@ import { HealthModule } from "./health.ts";
 export class Library {}
 ```
 
-The catalog's `createApp()` sets `prefix: "api"`, so `GET /api/health` returns `{"status":"ok"}`. A check that also needs a storage client can declare its provider in the controller's `dependencies`. [Controller dependencies](/di/overview)
+The catalog's `createApp()` sets `prefix: "api"`, so `GET /api/health` returns `{"status":"ok"}`. A check that also needs a storage client can list the client’s token in the controller's `dependencies`. [Controller dependencies](/di/overview)
 
 ## See the routes in the terminal and browser
 

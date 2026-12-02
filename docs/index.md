@@ -133,7 +133,7 @@ await serve(app.handler, { port: 3000 });
 <div class="cho-copy" data-r="left">
 <span class="cho-eyebrow">01 · One shape</span>
 <h2>Learn the pattern.<br><span class="cho-grad">Build your thing.</span></h2>
-<p>Modules, providers, controllers. The same three building blocks for an API, a CLI or a message consumer. Just change the decorator on the method.</p>
+<p>HTTP, command and message applications use the same module and dependency injection model. Each entry point has its own handler decorators and input types.</p>
 <div class="cho-packages">
 <a :href="withBase('/web/')"><span class="cho-package-icon" aria-hidden="true">↗</span><span><b>HTTP applications</b><code>@chojs/web</code></span><span class="cho-package-arrow" aria-hidden="true">→</span></a>
 <a :href="withBase('/command/')"><span class="cho-package-icon" aria-hidden="true">&gt;_</span><span><b>Command-line tools</b><code>@chojs/command</code></span><span class="cho-package-arrow" aria-hidden="true">→</span></a>
@@ -298,7 +298,7 @@ class Broken {
 <h2>Catch wiring errors.<br><span class="cho-grad">Before the first request.</span></h2>
 <p>The whole module graph is validated and linked once, when the application is created. A missing provider, a circular import or a duplicate route never waits for the first request.</p>
 <ul class="cho-ticks">
-<li>A provider can <code>await</code> a connection before its value is ready.</li>
+<li>A factory can open a connection asynchronously. The injector waits for the connection before passing it to a consumer.</li>
 <li>Everything that depends on it waits, with no <code>onInit</code> hook to write.</li>
 <li><code>close()</code> releases the instances in reverse order.</li>
 </ul>
@@ -334,7 +334,7 @@ UsersController.get and AdminController.find</span>
 </div>
 <div class="cho-bento">
 <a class="wide" :href="withBase('/web/middlewares')" data-r style="--d: 0"><small>@Middlewares · @Catch</small><h3>Middlewares and error handlers, at every level</h3><p>On a module, a controller or one method. As a function, or as a class the injector creates, with dependencies of its own.</p></a>
-<a class="wide" :href="withBase('/web/testing')" data-r style="--d: 1"><small>app.handler(new Request(…))</small><h3>Tests with no server, and no broker</h3><p>A request is a function call, and so is a message. Replace any provider with a fake, anywhere in the graph, with <code>overrides</code>.</p></a>
+<a class="wide" :href="withBase('/web/testing')" data-r style="--d: 1"><small>app.handler(new Request(…))</small><h3>Tests with no server, and no broker</h3><p>A request is a function call, and so is a message. Use <code>overrides</code> to register a factory that returns a test double for a dependency token.</p></a>
 <a :href="withBase('/web/arguments')" data-r style="--d: 0"><small>@Args · validate()</small><h3>Typed arguments, validated</h3><p>Declare what a handler reads from the request. Validate and transform inputs with Standard Schema libraries such as Zod, Valibot or ArkType.</p></a>
 <a :href="withBase('/web/sse')" data-r style="--d: 1"><small>@Sse</small><h3>Server-sent events</h3><p>A handler is an async generator. Each <code>yield</code> is an event, and a client that leaves ends the loop.</p></a>
 <a :href="withBase('/command/')" data-r style="--d: 2"><small>@Main · @Action</small><h3>Command lines that explain themselves</h3><p><code>--help</code> is generated from the flags each command declares. <code>run()</code> returns the exit code.</p></a>

@@ -1,6 +1,6 @@
 # Share a message contract between services
 
-A checkout service needs a shelf location from the catalog. Give both services the same contract so they agree on the subject, the request and the reply. The example uses a local sender first and then shows how to use the same client over NATS.
+A message contract defines the subject and the types of the request and reply. Both services import the same contract. The shelf lookup below uses a local sender first, then the same client over NATS.
 
 ## Define the lookup
 

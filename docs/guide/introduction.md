@@ -1,23 +1,25 @@
 # How chō applications fit together
 
-Think of a library that receives shipments, serves its catalog over HTTP and prints shelf labels from a terminal. All three operations need a catalog. Only one needs to know what an HTTP request looks like. In chō, **providers implement the work, controllers translate inputs, and modules decide which dependencies those controllers can use**. An application connects those declarations to a particular way of invoking the work.
+chō connects HTTP requests, command-line arguments and messages to decorated controller methods. Modules register the controllers and declare which dependencies are available to them.
+
+A **token** identifies a dependency. A **provider** tells the injector how to obtain the value for that token. For example, `providers: [Catalog]` registers the `Catalog` class as both the lookup key and the constructor. A controller that declares `dependencies: [Catalog]` receives the instance in its constructor.
 
 ![An HTTP @Get method, a CLI @Action and a message @Subscribe method each call Catalog.shelf through a declared dependency. Each independently created application owns its catalog instance.](/diagrams/catalog.svg)
 
-The catalog can answer “which shelf holds this book?” without knowing who asked. An HTTP controller can turn a missing book into a 404, a CLI action can return an exit code and a message subscriber can return a service reply. Reusing that service definition is independent of whether the three applications share a running instance.
+In the diagram, each controller calls the same service method, `catalog.shelf(id)`. The service looks up the shelf. The HTTP controller returns an HTTP response, the command returns an exit status and the subscriber returns a reply. Each independently created application has its own catalog instance.
 
-Read [modules, dependencies and dispatch](/guide/architecture) for the ownership model. Then follow the lifecycle for [an HTTP request](/web/), [a command invocation](/command/) or [a message delivery](/message/).
+See [modules, dependencies and dispatch](/guide/architecture) for the registration and injection code.
 
 ## Follow a book lookup from declaration to response
 
 <<< @/examples/web/app.ts
 
-1. **Declare the boundary.** `Library` owns the `Books` controller. The standard TypeScript decorators record the declarations as the classes are defined. A constructor dependency is listed explicitly, so the injector can resolve it without reflecting on emitted parameter types.
-2. **Create the application.** Calling `createApp()` starts from the root module. chō reads its imports, checks the dependency graph and composes the application prefix, controller route and method path. The HTTP linker registers `GET /api/books/:id` with the router.
-3. **Dispatch one input.** A Fetch request for `/api/books/42` matches this route. Its middleware runs around the handler. `@Args(Param("id"))` reads the captured string and supplies it as the first argument of `find`. The returned object becomes a JSON response.
-4. **Give the application an owner.** A server can receive thousands of requests through the same handler. Its owner closes the application when it has finished serving. The [shutdown recipe](/recipes/shutdown) shows how to drain requests before releasing providers.
+1. `@Controller({ route: "books" })` sets the base path. `@Get(":id")` registers `find` for GET requests at a path with one additional segment.
+2. `@Args(Param("id"))` passes the matched segment to `find` as a string. The method returns an object containing that ID and a fixed title.
+3. `@Module({ controllers: [Books] })` registers the controller. Calling `createApp()` builds the HTTP application from that module and adds the `api` prefix.
+4. A request to `GET /api/books/42` returns the JSON body `{"id":"42","title":"The Odyssey"}`. The application can handle subsequent requests until its owner [closes it](/recipes/shutdown).
 
-To connect this endpoint to a real catalog, move the lookup into an injectable class, register it in the module and list it in the controller's dependencies. Export that provider when a second module needs it. A request ID, a parsed flag and a message key belong to their individual invocations. Keep those values in the invocation context or pass them to the service as arguments. [Inject a service](/di/overview) · [Work with provider lifetimes](/di/recipes/lifetimes)
+To look up the actual title, register a catalog service in the module, declare `Catalog` as a constructor dependency of `Books`, and call the service from `find`. The catalog can be shared across requests. Pass the book ID as a method argument so each lookup uses the current request’s ID. [Inject a service](/di/overview)
 
 ## Choose the application by its input
 
@@ -41,4 +43,4 @@ Deno, Node.js, Bun and Cloudflare Workers are the four officially supported runt
 
 Start with [project setup](/guide/getting-started) if you are creating a new directory. When reading existing code, use the import path to find its [public API and usage examples](/api/).
 
-Bringing an existing NestJS application? [Migrate a catalog feature from NestJS](/guide/migration-from-nestjs) walks through the same route before and after the move.
+For an existing NestJS application, the [migration guide](/guide/migration-from-nestjs) follows one route from its NestJS declaration through verification in chō.

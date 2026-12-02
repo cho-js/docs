@@ -1,6 +1,6 @@
 # Return a reply from a subscription
 
-A caller can ask which shelf holds a book and read the answer from the same delivery. Return a value from the subscription, then await `app.handle(topic, delivery)` to receive its bytes. An event consumer that only updates inventory can keep returning nothing.
+A subscription can return a value to its caller. For local delivery, `await app.handle(topic, delivery)` returns the encoded reply, or `undefined` if the handler completes without one. The example below returns a shelf location as JSON.
 
 ## Run a shelf lookup
 

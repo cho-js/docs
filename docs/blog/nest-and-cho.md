@@ -127,7 +127,7 @@ Nevertheless, the architectural concern remains the same: implicit availability 
 
 NestJS itself recommends using global modules sparingly. But I would argue that a well-designed module system should not need to compromise its boundaries simply to make dependency management more convenient.
 
-Sharing a provider instance does not require making that provider globally visible.
+Modules that import the same exported token can share a service instance while keeping its dependencies private.
 
 **Shared instances and global visibility are two entirely different architectural concerns.**
 

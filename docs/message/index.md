@@ -1,6 +1,6 @@
 # How messages move through chō
 
-An inventory update tells a worker that a book arrived. A shelf lookup asks a service to answer while the caller waits. Both can reach a method decorated with `@Subscribe`, but they ask different things of the transport. For an update, decide who must receive it after an outage. For a lookup, decide who replies and how long the caller waits.
+A message application dispatches each delivery to the method registered for its topic with `@Subscribe`. An event handler can update inventory and return nothing. A request/reply handler can look up a shelf and return its location. The transport determines whether messages survive an outage and how replies reach the caller.
 
 ![The adapter selects an exact topic. Feature module, controller and method middleware wrap the subscriber. Argument readers run before invocation. A settled route gives the adapter an optional reply, while an unresolved failure rejects.](/diagrams/delivery.svg)
 

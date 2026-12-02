@@ -1,6 +1,6 @@
 # Inspect message subscriptions
 
-To find the controller for a topic, pass the root module to `@chojs/dev`. It reads the `@Subscribe` declarations without creating the application, running its providers or connecting to a broker.
+To find the controller for a topic, pass the root module to `@chojs/dev`. It reads the `@Subscribe` declarations without creating the application, calling provider factories or connecting to a broker.
 
 ## Find the subscription and its owner
 

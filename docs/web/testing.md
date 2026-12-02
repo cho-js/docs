@@ -12,7 +12,7 @@ The test reads the resource through the URL returned by the server. A broken `Lo
 
 ## Replace an external dependency
 
-When a provider normally opens a database or calls an upstream API, replace its token during creation. For the catalog example:
+To substitute a store or an API client, override the provider registered for its token when creating the application. Here, the override factory returns a catalog that already contains one book. The controller still requests `Catalog` and receives that fixture.
 
 ```ts
 import { ChoWeb, provider } from "@chojs/web";

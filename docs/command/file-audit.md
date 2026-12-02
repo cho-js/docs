@@ -4,12 +4,12 @@ A catalog import should stop if two records use the same identifier. Write a Den
 
 ## 1. Inject the input operation
 
-In a directory with `@chojs/command` installed, save the following as `app.ts`. The file contains one identifier per nonempty line. `READ_CATALOG` supplies the reading operation, so the command can concentrate on checking the data.
+In a directory with `@chojs/command` installed, save the following as `app.ts`. The input file contains one identifier per nonempty line. The command receives a function for reading those identifiers through the `READ_CATALOG` token.
 
 <<< @/examples/audit/app.ts
 
 1. `READ_CATALOG` names a function that returns an array of IDs asynchronously. The controller declares that token as its constructor dependency.
-2. `factory: () => async () => …` has two functions for a reason. The provider creates the reading function once. Each call to `this.read()` opens the current file and reads fresh contents.
+2. In `factory: () => async () => …`, the injector calls the outer function once to obtain the reader. Each call to `this.read()` opens the current file and reads fresh contents.
 3. `@Main()` selects `check` when the executable runs. `seen` belongs to this invocation, so two runs of the same application start with independent sets.
 4. The duplicate branch writes a diagnostic and returns `1`. Reaching the end prints the count and returns `0`, which the launcher forwards to the shell.
 
@@ -55,4 +55,4 @@ To reuse the command on Node or Bun, provide a reader for that runtime under the
 
 ## Separate file access from the audit
 
-Give the input provider a fake that returns a small catalog with one invalid record. Run the same action used by the process launcher and inspect its exit code. Change only the fake's data for the success case. Both cases exercise the real parser and audit logic.
+Override `READ_CATALOG` with a factory that returns a reader for sample data containing a duplicate ID. Run the same action used by the process launcher and inspect its exit code. Change only the fake's data for the success case. Both cases exercise the real parser and audit logic.

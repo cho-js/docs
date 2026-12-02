@@ -1,6 +1,6 @@
 # Share a store between HTTP and messages
 
-A shipment arrives as a message and a client asks for its status over HTTP. Both operations need the same inventory. Create the web application once, then pass its injector to `ChoMessage.from`.
+An HTTP controller and a message subscriber can use the same inventory instance. Create the web application first and pass its injector to `ChoMessage.from`. An update made by the subscriber is then visible to the HTTP handler.
 
 ## Run both entry points in one process
 
@@ -43,4 +43,4 @@ With a real listener and a broker, stop accepting HTTP traffic and close the con
 
 ## Check instance ownership
 
-Deliver a shipment, request its status over HTTP and then close the message application. The HTTP owner should still have access to the same inventory. Close that owner last so provider disposal happens after both entry points finish using the store.
+Deliver a shipment, request its status over HTTP and then close the message application. The HTTP owner should still have access to the same inventory. Close the web application last so the store remains available until both entry points finish using it.

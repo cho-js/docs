@@ -14,7 +14,7 @@ Work in slices that can be routed independently. For a library, the first slice 
 
 ## Port a lookup without changing the caller
 
-Suppose clients depend on `GET /books/42` returning `{"id":"42","shelf":"B2"}`. A missing book must return a specific JSON body with status 404. Here is the original NestJS feature.
+The existing NestJS endpoint returns `{"id":"42","shelf":"B2"}` for `GET /books/42`. For an unknown ID it returns HTTP 404 with `{"error":"Unknown book"}`. Both responses are part of the client contract.
 
 ```ts
 import { Controller, Get, Injectable, Module, NotFoundException, Param } from "@nestjs/common";
@@ -73,7 +73,7 @@ export const createApp = () => ChoWeb.create(Library);
 
 Read the changed declarations in the order a lookup uses them.
 
-1. `providers: [Catalog]` gives the module a catalog to construct. `dependencies: [Catalog]` supplies the controller's first constructor argument. TypeScript erases the parameter type at runtime.
+1. `providers: [Catalog]` registers the catalog class. The controller declares `dependencies: [Catalog]` so the injector passes the catalog instance to its constructor. TypeScript erases the parameter type at runtime.
 2. `route: "books"` and `@Get(":id")` preserve the public path. `@Args(Param("id"))` moves the parameter reader onto the method. With several readers, list them in parameter order.
 3. `shelf(id)` stays in the domain service. Returning an object from `find` yields the successful JSON response. The explicit `Response.json` supplies both the legacy failure body and status.
 4. `createApp` exports a factory so the launcher and a local contract check can each create and close their own instance.
@@ -93,13 +93,13 @@ Both frameworks organize features into modules with imports, providers and expor
 | `useClass: Client` | Construct the implementation in the token's factory, declaring its inputs in `deps`. Use an alias when both tokens should resolve to the same instance |
 | Dynamic module such as `forRoot(options)` | Bind the settings token through `configure(Module, { providers: [...] })` and import the returned module constant |
 
-A chō provider caches its result per declaration in an injector. Move Nest request-scoped data, such as the current user, into the invocation's `ctx.state` and pass it to the service method. For a fresh object per operation, inject a factory function and call it at that boundary. Keep pools and shared clients injector-owned. [NestJS custom providers](https://docs.nestjs.com/fundamentals/custom-providers) · [chō binding recipes](/di/recipes/bindings) · [Lifetimes](/di/recipes/lifetimes) · [Configured modules](/di/configured-modules)
+Each chō injector caches one result per provider declaration. Move Nest request-scoped data, such as the current user, into the invocation's `ctx.state` and pass it to the service method. For a fresh object per operation, inject a factory function and call it at that boundary. Keep pools and shared clients injector-owned. [NestJS custom providers](https://docs.nestjs.com/fundamentals/custom-providers) · [chō binding recipes](/di/recipes/bindings) · [Lifetimes](/di/recipes/lifetimes) · [Configured modules](/di/configured-modules)
 
 ### Port configuration and startup hooks
 
-For a Nest `ConfigService` resolved in a database factory, introduce a settings token in the module that owns the connection. Read and validate the environment in its provider. List that token in the connection provider's `deps`. Its asynchronous factory can await the connection before returning it. Consumers now receive a ready connection. For a library configured by several callers, create the configured module once and import that same module constant wherever the instance must be shared. [Environment access](/guide/environment) · [Configured modules](/di/configured-modules)
+For a Nest `ConfigService` resolved in a database factory, introduce a settings token in the module that owns the connection. Read and validate the environment in the settings factory. List that token in the connection provider's `deps`. Its asynchronous factory can await the connection before returning it. Consumers now receive a ready connection. For a library configured by several callers, create the configured module once and import that same module constant wherever the instance must be shared. [Environment access](/guide/environment) · [Configured modules](/di/configured-modules)
 
-Move the work of `onModuleInit` or `onApplicationBootstrap` to the boundary it depends on. Resource acquisition belongs in the owning provider's factory. A task that needs the whole initialized application belongs in the launcher after creation. A message consumer becomes ready after its `start()` resolves. Move cleanup into a disposable provider or the launcher that owns the resource. [Nest lifecycle events](https://docs.nestjs.com/fundamentals/lifecycle-events) · [Provider initialization and disposal](/di/lifecycle)
+Move the work of `onModuleInit` or `onApplicationBootstrap` to the boundary it depends on. Resource acquisition belongs in the owning provider's factory. A task that needs the whole initialized application belongs in the launcher after creation. A message consumer becomes ready after its `start()` resolves. For an injector-owned resource, implement disposal on the value returned by the factory. If the launcher owns the resource, close it there. [Nest lifecycle events](https://docs.nestjs.com/fundamentals/lifecycle-events) · [Provider initialization and disposal](/di/lifecycle)
 
 - <label><input type="checkbox"> Give interface and configuration values stable, shared token objects. Verify the order of `deps` and constructor dependencies.</label>
 - <label><input type="checkbox"> Replace implicit or global provider visibility with explicit imports and exports. If two modules depend on each other, extract the shared dependency into a third module with one owner.</label>
@@ -121,7 +121,7 @@ For example, replace a numeric query pipe with a schema on `Query("page", schema
 
 ### Carry a validation failure through the new pipeline
 
-Suppose an existing pipe accepts positive integer copy counts and rejects invalid input with HTTP 422 and a fixed JSON body. This chō endpoint preserves that behavior and the 201 creation status. Add the controller to the feature's `controllers` list.
+The NestJS pipe in this example accepts positive integer copy counts and rejects invalid input with HTTP 422 and a fixed JSON body. This chō endpoint preserves that behavior and the 201 creation status. Add the controller to the feature's `controllers` list.
 
 ```ts
 import { Args, Body, Controller, Middlewares, Post, validate } from "@chojs/web";
@@ -156,7 +156,7 @@ class Shipments {
 
 ## Move the host and transport last
 
-A Nest HTTP application typically boots through `NestFactory` on Node.js. chō offers Web, Command and Message entry points with a common module and DI model. Its four official runtimes are Node.js, Deno, Bun and Cloudflare Workers. Choose a compatible host per entry point. Fastify uses Node.js, while the Fetch-based built-in and Hono routers also serve Workers. At shutdown, drain the listener, then close the chō application and its providers. [HTTP adapters](/adapters/) · [Shutdown](/recipes/shutdown)
+A Nest HTTP application typically boots through `NestFactory` on Node.js. chō offers Web, Command and Message entry points with a common module and DI model. Its four official runtimes are Node.js, Deno, Bun and Cloudflare Workers. Choose a compatible host per entry point. Fastify uses Node.js, while the Fetch-based built-in and Hono routers also serve Workers. At shutdown, drain the listener, then close the chō application so its injector can dispose of the resources it initialized. [HTTP adapters](/adapters/) · [Shutdown](/recipes/shutdown)
 
 For a Nest event handler, port the domain work first and declare the new subscription with `@Subscribe`. For request/reply, define a shared contract and choose a transport that supports replies, such as Core NATS. Preserve the producer's actual subject, encoding, headers, acknowledgment policy and retry expectations. A chō typed contract uses JSON and does not imply compatibility with an existing Nest transport envelope. Kafka targets Node.js, with broker-tested compatibility on Deno and Bun. [Message contracts](/message/contracts) · [NATS](/message/nats) · [Kafka](/message/kafka)
 
@@ -206,7 +206,7 @@ try {
 }
 ```
 
-Each row represents a promise made to an existing client. Passing a Fetch request exercises routing and serialization. Checking the status before parsing the body distinguishes a missing book from a successful JSON error payload. Closing in `finally` also releases providers when a check fails.
+Each row checks one part of the existing HTTP contract. Passing a Fetch request exercises routing and serialization. Checking the status before parsing the body distinguishes a missing book from a successful JSON error payload. Closing in `finally` also releases initialized resources when a check fails.
 
 ### Cutover checklist
 

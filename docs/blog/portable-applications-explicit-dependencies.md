@@ -10,9 +10,9 @@ head:
 
 November 21, 2026
 
-Suppose a library prints a branch code on every book label. On a Node.js server, the code comes from an environment variable. On Cloudflare Workers, it comes from a binding. The librarian still expects the same label: `EAST · The Odyssey`. Why should moving the service require editing the class that prints it?
+A label printer formats a branch code and a title as `EAST · The Odyssey`. A Node.js deployment reads the code from an environment variable. A Cloudflare Worker reads it from a binding. In both deployments, the printer receives the branch code as a constructor argument.
 
-There are two ways a deployment detail can sneak into that class. One is easy to spot: a call to `process.env`. The other is less visible: a decorator that depends on one compiler emitting a particular piece of type information. chō's approach to portability addresses both.
+Two details affect portability here. The host determines how configuration is read, and the compiler determines which decorator metadata is available at runtime. The example uses a factory for the host-specific configuration and an explicit token for the constructor dependency.
 
 ## Give the application a value it understands
 
@@ -34,7 +34,7 @@ export class LabelPrinter {
 }
 ```
 
-At the edge of the application, a provider decides where the string comes from. Here are two ways to register the same token in the owning module's `providers` list, alongside `LabelPrinter`.
+Each deployment registers a factory that reads its branch code. Here are two ways to register the same token in the owning module's `providers` list, alongside `LabelPrinter`.
 
 ::: code-group
 

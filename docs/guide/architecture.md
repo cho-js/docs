@@ -1,12 +1,12 @@
 # Modules, dependencies and dispatch
 
-A module answers a design question before any input arrives. If a controller asks for a catalog, which catalog is it allowed to use, who creates it, and how long does it live? A route answers a different question at invocation time. Given this URL, command name or topic, which method should run?
+Module declarations determine which dependencies a controller can use. The injector resolves those dependencies when it constructs the controller. At dispatch, the HTTP method and path, command name or message topic select which controller method runs.
 
 ## Decide who owns a dependency
 
 ![Library imports CatalogModule and declares the Books controller. CatalogModule provides and exports Catalog. The import makes that token available for Books to inject.](/diagrams/module-scope.svg)
 
-Read the top arrow from the consuming module to the providing module. The bottom arrow follows a constructor dependency. In this example the provider is a class, so the class itself serves as its lookup token.
+`Library` imports `CatalogModule`, which exports the `Catalog` token. This makes the catalog available to the `Books` controller declared in `Library`.
 
 ```ts
 import { Controller, Get, Injectable, Module } from "@chojs/web";
@@ -31,9 +31,9 @@ class Books {
 export class Library {}
 ```
 
-1. `@Injectable()` declares how to construct the catalog. Its empty dependency list is sufficient because the catalog has no constructor inputs.
-2. `providers: [Catalog]` registers the class in its owning module. `exports: [Catalog]` makes that registration visible across an import.
-3. `dependencies: [Catalog]` asks the injector to supply that token at constructor position zero. The constructor holds the resolved object for subsequent requests.
+1. `@Injectable()` declares that `Catalog` has no constructor dependencies. Its `titles()` method implements the catalog operation.
+2. `providers: [Catalog]` is shorthand for using the class as both the token and the constructor. `exports: [Catalog]` makes the token visible to modules that import `CatalogModule`.
+3. `dependencies: [Catalog]` tells the injector to pass the resolved catalog instance as the first argument to the `Books` constructor. The handler calls `this.catalog.titles()` on that instance.
 4. `@Get("")` binds `list` to the controller's base route. A request to `GET /books` returns the list as JSON.
 5. `imports: [CatalogModule]` gives `Library` access to the exported catalog. The injector resolves `Books` in `Library` because that module declares the controller.
 
@@ -56,9 +56,9 @@ Save the module example above as `library.ts`. The tool reads its decorators and
 
 | Boundary | What chō prepares | What happens for each input |
 | --- | --- | --- |
-| HTTP | `await ChoWeb.create(Library)` initializes providers and compiles routes | The router matches method and path, creates a context and runs the matching pipeline |
+| HTTP | `await ChoWeb.create(Library)` resolves dependencies and compiles routes | The router matches method and path, creates a context and runs the matching pipeline |
 | Command | `ChoCommand.create(Library)` checks the declarations and builds the parser | `run(argv)` selects an action and resolves its dependencies on first use. Help and version take a shorter path |
-| Message | `await ChoMessage.create(Library)` initializes providers and compiles topics. `start()` connects a configured linker | The exact topic selects a pipeline. The adapter interprets completion, a reply or a failure according to the broker |
+| Message | `await ChoMessage.create(Library)` resolves dependencies and compiles topics. `start()` connects a configured linker | The exact topic selects a pipeline. The adapter interprets completion, a reply or a failure according to the broker |
 
 A controller can serve concurrent inputs. Its dependencies belong to the injector. The current request's principal, a command's flags and a delivery's headers belong to that invocation. Middleware and handlers can exchange derived values through the context's state map. [Provider lifetimes](/di/recipes/lifetimes)
 

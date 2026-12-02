@@ -1,6 +1,6 @@
 # Share an instance or create one per operation
 
-chō caches one result per provider declaration in each injector. Choose what the declaration returns based on how long the **object you use** should live.
+Each injector caches one value per provider declaration. To share an object, register its class or a factory that returns the object. To create an object per operation, register a factory that returns a creation function.
 
 | Desired lifetime | What to register | Where the object is created |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Register the service in one owning module, export its token and import that modu
 
 ## Create a fresh object on demand
 
-Suppose a checkout desk needs a new slip for each transaction. Inject a creator so the desk can decide when a transaction begins.
+The `NEW_SLIP` token identifies a function that creates a checkout slip. A consumer receives the function once and calls it at the start of each transaction.
 
 <<< @/examples/di/slips.ts#creator
 
@@ -56,4 +56,4 @@ try {
 
 ## Track a value across two requests
 
-Send two requests through the same application with different correlation IDs. Keep the database client on the shared provider and each ID in the request state. A handler can use both by passing the ID to a method on the client.
+Send two requests through the same application with different correlation IDs. Inject the shared database client into the controller and store each ID in its request context. A handler can use both by passing the ID to a method on the client.

@@ -45,7 +45,7 @@ try {
 
 :::
 
-`Deno.args` and `process.argv.slice(2)` supply the same logical input. `run` returns an exit code, and `finally` releases initialized providers. The Deno launcher exits after cleanup. The Node.js and Bun launcher sets the eventual process exit status.
+`Deno.args` and `process.argv.slice(2)` supply the same logical input. `run` returns an exit code, and `finally` closes the application and releases its initialized resources. The Deno launcher exits after cleanup. The Node.js and Bun launcher sets the eventual process exit status.
 
 ## 3. Try success, help and failure
 

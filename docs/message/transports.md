@@ -1,6 +1,6 @@
 # Compare delivery and reply support
 
-Start with what the caller needs to know. A point-of-sale service asking for a shelf needs an answer now. An inventory worker recording a shipment may be offline when the event is published. Both operations can use a shared chō contract. They need different guarantees from the broker.
+Choose a transport based on two requirements: whether a caller needs a reply and whether a consumer must receive events published while it was offline. A shelf lookup needs request/reply. A shipment log may require durable storage and redelivery.
 
 ## Choose a delivery mode
 

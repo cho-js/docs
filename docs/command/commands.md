@@ -1,6 +1,6 @@
 # Choose a command layout
 
-Decide what the first positional word means to the person running the tool. If `library "The Odyssey"` acts on a title, use [`@Main`](/api/command#symbol-Main). If `library label "The Odyssey"` selects one of several operations, use `@Action("label")`.
+Use [`@Main`](/api/command#symbol-Main) when the executable accepts arguments directly, as in `library "The Odyssey"`. Use `@Action("label")` when the first word selects a subcommand, as in `library label "The Odyssey"`.
 
 ## One implicit command
 

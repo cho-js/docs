@@ -4,7 +4,7 @@ outline: 2
 
 # @chojs/web/serve
 
-Keep the server handle returned by serve. Its port and close operation belong to the listener, while the application owns its providers. [Start and drain a network listener](/recipes/shutdown) · [Browse all packages](/api/)
+Keep the server handle returned by serve. Its port and close operation belong to the listener, while the application’s injector manages the lifetime of resolved dependencies. [Start and drain a network listener](/recipes/shutdown) · [Browse all packages](/api/)
 
 ## ChoWebServer {#symbol-ChoWebServer}
 

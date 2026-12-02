@@ -31,7 +31,7 @@ Declare each HTTP operation on its owning controller. To add the development gra
 
 ## Shut down the listener
 
-Await `server.close()` to stop accepting requests and drain active connections. Then await `app.close()` to dispose providers. Subsequent requests passed to `app.handler` receive `503`. Use `closeTimeout` when a long-lived stream could keep a listener open. [Graceful shutdown](/recipes/shutdown)
+Await `server.close()` to stop accepting requests and drain active connections. Then await `app.close()` to dispose of the resources held by the injector. Subsequent requests passed to `app.handler` receive `503`. Use `closeTimeout` when a long-lived stream could keep a listener open. [Graceful shutdown](/recipes/shutdown)
 
 ## Choose a readiness boundary
 

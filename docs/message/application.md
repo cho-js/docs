@@ -1,6 +1,6 @@
 # Start, deliver to and close a consumer
 
-`await ChoMessage.create(Root, options)` validates declarations, initializes providers and compiles subscriptions. If a linker is supplied, creation prepares the adapter. Connection and subscription happen when you call `start`.
+`await ChoMessage.create(Root, options)` validates declarations, resolves dependencies and compiles subscriptions. If a linker is supplied, creation prepares the adapter. Connection and subscription happen when you call `start`.
 
 | Option | Effect |
 | --- | --- |
@@ -30,7 +30,7 @@ Create the application and await `start()` before reporting that the consumer is
 
 `close()` waits for a pending start and calls the linker’s `stop()` even if the consumer never started. A Kafka producer, for example, may already have opened a connection on its first publish. Once the linker stops, the application refuses new deliveries, waits for tracked work to settle and disposes the injector if it owns it. Repeated closes share the shutdown promise.
 
-Use `app.linked.instance` for the adapter's client and `printEndpoints(app, { types: ["message"] })` from `@chojs/dev` to list the active topic names and their handlers. If another application already owns the providers, use [`ChoMessage.from`](/message/with-web).
+Use `app.linked.instance` for the adapter's client and `printEndpoints(app, { types: ["message"] })` from `@chojs/dev` to list the active topic names and their handlers. To use service instances from another application, use [`ChoMessage.from`](/message/with-web).
 
 ## Start only when the transport is ready
 

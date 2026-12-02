@@ -1,6 +1,6 @@
 # Expose one catalog through HTTP, a CLI and messages
 
-A help desk needs three ways to look up a shelf. A browser sends a book ID in a path, a librarian passes it on the command line, and a second service sends a request with a JSON payload. Build the lookup once, then translate each input at its own controller. This walkthrough runs in memory so you can see exactly what each application contributes.
+The HTTP, command and message controllers in this example all call `Catalog.shelf(id)`. Each reads the ID from its own input format and translates the result into an HTTP response, a CLI exit status or a message reply. All three examples run in memory.
 
 ## Give the catalog a module
 
