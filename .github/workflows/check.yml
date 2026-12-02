@@ -22,8 +22,7 @@ jobs:
       - run: npm run build
       # A translated page keeps the code, the heading ids and the links of the
       # English one: only the prose differs.
-      - run: python3 scripts/check-locale.py zh
-      - run: python3 scripts/check-locale.py ja
+      - run: for locale in zh ja es fr ar; do python3 scripts/check-locale.py $locale || failed=1; done; exit ${failed:-0}
 
   examples:
     # The pages include these files: one that no longer compiles is a page

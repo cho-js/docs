@@ -40,3 +40,26 @@ img[src*="/diagrams/"] { color-scheme: light; }
 .shiki [style*="--shiki-light:#6A737D"] { --shiki-light: #57606a !important; }
 .shiki [style*="--shiki-dark:#6A737D"] { --shiki-dark: #8b949e !important; }
 .shiki [style*="--shiki-light:#D73A49"] { --shiki-light: #cf222e !important; }
+
+/* --- Right-to-left languages ---------------------------------------------
+   Inline code is Latin text inside an Arabic sentence. Without this, a name
+   that starts with a sign ("@chojs/web") is drawn with the sign at its end.
+   The "ignore" keeps postcss-rtlcss from turning "ltr" into "rtl". */
+/*rtl:begin:ignore*/
+[dir="rtl"] :not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* The compatibility table is in English in every language. */
+[dir="rtl"] .compatibility {
+  direction: ltr;
+}
+
+/* An entry of the sidebar that is a package name ("@chojs/web") is Latin
+   text: it takes its own direction, and stays on the side of the others. */
+[dir="rtl"] .VPSidebarItem .text {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+/*rtl:end:ignore*/

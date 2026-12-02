@@ -1,0 +1,286 @@
+{
+ "/about": [
+  "À propos de chō"
+ ],
+ "/adapters/": [
+  "Choisir un adaptateur HTTP"
+ ],
+ "/adapters/cho": [
+  "Configurer le routeur intégré"
+ ],
+ "/adapters/custom": [
+  "Implémenter un linker HTTP"
+ ],
+ "/adapters/fastify": [
+  "Servir des routes chō avec Fastify"
+ ],
+ "/adapters/hono": [
+  "Servir des routes chō avec Hono"
+ ],
+ "/adapters/middlewares": [
+  "Middleware intégré (`@chojs/vendor-cho`)"
+ ],
+ "/advanced/cho-module": [
+  "Créer un runner pour des méthodes décorées"
+ ],
+ "/advanced/core": [
+  "Utiliser l'injecteur directement"
+ ],
+ "/advanced/inspect-application": [
+  "Inspecter une application"
+ ],
+ "/advanced/internals": [
+  "Suivre un point d'entrée de la déclaration à la distribution"
+ ],
+ "/command/": [
+  "Comment s'exécute une commande"
+ ],
+ "/command/application": [
+  "Embarquer ou lancer une application de commandes"
+ ],
+ "/command/commands": [
+  "Choisir une organisation des commandes"
+ ],
+ "/command/errors": [
+  "Signaler les échecs et les codes de sortie"
+ ],
+ "/command/file-audit": [
+  "Créer une commande d'audit de catalogue"
+ ],
+ "/command/flags": [
+  "Analyser les flags et les arguments positionnels"
+ ],
+ "/command/help": [
+  "Écrire une aide fidèle au CLI"
+ ],
+ "/command/middlewares": [
+  "Envelopper l'invocation d'une commande"
+ ],
+ "/command/prompts": [
+  "Poser des questions dans un terminal"
+ ],
+ "/command/quick-start": [
+  "Construire un CLI d'étiquettes de rayon"
+ ],
+ "/command/shipping": [
+  "Distribuer un CLI"
+ ],
+ "/command/testing": [
+  "Tester le contrat du CLI"
+ ],
+ "/contact": [],
+ "/di/configured-modules": [
+  "Configurer un module de bibliothèque pour une application"
+ ],
+ "/di/lifecycle": [
+  "Initialisation et libération des dépendances"
+ ],
+ "/di/modules": [
+  "Partager des fournisseurs entre modules"
+ ],
+ "/di/overview": [
+  "Injecter un service dans un contrôleur"
+ ],
+ "/di/providers": [
+  "Fournir des valeurs avec des jetons et des fabriques"
+ ],
+ "/di/recipes/bindings": [
+  "Fournir une valeur, une classe, un alias ou une fabrique"
+ ],
+ "/di/recipes/lifetimes": [
+  "Partager une instance ou en créer une par opération"
+ ],
+ "/guide/architecture": [
+  "Modules, dépendances et répartition"
+ ],
+ "/guide/cloudflare-workers": [
+  "Servir une application HTTP sur Cloudflare Workers"
+ ],
+ "/guide/create-workspace": [
+  "Créer un espace de travail avec la CLI chō"
+ ],
+ "/guide/decorators": [
+  "Configurer les décorateurs"
+ ],
+ "/guide/environment": [
+  "Lire la configuration sur tous les runtimes"
+ ],
+ "/guide/generate": [
+  "Générer un contrôleur, un service ou un module"
+ ],
+ "/guide/getting-started": [
+  "Mettre en place un projet chō"
+ ],
+ "/guide/introduction": [
+  "Comment s'articulent les applications chō"
+ ],
+ "/guide/migration-from-nestjs": [
+  "Migrer de NestJS vers chō"
+ ],
+ "/guide/runtimes": [
+  "Exécuter chō sur votre plateforme"
+ ],
+ "/guide/standard-schema": [
+  "Utiliser un seul schéma à la frontière de l'application"
+ ],
+ "/guide/three-entry-points": [
+  "Exposer un même catalogue par HTTP, une CLI et des messages"
+ ],
+ "/guide/upgrade-notes": [
+  "Notes de mise à niveau"
+ ],
+ "/guide/workspace-projects": [
+  "Ajouter et lancer des projets de l'espace de travail"
+ ],
+ "/message/": [
+  "Comment les messages circulent dans chō"
+ ],
+ "/message/adapters": [
+  "Connecter un broker aux abonnements compilés"
+ ],
+ "/message/application": [
+  "Démarrer un consommateur, lui livrer des messages et le fermer"
+ ],
+ "/message/arguments": [
+  "Lire et valider les arguments d'un message"
+ ],
+ "/message/asyncapi": [
+  "Publier la documentation AsyncAPI des consommateurs de messages"
+ ],
+ "/message/contracts": [
+  "Partager un contrat de message entre services"
+ ],
+ "/message/error-handling": [
+  "Décider si une livraison en échec est réglée"
+ ],
+ "/message/graph": [
+  "Inspecter les abonnements aux messages"
+ ],
+ "/message/handlers": [
+  "Lire et traiter une livraison"
+ ],
+ "/message/jetstream": [
+  "Livrer les événements d'inventaire avec NATS JetStream"
+ ],
+ "/message/kafka": [
+  "Consommer les événements d'inventaire depuis Kafka"
+ ],
+ "/message/kafka-check": [
+  "Vérifier la livraison et les nouvelles tentatives Kafka"
+ ],
+ "/message/middlewares": [
+  "Envelopper le traitement des messages"
+ ],
+ "/message/nats": [
+  "Demander une réplique à un service via NATS"
+ ],
+ "/message/quick-start": [
+  "Recevoir un message d'inventaire"
+ ],
+ "/message/replies": [
+  "Renvoyer une réplique depuis un abonnement"
+ ],
+ "/message/testing": [
+  "Tester un abonnement sans broker"
+ ],
+ "/message/topics": [
+  "Nommer un topic"
+ ],
+ "/message/transports": [
+  "Comparer la prise en charge de la livraison et des répliques"
+ ],
+ "/message/with-web": [
+  "Partager un magasin entre HTTP et les messages"
+ ],
+ "/recipes/": [
+  "Recettes HTTP"
+ ],
+ "/recipes/downloads": [
+  "Envoyer un fichier en téléchargement"
+ ],
+ "/recipes/proxy": [
+  "Relayer une recherche de catalogue vers un service amont"
+ ],
+ "/recipes/shutdown": [
+  "Drainer les requêtes HTTP avant de libérer les ressources"
+ ],
+ "/recipes/streaming": [
+  "Diffuser une réponse à mesure que les enregistrements sont disponibles"
+ ],
+ "/recipes/uploads": [
+  "Accepter l'envoi d'un fichier multipart"
+ ],
+ "/reference/command": [
+  "Référence de l'API de commande"
+ ],
+ "/reference/compatibility": [
+  "Compatibilité des runtimes"
+ ],
+ "/reference/debugging": [
+  "Tracer le routage, l'injection et la livraison"
+ ],
+ "/reference/error-codes": [
+  "Codes d'erreur"
+ ],
+ "/reference/errors": [
+  "Diagnostiquer l'échec d'une application"
+ ],
+ "/reference/message": [
+  "Référence de l'API des messages"
+ ],
+ "/reference/web": [
+  "Référence de l'API HTTP"
+ ],
+ "/support": [],
+ "/web/": [
+  "Le cycle de vie d'une requête HTTP"
+ ],
+ "/web/api-docs": [
+  "Décrire une API HTTP pour les outils"
+ ],
+ "/web/application": [
+  "Créer et servir une application HTTP"
+ ],
+ "/web/arguments": [
+  "Lier les données de la requête aux arguments d'une méthode"
+ ],
+ "/web/context": [
+  "Lire le contexte de la requête"
+ ],
+ "/web/error-handling": [
+  "Traduire les échecs d'une route en réponses HTTP"
+ ],
+ "/web/example": [
+  "Construire un catalogue de livres modifiable"
+ ],
+ "/web/middlewares": [
+  "Exécuter un middleware autour d'une route"
+ ],
+ "/web/mounted-routes": [
+  "Inspecter les routes avec `@chojs/dev`"
+ ],
+ "/web/openapi": [
+  "Publier un document OpenAPI"
+ ],
+ "/web/quick-start": [
+  "Servir un livre en JSON"
+ ],
+ "/web/responses": [
+  "Définir le statut, le corps et les en-têtes de la réponse"
+ ],
+ "/web/routing": [
+  "Associer des méthodes à des URL"
+ ],
+ "/web/sse": [
+  "Envoyer des événements depuis le serveur"
+ ],
+ "/web/testing": [
+  "Tester une application HTTP en mémoire"
+ ],
+ "/web/validation": [
+  "Valider et transformer les entrées"
+ ],
+ "/web/websockets": [
+  "Ajouter un point de terminaison WebSocket"
+ ]
+}

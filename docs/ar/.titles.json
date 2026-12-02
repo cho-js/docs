@@ -1,0 +1,290 @@
+{
+ "/about": [
+  "عن chō"
+ ],
+ "/adapters/": [
+  "اختيار محوّل HTTP"
+ ],
+ "/adapters/cho": [
+  "ضبط الموجّه المدمج"
+ ],
+ "/adapters/custom": [
+  "تنفيذ رابط HTTP"
+ ],
+ "/adapters/fastify": [
+  "تخديم مسارات chō عبر Fastify"
+ ],
+ "/adapters/hono": [
+  "تخديم مسارات chō عبر Hono"
+ ],
+ "/adapters/middlewares": [
+  "البرمجيات الوسيطة المدمجة (`@chojs/vendor-cho`)"
+ ],
+ "/advanced/cho-module": [
+  "بناء مشغّل للتوابع المزخرفة"
+ ],
+ "/advanced/core": [
+  "استخدام الحاقن مباشرة"
+ ],
+ "/advanced/inspect-application": [
+  "فحص تطبيق"
+ ],
+ "/advanced/internals": [
+  "تتبّع نقطة دخول من التصريح إلى التوزيع"
+ ],
+ "/command/": [
+  "كيف يعمل الأمر"
+ ],
+ "/command/application": [
+  "تضمين تطبيق أوامر أو تشغيله"
+ ],
+ "/command/commands": [
+  "اختيار تخطيط الأوامر"
+ ],
+ "/command/errors": [
+  "الإبلاغ عن الإخفاقات ورموز الخروج"
+ ],
+ "/command/file-audit": [
+  "بناء أمر لتدقيق الفهرس"
+ ],
+ "/command/flags": [
+  "تحليل الخيارات والوسائط الموضعية"
+ ],
+ "/command/help": [
+  "اكتب مساعدة تطابق واجهة CLI"
+ ],
+ "/command/middlewares": [
+  "أحِط استدعاء الأمر ببرمجيات وسيطة"
+ ],
+ "/command/prompts": [
+  "اطرح أسئلة في الطرفية"
+ ],
+ "/command/quick-start": [
+  "ابنِ واجهة CLI لملصقات الرفوف"
+ ],
+ "/command/shipping": [
+  "انشر واجهة CLI"
+ ],
+ "/command/testing": [
+  "اختبر عقد واجهة CLI"
+ ],
+ "/contact": [
+  "اتصل بنا"
+ ],
+ "/di/configured-modules": [
+  "أعدّ وحدة مكتبة لتطبيق"
+ ],
+ "/di/lifecycle": [
+  "تهيئة التبعيات وتحريرها"
+ ],
+ "/di/modules": [
+  "شارك المزوّدات بين الوحدات"
+ ],
+ "/di/overview": [
+  "حقن خدمة في متحكّم"
+ ],
+ "/di/providers": [
+  "تزويد القيم بالرموز والمصانع"
+ ],
+ "/di/recipes/bindings": [
+  "تزويد قيمة أو صنف أو اسم بديل أو مصنع"
+ ],
+ "/di/recipes/lifetimes": [
+  "مشاركة مثيل أو إنشاء مثيل لكل عملية"
+ ],
+ "/guide/architecture": [
+  "الوحدات والتبعيات والإرسال"
+ ],
+ "/guide/cloudflare-workers": [
+  "تقديم تطبيق HTTP على Cloudflare Workers"
+ ],
+ "/guide/create-workspace": [
+  "إنشاء مساحة عمل باستخدام chō CLI"
+ ],
+ "/guide/decorators": [
+  "إعداد المزخرفات"
+ ],
+ "/guide/environment": [
+  "قراءة الإعدادات عبر بيئات التشغيل"
+ ],
+ "/guide/generate": [
+  "توليد متحكّم أو خدمة أو وحدة"
+ ],
+ "/guide/getting-started": [
+  "إعداد مشروع chō"
+ ],
+ "/guide/introduction": [
+  "كيف تترابط أجزاء تطبيقات chō"
+ ],
+ "/guide/migration-from-nestjs": [
+  "الانتقال من NestJS إلى chō"
+ ],
+ "/guide/runtimes": [
+  "تشغيل chō على منصّتك"
+ ],
+ "/guide/standard-schema": [
+  "استخدام مخطط واحد عند حدود التطبيق"
+ ],
+ "/guide/three-entry-points": [
+  "عرض فهرس واحد عبر HTTP و CLI والرسائل"
+ ],
+ "/guide/upgrade-notes": [
+  "ملاحظات الترقية"
+ ],
+ "/guide/workspace-projects": [
+  "إضافة مشاريع مساحة العمل وتشغيلها"
+ ],
+ "/message/": [
+  "كيف تنتقل الرسائل عبر chō"
+ ],
+ "/message/adapters": [
+  "ربط وسيط رسائل بالاشتراكات المُصرَّفة"
+ ],
+ "/message/application": [
+  "بدء مستهلك والتسليم إليه وإغلاقه"
+ ],
+ "/message/arguments": [
+  "قراءة وسائط الرسائل والتحقق منها"
+ ],
+ "/message/asyncapi": [
+  "نشر توثيق AsyncAPI لمستهلكي الرسائل"
+ ],
+ "/message/contracts": [
+  "مشاركة عقد رسالة بين الخدمات"
+ ],
+ "/message/error-handling": [
+  "قرّر هل يُسوّى التسليم الفاشل"
+ ],
+ "/message/graph": [
+  "افحص اشتراكات الرسائل"
+ ],
+ "/message/handlers": [
+  "اقرأ التسليم وعالجه"
+ ],
+ "/message/jetstream": [
+  "سلّم أحداث المخزون عبر NATS JetStream"
+ ],
+ "/message/kafka": [
+  "استهلك أحداث المخزون من Kafka"
+ ],
+ "/message/kafka-check": [
+  "تحقق من التسليم وإعادة المحاولة في Kafka"
+ ],
+ "/message/middlewares": [
+  "غلّف معالجة الرسائل"
+ ],
+ "/message/nats": [
+  "اطلب ردًّا من خدمة عبر NATS"
+ ],
+ "/message/quick-start": [
+  "استلم رسالة مخزون"
+ ],
+ "/message/replies": [
+  "أعِد ردًّا من اشتراك"
+ ],
+ "/message/testing": [
+  "اختبر اشتراكًا بلا وسيط رسائل"
+ ],
+ "/message/topics": [
+  "سمِّ موضوعًا"
+ ],
+ "/message/transports": [
+  "قارن دعم التسليم والردّ"
+ ],
+ "/message/with-web": [
+  "شارك مخزنًا بين HTTP والرسائل"
+ ],
+ "/recipes/": [
+  "وصفات HTTP"
+ ],
+ "/recipes/downloads": [
+  "أرسل ملفًّا للتنزيل"
+ ],
+ "/recipes/proxy": [
+  "مرّر بحثًا في الفهرس إلى خدمة مصدر"
+ ],
+ "/recipes/shutdown": [
+  "تصريف طلبات HTTP قبل تحرير الموارد"
+ ],
+ "/recipes/streaming": [
+  "بثّ الاستجابة مع توفّر السجلات"
+ ],
+ "/recipes/uploads": [
+  "قبول رفع ملف multipart"
+ ],
+ "/reference/command": [
+  "مرجع API للأوامر"
+ ],
+ "/reference/compatibility": [
+  "التوافق مع بيئات التشغيل"
+ ],
+ "/reference/debugging": [
+  "تتبّع التوجيه والحقن والتسليم"
+ ],
+ "/reference/error-codes": [
+  "رموز الأخطاء"
+ ],
+ "/reference/errors": [
+  "تشخيص إخفاق في التطبيق"
+ ],
+ "/reference/message": [
+  "مرجع API الرسائل"
+ ],
+ "/reference/web": [
+  "مرجع API لـ HTTP"
+ ],
+ "/support": [
+  "الدعم"
+ ],
+ "/web/": [
+  "دورة حياة طلب HTTP"
+ ],
+ "/web/api-docs": [
+  "صِف HTTP API لتستخدمه الأدوات"
+ ],
+ "/web/application": [
+  "أنشئ تطبيق HTTP وقدّمه"
+ ],
+ "/web/arguments": [
+  "اربط بيانات الطلب بوسائط التابع"
+ ],
+ "/web/context": [
+  "اقرأ سياق الطلب"
+ ],
+ "/web/error-handling": [
+  "حوّل إخفاقات المسار إلى استجابات HTTP"
+ ],
+ "/web/example": [
+  "ابنِ فهرس كتب قابلًا للكتابة"
+ ],
+ "/web/middlewares": [
+  "تشغيل برمجية وسيطة حول مسار"
+ ],
+ "/web/mounted-routes": [
+  "فحص المسارات بواسطة `@chojs/dev`"
+ ],
+ "/web/openapi": [
+  "نشر مستند OpenAPI"
+ ],
+ "/web/quick-start": [
+  "تقديم كتاب بصيغة JSON"
+ ],
+ "/web/responses": [
+  "تعيين حالة الاستجابة وجسمها وترويساتها"
+ ],
+ "/web/routing": [
+  "ربط التوابع بعناوين URL"
+ ],
+ "/web/sse": [
+  "إرسال أحداث الخادم المرسلة (SSE)"
+ ],
+ "/web/testing": [
+  "اختبار تطبيق HTTP في الذاكرة"
+ ],
+ "/web/validation": [
+  "التحقق من المدخلات وتحويلها"
+ ],
+ "/web/websockets": [
+  "إضافة نقطة نهاية WebSocket"
+ ]
+}

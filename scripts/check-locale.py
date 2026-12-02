@@ -6,7 +6,7 @@
 A translated page keeps everything that is not prose: its code blocks, the ids
 of its headings, the targets of its links, its includes and the keys of its
 frontmatter. This reports each page where one of them differs, and each page
-that has no CJK text yet. With path prefixes ("guide/", "web/routing.md"),
+that still has sentences of the English page. With path prefixes ("guide/", "web/routing.md"),
 only those pages are checked.
 """
 import pathlib, re, sys
@@ -52,6 +52,30 @@ def facts(text, locale=None):
     }
 
 
+def sentences(text, locale=None):
+    """The lines of prose of a page that read as a sentence: five words or
+    more outside code, ids and link targets."""
+    found = []
+    # A script and a <pre> are code, as a fenced block is.
+    prose = re.sub(r"<(script|pre)\b.*?</\1>", "", "\n".join(split(text)[1]), flags=re.S)
+    for line in prose.split("\n"):
+        line = re.sub(r"\s*\{#[^}]+\}\s*$", "", line.strip())
+        if locale:
+            line = re.sub(rf"""((?:\]\(|href="|withBase\(['"])){re.escape('/' + locale)}/""", r"\1/", line)
+        # The text of a link may be the English title of its target, which
+        # locale-titles.py translates: it does not count.
+        words = re.sub(r"`[^`]*`|\[[^\]]*\]\([^)]*\)|<[^>]*>", " ", line)
+        if not line.startswith(("<<<", "import ", "const ", "description:")) and len(re.findall(r"[a-z]{2,}", words)) >= 5:
+            found.append(line)
+    return found
+
+
+def untranslated(text, english, locale):
+    """The sentences of a page that are word for word those of the English one."""
+    theirs = set(sentences(english))
+    return [line for line in sentences(text, locale) if line in theirs]
+
+
 def main():
     locale, prefixes = sys.argv[1], sys.argv[2:]
     problems = 0
@@ -79,9 +103,10 @@ def main():
                     missing = [x for x in theirs[name] if x not in ours[name]][:4]
                     extra = [x for x in ours[name] if x not in theirs[name]][:4]
                     print(f"{relative}: {name} differ; missing {missing}, unexpected {extra}")
-        if not re.search(r"[぀-ヿ一-鿿]", text):
+        left = untranslated(text, english.read_text(encoding="utf-8"), locale)
+        if left:
             problems += 1
-            print(f"{relative}: not translated yet")
+            print(f"{relative}: {len(left)} line(s) still in English, first: {left[0][:70]!r}")
     print(f"{locale}: {problems} problem(s)")
     sys.exit(1 if problems else 0)
 

@@ -1,4 +1,5 @@
 import {existsSync} from "node:fs";
+import rtlcss from "postcss-rtlcss";
 import {fileURLToPath} from "node:url";
 import {type DefaultTheme, defineConfig} from "vitepress";
 import {type LocaleKey, localeKeys, locales} from "./i18n";
@@ -61,10 +62,11 @@ function nav(prefix: string, text: {guide: string; web: string; command: string;
 
 /** What a language changes in the site: its texts, its top bar and its sidebars. */
 function localeConfig(key: LocaleKey) {
-    const {label, lang, description, nav: text, versionMenu, theme} = locales[key];
+    const {label, lang, dir, description, nav: text, versionMenu, theme} = locales[key];
     return {
         label,
         lang,
+        ...(dir ? {dir} : {}),
         description,
         themeConfig: {
             nav: nav(`/${key}`, text, versionMenu),
@@ -110,8 +112,18 @@ export default defineConfig({
     cleanUrls: true,
     lastUpdated: true,
     sitemap: {hostname: origin},
+    // Arabic is written from right to left: this turns each rule of the theme
+    // that names a side (margin-left, right: 0) into one rule per direction.
+    // The prefixes keep the weight of the selectors as it was.
+    vite: {
+        css: {
+            postcss: {
+                plugins: [rtlcss({ltrPrefix: ':where([dir="ltr"])', rtlPrefix: ':where([dir="rtl"])'})],
+            },
+        },
+    },
     // The English pages are at the root. A language has a folder of its own
-    // (docs/zh/, docs/ja/) and its words in i18n.ts.
+    // (docs/zh/, docs/ja/, ...) and its words in i18n.ts.
     locales: {
         root: {label: "English", lang: "en-US"},
         ...Object.fromEntries(localeKeys.map((key) => [key, localeConfig(key)])),
