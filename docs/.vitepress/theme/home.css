@@ -221,6 +221,38 @@
   transform: translateX(3px);
 }
 
+.cho-install-runtimes {
+  display: flex;
+  gap: 4px;
+  margin-top: 24px;
+}
+
+.cho-install-runtimes button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--cho-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cho-install-runtimes button:hover {
+  color: var(--cho-ink);
+}
+
+.cho-install-runtimes button[aria-pressed="true"] {
+  border-color: var(--cho-line);
+  background: var(--cho-card);
+  color: var(--cho-ink);
+}
+
+.cho-install-runtimes + .cho-install {
+  margin-top: 8px;
+}
+
 .cho-install {
   position: relative;
   display: inline-flex;
@@ -234,7 +266,7 @@
   border-radius: 8px;
   background: var(--cho-card);
   font-family: var(--vp-font-family-mono);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .cho-install > span:first-child {
@@ -385,7 +417,7 @@
 
 .cho-editor .cho-code.vp-doc code {
   padding: 0 20px;
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.85;
 }
 
@@ -1063,7 +1095,7 @@
   .cho-install {
     gap: 6px;
     padding-left: 10px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .cho-install > code {

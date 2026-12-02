@@ -11,4 +11,5 @@ openApi(app, {
   },
 });
 
-await serve(app.handler, { hostname: "127.0.0.1", port: 3000 });
+const server = await serve(app, { hostname: "127.0.0.1", port: 3000 });
+console.log("Documentation on http://127.0.0.1:" + server.port + "/docs");

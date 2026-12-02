@@ -1,3 +1,7 @@
+---
+description: "What chō is: an open-source TypeScript framework for HTTP APIs, command-line tools and message consumers, under the MIT License."
+---
+
 # About chō
 
 chō is an open-source TypeScript framework for HTTP APIs, command-line tools and message consumers. The same module can supply a catalog, database client or other service to all three applications. Each entry point decides how to present the result to its caller.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 551" role="img" aria-labelledby="title desc">
   <title id="title">Command selection and execution</title>
-  <desc id="desc">Help, version and an empty named-action invocation print output and return zero. An unknown action returns one. For a selected command, the controller and its dependencies are resolved on first use. Feature, controller and method middleware wrap the action. The launcher receives the exit code.</desc>
+  <desc id="desc">Help, version and an empty named-action invocation print output and return zero. An unknown action returns one. For a selected command, the controller and its dependencies are resolved on first use. Module, controller and method middleware wrap the action. The launcher receives the exit code.</desc>
   <style>
     svg { --ink: #142139; --muted: #51637a; --brand: #153ca6; --paper: #f8fbff; --surface: #fff; --tint: #eef4fc; --border: #d9e3ef; }
     @media (prefers-color-scheme: dark) {
@@ -40,7 +40,7 @@
     <text class="body" x="332" y="240" text-anchor="middle">On first use</text></g>
   <path class="edge" d="M334 261 V281" marker-end="url(#tip)"/>
   <g><rect class="node" x="237" y="283" width="190" height="44" rx="9"/>
-    <text class="name" x="332" y="311" text-anchor="middle">Feature middleware</text></g>
+    <text class="name" x="332" y="311" text-anchor="middle">Module middleware</text></g>
   <path class="edge" d="M334 327 V345" marker-end="url(#tip)"/>
   <g><rect class="node" x="237" y="347" width="190" height="44" rx="9"/>
     <text class="name" x="332" y="375" text-anchor="middle">Controller middleware</text></g>

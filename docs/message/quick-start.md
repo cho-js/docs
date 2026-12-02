@@ -1,6 +1,28 @@
+---
+description: Subscribe a method to a topic with @chojs/message, deliver a message in memory on Deno, Node.js or Bun, then give the same application a broker.
+---
+
 # Receive an inventory message
 
-Deliver a shipment notice to a handler, inspect its JSON payload and close the application. This first example runs entirely in one process. Install `@chojs/message` using [project setup](/guide/getting-started).
+Deliver a shipment notice to a handler, inspect its JSON payload and close the application. The first three steps run in one process, with no broker. The last one gives the same application a broker. Begin in a project directory: [Set up a chō project](/guide/getting-started) creates one for each runtime. The one package this tutorial needs is `@chojs/message`:
+
+::: code-group
+
+```sh [Deno]
+deno add jsr:@chojs/message
+```
+
+```sh [Node.js]
+npx jsr add @chojs/message
+```
+
+```sh [Bun]
+bunx jsr add @chojs/message
+```
+
+:::
+
+On Node.js the project must also be an ES module (`"type": "module"` in `package.json`) and have `tsx` installed, as the setup page does: the entry points below use top-level `await`, and `tsx` runs the TypeScript decorators.
 
 ## 1. Subscribe to a topic
 
@@ -14,16 +36,16 @@ Save the following as `app.ts`. The topic segments in the decorators combine int
 
 ## 2. Deliver a message
 
-Save the entry point as `main.ts`. The key identifies the delivery in this example. The topic selects the handler.
+Save the entry point as `main.ts` beside `app.ts`. The topic selects the handler.
 
 <<< @/examples/message/main.ts
 
-`key` identifies the copy and `value` carries the shipment as JSON text. `await app.handle(...)` waits for the handler to finish. The `finally` block releases the application even when delivery rejects.
+`value` carries the shipment as JSON text. A delivery can also have a `key` and `headers`: this handler reads neither. `await app.handle(...)` waits for the handler to finish. The `finally` block releases the application even when delivery rejects.
 
 ::: code-group
 
 ```sh [Deno]
-deno run main.ts
+deno run --allow-env main.ts
 ```
 
 ```sh [Node.js]
@@ -36,18 +58,44 @@ bun run main.ts
 
 :::
 
-Expect `Received 9780140268867 on books.received`. The promise returned by `handle` resolves to `undefined` because this subscription returns nothing. To answer a lookup, [return a reply](/message/replies).
+Each prints:
 
-## 3. Exercise a failure
+```text
+Received 9780140268867 on books.received
+```
 
-Change `value` to `'{"isbn":17}'` and run the program again. The handler throws `Expected a string isbn` and `handle` rejects. The `finally` block releases the application in either case. Changing the topic to `books.missing` tests a different failure, because there is no subscription for that name.
+On Deno, `--allow-env` is needed because chō reads the `CHO_DEBUG` and `CHO_DEBUGLOG` variables when it creates the application; without the flag Deno stops and asks for the permission. The promise returned by `handle` resolves to `undefined` because this subscription returns nothing. To answer a lookup, [return a reply from the subscription](/message/replies).
 
-## Connect a broker
+## 3. Try it: two failures
 
-Once the handler works in memory, pass a linker to `ChoMessage.create` and call `await app.start()`. The linker subscribes to the compiled topics and forwards deliveries into the same handlers. To have another service ask for a result over the network, follow the [NATS request/reply guide](/message/nats). To consume Kafka events with retries and dead letters on Node.js, Deno or Bun, follow the [Kafka guide](/message/kafka). On [Cloudflare Workers](/guide/cloudflare-workers), use `app.handle` for local delivery.
+Each change below makes `handle` reject. `main.ts` does not catch the error, so the runtime prints it with a stack trace and the process ends with a nonzero status. The `finally` block has released the application by then.
 
-On NATS, use [JetStream](/message/jetstream) to retain shipments published while the inventory worker is offline. To validate each shipment before the handler runs, adapt the [message arguments example](/message/arguments).
+| Change in `main.ts` | The run ends with |
+| --- | --- |
+| The value becomes `'{"isbn":17}'` | `TypeError: Expected a string isbn`, thrown by the handler |
+| The topic becomes `"books.missing"` | `ChoError: ChoMessage.handle(): no handler for the topic "books.missing"`. Its code is [`CHO_MESSAGE_UNKNOWN_TOPIC`](/reference/error-codes#CHO_MESSAGE_UNKNOWN_TOPIC), and no handler ran |
 
-## Observe the delivery contract
+A caller that awaits `handle` therefore knows whether a delivery was handled. A broker adapter uses the same answer to acknowledge the message or to apply its failure policy. Restore the valid shipment before the next step.
 
-Deliver the same topic once with the valid ISBN payload and once with a missing ISBN. Await each call. The fulfilled call means the handler completed, while the rejected call exposes the failure to its caller. A broker adapter can then apply its own retry or reply policy.
+## 4. Connect a broker
+
+`main.ts` delivers by hand. A worker hands that job to a linker, the object of a broker adapter that subscribes the application's topics. Save this file as `worker.ts` beside `app.ts`. It uses the Kafka adapter.
+
+<<< @/examples/message/worker.ts
+
+1. `Library` is the module of `app.ts`, unchanged. The `linker` option is the only thing the broker adds to `ChoMessage.create`, and creation still connects to nothing.
+2. `await app.start()` connects and subscribes to `books.received`. If the broker cannot be reached it rejects, and the `catch` block closes the application before the error ends the process.
+3. The connection keeps the process running. `SIGINT` (Ctrl+C) and `SIGTERM` call `app.close()`, which stops intake, waits for the deliveries in hand and disconnects.
+
+This file needs the adapter package and a running broker. [Consume inventory events from Kafka](/message/kafka) installs `@chojs/vendor-kafka`, starts a broker, creates the two topics, runs this `worker.ts` and publishes the shipment of step 2. The worker then prints the same `Received 9780140268867 on books.received`.
+
+The other brokers change the `linker` lines and nothing in `app.ts`:
+
+| I need | Follow |
+| --- | --- |
+| To choose between the brokers | [Compare delivery and reply support](/message/transports) |
+| A caller that waits for an answer | [Ask a service for a reply over NATS](/message/nats) |
+| Events kept while the worker is offline, on NATS | [Deliver inventory events with NATS JetStream](/message/jetstream) |
+| A consumer group with retries and dead letters | [Consume inventory events from Kafka](/message/kafka) |
+
+On [Cloudflare Workers](/guide/cloudflare-workers) no adapter runs: deliver with `app.handle`. To validate each shipment before the handler runs, continue with [Read and validate message arguments](/message/arguments). To check the handler in a test, see [Test a subscription without a broker](/message/testing).

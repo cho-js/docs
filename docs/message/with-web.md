@@ -1,10 +1,32 @@
+---
+description: Give an HTTP controller and a message subscriber the same service instances with ChoMessage.from, and close a listener and a consumer in order.
+---
+
 # Share a store between HTTP and messages
 
 An HTTP controller and a message subscriber can use the same inventory instance. Create the web application first and pass its injector to `ChoMessage.from`. An update made by the subscriber is then visible to the HTTP handler.
 
 ## Run both entry points in one process
 
-Install `@chojs/web` and `@chojs/message`. Save the following as `main.ts` in your [configured project](/guide/getting-started).
+In a [project set up for your runtime](/guide/getting-started), add the two packages.
+
+::: code-group
+
+```sh [Deno]
+deno add jsr:@chojs/web jsr:@chojs/message
+```
+
+```sh [Node.js]
+npx jsr add @chojs/web @chojs/message
+```
+
+```sh [Bun]
+bunx jsr add @chojs/web @chojs/message
+```
+
+:::
+
+Save the following as `main.ts`. It needs no broker and no port: it delivers one message and sends one HTTP request in memory.
 
 <<< @/examples/shared/app.ts
 
@@ -16,7 +38,7 @@ Install `@chojs/web` and `@chojs/message`. Save the following as `main.ts` in yo
 ::: code-group
 
 ```sh [Deno]
-deno run main.ts
+deno run --allow-env main.ts
 ```
 
 ```sh [Node.js]
@@ -29,7 +51,21 @@ bun run main.ts
 
 :::
 
-Expect `{"received":true}`. Repeating the same shipment key leaves the set unchanged. Using `ChoMessage.create(Library)` here would allocate another store. The web endpoint would then report `false`.
+```json
+{"received":true}
+```
+
+On Deno, `--allow-env` lets chō read its two debug variables without a permission prompt. Repeating the same shipment key leaves the set unchanged.
+
+## Try it: two stores by mistake
+
+In `main.ts`, replace `ChoMessage.from(web.injector)` with `ChoMessage.create(Library)` and run it again.
+
+```json
+{"received":false}
+```
+
+`create` builds a second injector with its own `Inventory`. The subscriber added the key to that one, and the HTTP handler read the first. Put `ChoMessage.from(web.injector)` back.
 
 ## Scope middleware to its transport
 
@@ -37,10 +73,16 @@ Keep HTTP and message controllers separate. In a module that declares both kinds
 
 ## Who owns the injector
 
-Configure provider overrides on `ChoWeb.create`. `ChoMessage.from` borrows the injector and accepts its own prefix, linker and fallback error handler. Closing the consumer drains its deliveries and leaves the shared dependencies available to the owner.
+Configure provider overrides on `ChoWeb.create`. `ChoMessage.from` borrows the injector and accepts its own `prefix`, `linker` and `onError`. Giving it `overrides` is rejected with `CHO_CORE_UNKNOWN_OPTION`. Closing the consumer drains its deliveries and leaves the shared dependencies available to the owner.
 
-With a real listener and a broker, stop accepting HTTP traffic and close the consumer before disposing the web application. Await both drains before closing shared storage. The example uses nested `finally` blocks so the owner also closes if consumer creation or processing fails.
+## Run a listener and a consumer together
 
-## Check instance ownership
+A deployed service listens on a port and consumes from a broker in one process. In `main.ts`, keep the classes and replace everything from `const web` to the end with the following. Add the imports the new lines use: `process` from `node:process`, `serve` from `@chojs/web/serve` and `KafkaLinker` from `@chojs/vendor-kafka`.
 
-Deliver a shipment, request its status over HTTP and then close the message application. The HTTP owner should still have access to the same inventory. Close the web application last so the store remains available until both entry points finish using it.
+<<< @/examples/message/with-web-server.ts#entry
+
+The order of `shutdown` matters. The listener closes first, so no new request arrives, and `closeTimeout` bounds the wait for the requests in hand. The consumer closes second: it stops intake and waits for its deliveries, which may still write to the shared store. The web application closes last, because it owns the injector and disposes the shared instances. `messages.close()` never disposes them.
+
+This entry point needs `@chojs/vendor-kafka`, a running broker and the two topics `books.received` and `books.received.failed`: [Consume inventory events from Kafka](/message/kafka) has the commands. If its `worker.ts` is running, stop it first, because both use the group `inventory` and would share the records. On Deno the run command is `deno run --allow-read --allow-net --allow-env main.ts`. On Node.js and Bun it is the one above.
+
+With the service running, `curl http://localhost:3000/shipments/copy-17` answers `{"received":false}`. Publish a record with the key `copy-17`, for example with `publish.ts` of the [Kafka page](/message/kafka#publish-with-the-linked-producer), and the same request answers `{"received":true}`.

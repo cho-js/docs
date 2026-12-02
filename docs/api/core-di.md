@@ -1,8 +1,13 @@
 ---
 outline: 2
+description: "API reference of @chojs/core/di: every export of the entry point, each with a usage example."
 ---
 
 # @chojs/core/di
+
+::: warning Internal package
+`@chojs/core` is internal: it is the foundation the chō packages are built on. An application does not import it. It imports from [`@chojs/web`](/api/web), [`@chojs/command`](/api/command) or [`@chojs/message`](/api/message), which re-export everything an application needs from the core. This page is for authors of extensions and adapters. The functions of the core are named in `snake_case`, which in chō marks an internal API: they carry no compatibility promise, and can change in any release, without a major version.
+:::
 
 Extension authors can use this entry point to normalize decorator calls, record method metadata and resolve a handler in its declaring module. [Implement decorators and resolve handlers](/advanced/cho-module) · [Browse all packages](/api/)
 

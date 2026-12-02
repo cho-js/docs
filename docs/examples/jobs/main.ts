@@ -1,25 +1,13 @@
-import {
-  add_to_metadata_object, type ChoMethodDecorator, Controller,
-  decorated_method, Injector, Module,
-} from "@chojs/core/di";
-
-const JOB = Symbol.for("library.jobs.name");
-
-function Job(name: string): ChoMethodDecorator {
-  if (!name.trim()) throw new Error("A job needs a name");
-  return (target, context, descriptor) => {
-    const method = decorated_method("@Job()", target, context, descriptor);
-    if (method.static || method.private || typeof method.name !== "string") {
-      throw new Error("@Job() requires a public instance method");
-    }
-    add_to_metadata_object(method.meta, { [JOB]: name });
-  };
-}
+import { Controller, Injector, Module } from "@chojs/core/di";
+import { JOB, Job } from "./job.ts";
 
 @Controller()
 class CatalogJobs {
   @Job("refresh")
   refresh() { console.log("Catalog refreshed"); }
+
+  @Job("reindex")
+  reindex() { console.log("Catalog reindexed"); }
 }
 
 @Module({ controllers: [CatalogJobs] })
@@ -40,6 +28,7 @@ try {
     }
   }
 
+  console.log("Jobs: " + [...jobs.keys()].join(", "));
   const refresh = jobs.get("refresh");
   if (!refresh) throw new Error("Missing refresh job");
   await refresh();

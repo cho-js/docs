@@ -1,8 +1,14 @@
+---
+description: List the endpoints of a chō application and draw its modules and dependencies with @chojs/dev, without starting it.
+---
+
 # Inspect an application
 
-`@chojs/dev` lists the handlers an application exposes and shows how their modules and dependencies are connected. Pass the root module to inspect its decorator metadata without starting the application or invoking provider factories.
+`@chojs/dev` lists the handlers an application exposes and shows how its modules and dependencies are connected. Give it the root module: it reads the decorator metadata without starting the application or calling a provider factory.
 
-Add the development tools to the project you want to inspect.
+The samples on this page import `Library` and `createApp` from the `app.ts` of [Build a writable book catalog](/web/example). The `app.ts` of [Serve a book as JSON](/web/quick-start) exports the same two names and works too, with one route and no provider. Save each sample beside `app.ts`.
+
+## Install the development tools
 
 ::: code-group
 
@@ -20,68 +26,155 @@ bunx jsr add @chojs/dev
 
 :::
 
-## Find the handler for an endpoint
+## List the endpoints
 
-In a [generated web project](/guide/create-workspace), import the root module from `app.ts`. The endpoint table puts the HTTP method and path alongside the controller handler and declaring module.
+Save this file as `inspect.ts`.
 
 ```ts
-import { endpoints, formatEndpoints, printEndpoints } from "@chojs/dev";
-import { AppModule } from "./app.ts";
+import { endpoints, printEndpoints } from "@chojs/dev";
+import { createApp, Library } from "./app.ts";
 
-printEndpoints(AppModule);
-const http = formatEndpoints(AppModule, { types: ["http"] });
-const sockets = endpoints(AppModule).filter(endpoint => endpoint.type === "ws");
-console.log(http, sockets.map(endpoint => endpoint.path));
+printEndpoints(Library);
+
+const app = await createApp();
+try {
+  printEndpoints(app, { types: ["http"] });
+  for (const endpoint of endpoints(app)) {
+    console.log(endpoint.type, endpoint.method, endpoint.path, endpoint.handler);
+  }
+} finally {
+  await app.close();
+}
 ```
 
-Use `endpoints` for structured records, `formatEndpoints` to get a string, or `printEndpoints` to write the table to the console. The two table functions take `FormatEndpointsOptions`. Filter by any `ChoDevEndpointType`: `http`, `sse`, `ws`, `message` or `command`. Inspect a Web or Message application instance to include its configured prefix and, for Web, routes already added with `app.mount`. For command discovery, pass the root module.
+::: code-group
+
+```sh [Deno]
+deno run --allow-env inspect.ts
+```
+
+```sh [Node.js]
+npx tsx inspect.ts
+```
+
+```sh [Bun]
+bun run inspect.ts
+```
+
+:::
+
+```text
+HTTP
+POST  /books      Books.create  Library  middleware
+GET   /books/:id  Books.find    Library  middleware
+HTTP
+POST  /api/books      Books.create  Library  middleware
+GET   /api/books/:id  Books.find    Library  middleware
+http POST /api/books create
+http GET /api/books/:id find
+```
+
+Each line has what is reached, the method that handles it, its module, and the names of the middleware that run for it. Here `middleware` is the name of the function `validate()` returns.
+
+The first table is read from the root module alone, so nothing is created. The second is read from the application, which adds what only it knows: the `api` prefix, and for a web application the routes already added with `app.mount`. A web or a message application can be given. For a command-line application, give the root module.
+
+| Function | Gives |
+| --- | --- |
+| `printEndpoints(target, options?)` | The table, written with `console.log` |
+| `formatEndpoints(target, options?)` | The table, as a string |
+| `endpoints(target)` | The endpoints as records of type `ChoDevEndpoint` |
+
+The one option is `types`: the endpoint types to show, among `"http"`, `"sse"`, `"ws"`, `"message"` and `"command"`.
 
 ## Trace a dependency
 
-```ts
-import { filterGraph, inspect, toDot, toMermaid } from "@chojs/dev";
-import { AppModule } from "./app.ts";
+Save this file as `graph.ts` and run it like `inspect.ts`.
 
-const graph = inspect(AppModule);
+```ts
+import { filterGraph, inspect, toMermaid } from "@chojs/dev";
+import { Library } from "./app.ts";
+
+const graph = inspect(Library);
 if (graph.error) console.error(graph.error.code, graph.error.message);
 
-const controller = graph.nodes.find(node => node.kind === "controller");
+for (const edge of graph.edges) {
+  console.log(edge.kind + ": " + edge.from + " -> " + edge.to);
+}
+
+const controller = graph.nodes.find((node) => node.kind === "controller");
 if (controller) {
   const nearby = filterGraph(graph, { around: controller.id, depth: 1 });
   console.log(toMermaid(nearby));
 }
-console.log(toDot(graph, { kinds: ["module"] }));
 ```
 
-`inspect` takes a `ChoDevTarget` (a root module, injector, supported application or existing graph) and returns a serializable `ChoDevGraph`. The graph holds the root ID, nodes, edges and an optional diagnostic in `error`. A missing or ambiguous dependency leaves a partial graph with a diagnostic. Look for a node of kind `missing` and follow its incoming edges to see who requested it. Invalid module metadata, including circular imports, can throw before a model is available.
+```text
+injects: Library/Books -> Library/Catalog
+flowchart LR
+  subgraph n0["Library"]
+    n1["Catalog"]
+    n2(["Books"])
+    n3[/"POST /books"/]
+    n4[/"GET /books/:id"/]
+  end
+  n2 --> n1
+  n2 --- n3
+  n2 --- n4
+```
 
-`filterGraph` takes a `ChoDevFilter`. Combine `kinds` with a case-insensitive `search` for a name, route, topic or command. For a neighborhood, use an actual node ID in `around`. The default `depth` is one step. Matching endpoints retain their controller and module for context. `toMermaid` and `toDot` accept the same filter and return diagram source suitable for Mermaid or Graphviz.
+The first line is the one dependency of the catalog: the controller `Books` injects the provider `Catalog`, both declared in `Library`. The rest is Mermaid source for the controller and what is one step from it. Paste it into a Markdown file on GitHub, or into any Mermaid viewer, to see the drawing.
+
+`inspect` takes a `ChoDevTarget` (a root module, an injector, a web or message application, or an existing graph) and returns a serializable `ChoDevGraph`. The graph holds the root ID, the nodes, the edges and an optional diagnostic in `error`. A missing or ambiguous dependency leaves a partial graph with a diagnostic: look for a node of kind `missing`, and follow its incoming edges to see who requested it. Invalid module metadata, including circular imports, throws before a graph is available.
+
+`filterGraph` takes a `ChoDevFilter`. Combine `kinds` with a case-insensitive `search` for a name, a route, a topic or a command. For a neighborhood, give the ID of a node in `around`. The default `depth` is one step. A matching endpoint keeps its controller and its module for context. `toMermaid` and `toDot` accept the same filter and return diagram source for Mermaid or Graphviz.
 
 | Model type | What to read |
 | --- | --- |
-| `ChoDevNode`, `ChoDevNodeKind` | Narrow by `kind`. Every node has an ID, a display name and an owning module. |
-| `ChoDevModule`, `ChoDevController` | Read middleware names and the assigned error handler. A module also identifies whether it is the root. |
-| `ChoDevProvider`, `ChoDevMissing` | Identify a declared token or a dependency the graph could not resolve. |
-| `ChoDevEndpoint`, `ChoDevSocketEvent` | Read the handler and its path, topic or command. Socket endpoints also list handled events. |
-| `ChoDevEdge` | Follow `from` and `to` for an `imports`, `exports` or `injects` relation. |
-| `ChoDevInjector`, `ChoDevApplication` | Structural interfaces for inspecting an existing injector or application. |
-| `ChoDevErrorCode` | Distinguish invalid targets, invalid option values and unknown node IDs. |
+| `ChoDevNode`, `ChoDevNodeKind` | Narrow by `kind`. Every node has an ID, a display name and an owning module |
+| `ChoDevModule`, `ChoDevController` | Middleware names and the assigned error handler. A module also says whether it is the root |
+| `ChoDevProvider`, `ChoDevMissing` | A declared token, or a dependency the graph could not resolve |
+| `ChoDevEndpoint`, `ChoDevSocketEvent` | The handler and its path, topic or command. A socket endpoint also lists its handled events |
+| `ChoDevEdge` | `from` and `to` of an `imports`, `exports` or `injects` relation |
+| `ChoDevInjector`, `ChoDevApplication` | Structural interfaces for inspecting an existing injector or application |
+| `ChoDevErrorCode` | The [codes of the package](/reference/error-codes#chojs-dev): an invalid target, an invalid option, an unknown node ID |
 
 ## Open the graph in a browser
 
-Create the web application from its decorated root module, then call `devRoutes` in the development launcher. If the snapshot should include an OpenAPI UI, call `openApi` first. This example uses the generated web project's `AppModule` and is intended for local development.
+`devRoutes` mounts an interactive page on a web application. Save this file as `dev.ts`. It is a second launcher, beside `main.ts`, for use on your machine.
 
 ```ts
 import { devRoutes } from "@chojs/dev";
-import { ChoWeb } from "@chojs/web";
 import { serve } from "@chojs/web/serve";
-import { AppModule } from "./app.ts";
+import { createApp } from "./app.ts";
 
-const app = await ChoWeb.create(AppModule);
+const app = await createApp();
 devRoutes(app, { title: "Library application" });
-await serve(app, { port: 3000 });
+const server = await serve(app, { hostname: "127.0.0.1", port: 3000 });
+console.log("Graph on http://127.0.0.1:" + server.port + "/__cho");
 ```
 
-Open `http://localhost:3000/__cho` for the interactive diagram or `/__cho/graph.json` for the snapshot. Both routes sit outside the application's global prefix. The snapshot captures routes registered before `devRoutes`. To restrict access, supply authentication middleware in `DevRoutesOptions.middlewares` for both endpoints. Feature and controller middleware cover their declared endpoints. Router middleware can still wrap the developer routes. Set `route` to change their common base. The accepted web application interface is `ChoDevWebApplication`.
+::: code-group
 
-For a standalone report, save the HTML string returned by `graphPage(AppModule, { title: "Library" })`. The page embeds the model and loads the viewer libraries from a CDN. To host them yourself, set `assets` in `GraphPageOptions` or `DevRoutesOptions` to a directory containing `cytoscape.min.js`, `elk.bundled.js` and `cytoscape-elk.js`. The exported `PAGE_VERSIONS` lists the versions used by the viewer.
+```sh [Deno]
+deno run --allow-env --allow-net dev.ts
+```
+
+```sh [Node.js]
+npx tsx dev.ts
+```
+
+```sh [Bun]
+bun run dev.ts
+```
+
+:::
+
+It prints `Graph on http://127.0.0.1:3000/__cho`. Open that address for the diagram, or `/__cho/graph.json` for the graph as JSON. The page loads its drawing libraries from a CDN, so the browser needs the network. Stop the server with Ctrl+C.
+
+::: warning Do not mount it in production
+The page shows the modules, the providers and the routes of the application to whoever can reach the route. Keep `devRoutes` in a development launcher, or protect its two routes with authentication middleware in the `middlewares` option. When it is mounted with no `middlewares` and `NODE_ENV` is `production`, `devRoutes` writes a warning to `console.error` and mounts the routes all the same.
+:::
+
+Both routes sit outside the global prefix of the application: here `/__cho`, not `/api/__cho`. Set `route` to change their common base. No middleware of a module or a controller runs for them. They have only the `middlewares` of the options. The graph is read once, when `devRoutes` is called: it lists the routes mounted before the call, so call `openApi` first if its routes should appear.
+
+For a standalone report, save the HTML string returned by `graphPage(Library, { title: "Library" })`. The page embeds the graph and loads the viewer libraries from a CDN. To host them yourself, set `assets` in `GraphPageOptions` or `DevRoutesOptions` to a directory that contains `cytoscape.min.js`, `elk.bundled.js` and `cytoscape-elk.js`. The exported `PAGE_VERSIONS` lists the versions the viewer uses.

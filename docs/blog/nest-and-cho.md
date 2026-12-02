@@ -1,3 +1,7 @@
+---
+description: The architectural decisions of NestJS that I think deserve another look, and how chō answers each of them.
+---
+
 # The Architectural Problems with NestJS 
 
 (and why I built chō)
@@ -188,6 +192,8 @@ In my view, configuration, dependency visibility, instance ownership, and asynch
 
 They should not require a collection of conventions layered on top of it.
 
+chō's answer is one function. `configure(Module, { providers })` returns a new module in which the providers you give replace the module's own, and it is written the same way whether the root module or a feature module imports the result. A provider factory can be synchronous or asynchronous, so there is no second API for the asynchronous case. [Configure a library module for an application](/di/configured-modules)
+
 ## 5. JavaScript Is No Longer Synonymous with Node.js
 
 When NestJS was originally designed, targeting Node.js was an entirely reasonable decision.
@@ -289,7 +295,7 @@ HTTP requests, command-line commands, and incoming messages are different entry 
 
 chō supports HTTP applications, CLI applications, and message consumers through a consistent programming model.
 
-Its Apache Kafka consumers can run on Node.js, Deno, and Bun.
+Its Apache Kafka consumers run on Node.js. On Deno and Bun the adapter is tested, not promised: its tests pass there against a broker, and the CI does not run them ([note 16 of the compatibility table](/reference/compatibility#note-16)).
 
 ## Conclusion
 

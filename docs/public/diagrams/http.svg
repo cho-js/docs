@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 562" role="img" aria-labelledby="title desc">
   <title id="title">A matched HTTP request</title>
-  <desc id="desc">Read down the left and back up the right. Router middleware surrounds matching. Feature module, controller and method middleware wrap argument extraction and the decorated handler. A successful result becomes a Response before middleware resumes in reverse order.</desc>
+  <desc id="desc">Read down the left and back up the right. The router matches the verb and the path first. Its middleware, if configured, then wraps the matched route. Feature module, controller and method middleware wrap argument extraction and the decorated handler. A successful result becomes a Response before middleware resumes in reverse order.</desc>
   <style>
     svg { --ink: #142139; --muted: #51637a; --brand: #153ca6; --paper: #f8fbff; --surface: #fff; --tint: #eef4fc; --border: #d9e3ef; }
     @media (prefers-color-scheme: dark) {
@@ -20,16 +20,16 @@
   <text class="label" x="113" y="33" text-anchor="middle">Request · enter ↓</text>
   <text class="label" x="327" y="33" text-anchor="middle">Response · unwind ↑</text>
   <g><rect class="node" x="15" y="49" width="197" height="56" rx="9"/>
-    <text class="name" x="113.5" y="74" text-anchor="middle">Router middleware</text>
-    <text class="body" x="113.5" y="95" text-anchor="middle">If configured</text></g>
+    <text class="name" x="113.5" y="74" text-anchor="middle">Match verb and path</text>
+    <text class="body" x="113.5" y="95" text-anchor="middle">Find the route</text></g>
   <g><rect class="node" x="228" y="49" width="197" height="56" rx="9"/>
     <text class="name" x="326.5" y="74" text-anchor="middle">Send response</text>
     <text class="body" x="326.5" y="95" text-anchor="middle">Back to the caller</text></g>
   <path class="edge" d="M113 105 v18" marker-end="url(#tip)"/>
   <path class="edge" d="M327 125 v-18" marker-end="url(#tip)"/>
   <g><rect class="node" x="15" y="125" width="197" height="56" rx="9"/>
-    <text class="name" x="113.5" y="150" text-anchor="middle">Match verb and path</text>
-    <text class="body" x="113.5" y="171" text-anchor="middle">Create route context</text></g>
+    <text class="name" x="113.5" y="150" text-anchor="middle">Router middleware</text>
+    <text class="body" x="113.5" y="171" text-anchor="middle">If configured</text></g>
   <g><rect class="node" x="228" y="125" width="197" height="56" rx="9"/>
     <text class="name" x="326.5" y="150" text-anchor="middle">Router middleware</text>
     <text class="body" x="326.5" y="171" text-anchor="middle">After await next()</text></g>

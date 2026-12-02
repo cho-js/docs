@@ -1,11 +1,15 @@
 import {defineConfig} from "vitepress";
 import {sidebar} from "./sidebar";
 
-// The path the site is served under: "/" locally, "/cho-docs/" on GitHub
-// Pages (set by the deploy workflow through DOCS_BASE).
-const base = '/'; // `${(process.env.DOCS_BASE ?? "").replace(/\/+$/, "")}/`;
+// The path the site is served under. The site has a domain of its own
+// (chojs.io), so it is the root.
+const base = '/';
 
 const origin = "https://chojs.io";
+
+// The release of chō the pages describe: shown in the top bar. Change it
+// when the pages are brought up to a newer release.
+const choVersion = "3.9.1";
 const sectionBanners: Record<string, string> = {
     guide: "guides", di: "guides", advanced: "guides",
     web: "web", adapters: "web", recipes: "web",
@@ -20,11 +24,13 @@ export default defineConfig({
     base,
     title: "chō",
     description:
-        "chō is a TypeScript framework for enterprise applications. Run HTTP APIs on Deno, Node.js, Bun and Cloudflare Workers, and Kafka consumers on Node.js, Deno and Bun.",
+        "chō is a TypeScript framework for modular applications: HTTP APIs, command-line tools and message consumers, on Deno, Node.js, Bun and Cloudflare Workers.",
     lang: "en-US",
     cleanUrls: true,
     lastUpdated: true,
+    sitemap: {hostname: origin},
     head: [
+        ["link", {rel: "preconnect", href: "https://fonts.googleapis.com"}],
         ["link", {rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "anonymous"}],
         ["link", {
             rel: "stylesheet",
@@ -69,6 +75,7 @@ gtag('js', new Date());`,
         const image = imageUrl.href;
         const alt = cover?.alt ?? `chō — ${bannerLabels[banner]}, with the blue butterfly logo`;
         return [
+            ["link", {rel: "canonical", href: url}],
             ["meta", {property: "og:type", content: route ? "article" : "website"}],
             ["meta", {property: "og:site_name", content: "chō"}],
             ["meta", {property: "og:url", content: url}],
@@ -92,18 +99,18 @@ gtag('js', new Date());`,
     },
     themeConfig: {
         siteTitle: false,
-        logo: {light: "/cho.svg", dark: "/press/cho-on-dark.svg"},
+        logo: {light: "/cho.svg", dark: "/press/cho-on-dark.svg", alt: "chō"},
         outline: [2, 3],
         search: {provider: "local"},
         nav: [
-            {text: "Guide", link: "/guide/introduction", activeMatch: "^/(guide|di)/"},
+            {text: "Guide", link: "/guide/introduction", activeMatch: "^/(guide|di)/|^/advanced/inspect-application"},
             {text: "Web", link: "/web/", activeMatch: "^/(web|adapters|recipes)/"},
             {text: "Command", link: "/command/", activeMatch: "^/command/"},
             {text: "Message", link: "/message/", activeMatch: "^/message/"},
-            {text: "API", link: "/api/", activeMatch: "^/(api|reference|advanced)/"},
+            {text: "API", link: "/api/", activeMatch: "^/(api|reference)/|^/advanced/(?!inspect-application)"},
             {text: "Blog", link: "/blog/", activeMatch: "^/blog/"},
             {
-                text: "v3",
+                text: `v${choVersion}`,
                 items: [
                     {text: "Packages on JSR", link: "https://jsr.io/@chojs"},
                     {text: "Releases", link: "https://github.com/cho-js/cho/releases"},

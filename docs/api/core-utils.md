@@ -1,8 +1,13 @@
 ---
 outline: 2
+description: "API reference of @chojs/core/utils: every export of the entry point, each with a usage example."
 ---
 
 # @chojs/core/utils
+
+::: warning Internal package
+`@chojs/core` is internal: it is the foundation the chō packages are built on. An application does not import it. It imports from [`@chojs/web`](/api/web), [`@chojs/command`](/api/command) or [`@chojs/message`](/api/message), which re-export everything an application needs from the core. This page is for authors of extensions and adapters. The functions of the core are named in `snake_case`, which in chō marks an internal API: they carry no compatibility promise, and can change in any release, without a major version.
+:::
 
 Use these utilities when building a transport or extension that needs middleware composition, runtime detection or diagnostic output. [Compose middleware and inspect the runtime](/advanced/core) · [Browse all packages](/api/)
 
@@ -72,6 +77,26 @@ set_env(bindings);
 const setting = env("CHO_DEBUGLOG");
 ```
 
+## JsonSchema {#symbol-JsonSchema}
+
+A JSON Schema, as a plain object.
+
+```ts
+export type JsonSchema = {
+    [keyword: string]: unknown;
+};
+```
+
+### Usage {#JsonSchema-usage}
+
+```ts
+const page: JsonSchema = {
+  type: "object",
+  properties: { page: { type: "integer" }, size: { type: "integer" } },
+  required: ["page"],
+};
+```
+
 ## MiddlewareFn {#symbol-MiddlewareFn}
 
 A middleware function, as `compose` runs it. It wraps the rest of the
@@ -126,6 +151,95 @@ return compose_chain(middlewares, endpoint, {
 ```
 
 [Usage in web/compose.ts](https://github.com/cho-js/cho/blob/30ad35bc87200c47e829d909c582887fc2c055aa/web/compose.ts#L34)
+
+## SchemaIo {#symbol-SchemaIo}
+
+The direction of a schema: what a validator takes, or what it gives.
+
+```ts
+export type SchemaIo = "input" | "output";
+```
+
+### Usage {#SchemaIo-usage}
+
+```ts
+function schemaTitle(io: SchemaIo) {
+  return io === "input" ? "Request" : "Response";
+}
+```
+
+## SchemaTarget {#symbol-SchemaTarget}
+
+The dialect of JSON Schema a validator is asked for: the one of the
+document. OpenAPI 3.1 has draft 2020-12, and AsyncAPI 3 has draft-07.
+
+```ts
+export type SchemaTarget = "draft-07" | "draft-2020-12";
+```
+
+### Usage {#SchemaTarget-usage}
+
+```ts
+// AsyncAPI 3 asks for draft-07, and OpenAPI 3.1 for draft 2020-12
+const target: SchemaTarget = "draft-07";
+const schemas = new Schemas(target, undefined, debuglog("cho:asyncapi"));
+```
+
+## Schemas {#symbol-Schemas}
+
+The schemas of one document.
+
+- A validator is converted once for each direction.
+- Each use of a schema gets a copy of its own: the document is a plain
+  object the application can change.
+- A schema cannot be inlined with its definitions (`$defs`): in a document
+  `#/$defs/User` points to the root. They are moved to `components`,
+  and the references are rewritten.
+
+```ts
+export class Schemas {
+
+    readonly components: Record<string, JsonSchema>;
+    constructor(target: SchemaTarget, to_json_schema: ToJsonSchema | undefined, log: Debuglog);
+    of(validator: ChoValidator, io: SchemaIo, where: string): JsonSchema | undefined;
+    resolve(schema: JsonSchema): JsonSchema;
+}
+```
+
+**`components`** The schemas the document refers to: its `components.schemas`.
+
+**`of`** The schema of a validator.
+
+**`resolve`** Follow a reference to a component: the schema itself, when it is not
+one.
+
+### Usage {#Schemas-usage}
+
+```ts
+const schemas = new Schemas("draft-2020-12", undefined, debuglog("my-docs"));
+const body = schemas.of(validator, "input", "UsersController.create, the body");
+if (body) {
+  console.log(schemas.resolve(body)); // the schema, or the component it refers to
+}
+console.log(schemas.components); // the `components.schemas` of the document
+```
+
+## ToJsonSchema {#symbol-ToJsonSchema}
+
+Turns a validator into a JSON Schema: the `toJsonSchema` option.
+
+```ts
+export type ToJsonSchema = (validator: ChoValidator, io: SchemaIo) => JsonSchema | undefined;
+```
+
+### Usage {#ToJsonSchema-usage}
+
+```ts
+const toJsonSchema: ToJsonSchema = (validator, io) =>
+  validator instanceof z.ZodType
+    ? z.toJSONSchema(validator, { io })
+    : undefined;
+```
 
 ## VoidMiddlewareFn {#symbol-VoidMiddlewareFn}
 
@@ -480,7 +594,7 @@ const maxItems = Number.isInteger(limit) && limit > 0 ? limit : 100;
 
 ## Shared JSON Schema conversion
 
-OpenAPI and AsyncAPI share `Schemas`, `JsonSchema`, `SchemaIo`, `SchemaTarget` and `ToJsonSchema` from this entry point. `Schemas` caches conversions by validator and direction. It moves referenced definitions into `components` and returns a separate copy for each use.
+OpenAPI and AsyncAPI share [`Schemas`](#symbol-Schemas), [`JsonSchema`](#symbol-JsonSchema), [`SchemaIo`](#symbol-SchemaIo), [`SchemaTarget`](#symbol-SchemaTarget) and [`ToJsonSchema`](#symbol-ToJsonSchema) from this entry point. `Schemas` caches conversions by validator and direction. It moves referenced definitions into `components` and returns a separate copy for each use.
 
 ```ts
 import { debuglog, Schemas } from "@chojs/core/utils";

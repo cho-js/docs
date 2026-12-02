@@ -1,27 +1,22 @@
 import {
-  Catch,
   ChoMessage,
   type ChoMessageContext,
   Controller,
+  isReplyError,
   Module,
+  ReplyError,
   Subscribe,
 } from "@chojs/message";
-
-class UnknownCopy extends Error {}
 
 @Controller({ topic: "books" })
 class Shelves {
   private readonly shelves = new Map([["copy-17", "B2"]]);
 
   @Subscribe("locate")
-  @Catch((error) => {
-    if (error instanceof UnknownCopy) return { found: false };
-    return false;
-  })
   locate(ctx: ChoMessageContext) {
     const shelf = this.shelves.get(ctx.text());
-    if (shelf === undefined) throw new UnknownCopy();
-    return { found: true, shelf };
+    if (shelf === undefined) throw new ReplyError(404, "Unknown copy");
+    return shelf;
   }
 }
 
@@ -31,10 +26,14 @@ class Library {}
 const app = await ChoMessage.create(Library);
 try {
   for (const copy of ["copy-17", "copy-99"]) {
-    const reply = await app.handle("books.locate", { value: copy });
-    if (reply === undefined) throw new Error("Expected a shelf lookup reply");
-    const result = JSON.parse(new TextDecoder().decode(reply.value));
-    console.log(copy, result.found ? result.shelf : "unknown copy");
+    try {
+      const reply = await app.handle("books.locate", { value: copy });
+      if (reply === undefined) throw new Error("Expected a shelf lookup reply");
+      console.log(copy, new TextDecoder().decode(reply.value));
+    } catch (error) {
+      if (!isReplyError(error, 404)) throw error;
+      console.log(copy, error.code, error.description);
+    }
   }
 } finally {
   await app.close();

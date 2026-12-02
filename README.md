@@ -20,5 +20,11 @@ menu in `docs/.vitepress/config.ts`.
 
 `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages
 on every push to `main`. In the repository settings, set **Pages → Source** to
-**GitHub Actions**. The workflow passes the site's base path to the build as
-`DOCS_BASE`, so a project site (`/cho-docs/`) and a custom domain both work.
+**GitHub Actions**. The site is served from the root of its own domain
+(chojs.io): `base` in `docs/.vitepress/config.ts` is `/`.
+
+`.github/workflows/check.yml` builds every pull request, and type-checks the
+files of `docs/examples/` against the `main` branch of the framework.
+
+The release of chō that the pages describe is `choVersion` in
+`docs/.vitepress/config.ts`: it is shown in the top bar.
