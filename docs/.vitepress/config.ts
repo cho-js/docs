@@ -152,14 +152,18 @@ export default defineConfig({
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());`,
         ],
+        // Cloudflare Web Analytics. The script finds its own tag by the
+        // data-cf-beacon attribute and reads the token from it as JSON. In the
+        // built page the quotes are written as &quot;, which a browser reads
+        // back as quotes.
         [
             "script",
             {
-                "data-website-id": '{ "token": "2c003d76cd43430b92975026f1ff7632" }',
-                src: "https://static.cloudflareinsights.com/beacon.min.js",
                 type: "module",
+                src: "https://static.cloudflareinsights.com/beacon.min.js",
+                "data-cf-beacon": JSON.stringify({token: "2c003d76cd43430b92975026f1ff7632"}),
             },
-        ]
+        ],
     ],
     transformHead({page, pageData, title, description}) {
         if (pageData.isNotFound || page === "404.md") return [];
