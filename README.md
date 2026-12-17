@@ -56,3 +56,5 @@ stay as they are, and `scripts/check-locale.py` checks it on every pull request.
 - **A new language**: add it to `i18n.ts`, run the skeleton script with its
   key, and translate. A language written from right to left also sets
   `dir: "rtl"` there.
+
+A line added by a test.
